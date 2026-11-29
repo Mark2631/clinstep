@@ -33,3 +33,21 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d18a
 .video-play i{font-style:normal;color:var(--coral);font-size:16px}
 .video-preview:hover img{opacity:1}
 .video-frame iframe{aspect-ratio:16/9}
+
+
+/* Student pilot feedback */
+.pilot-feedback{margin-top:28px;padding:26px;background:#fff;border:1px solid var(--line);border-top:3px solid var(--coral)}
+.pilot-feedback h2{font-family:Georgia,serif;font-size:25px;font-weight:500;line-height:1.2;margin:8px 0}
+.pilot-feedback>p{font-size:12px;line-height:1.65;color:#748089;max-width:700px}
+.pilot-feedback label{display:flex;flex-direction:column;gap:7px;margin:14px 0;color:#52616a;font-size:11px;font-weight:700}
+.pilot-feedback select,.pilot-feedback textarea{width:100%;max-width:620px;border:1px solid #dfe5e3;background:#fcfcfa;padding:11px 12px;color:var(--ink);font:inherit;font-size:12px;border-radius:0}
+.pilot-feedback textarea{resize:vertical;line-height:1.55}
+.pilot-feedback .primary-button{margin-top:5px}
+.feedback-status{font-size:11px!important;color:var(--blue)!important;margin:12px 0 0!important}
+.cover-photo{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-photo>.cover-photo{position:absolute;inset:0}
+.course-image>.cover-photo{position:absolute;inset:0}
+.course-hero-photo,.lesson-photo,.continue-image,.about-photo{overflow:hidden}
+.course-hero-photo>.cover-photo,.lesson-photo>.cover-photo,.continue-image>.cover-photo,.about-photo>.cover-photo{width:100%;height:100%;object-fit:cover}
+.course-image{background-image:none!important}
+@media(max-width:760px){.pilot-feedback{padding:19px 16px}.pilot-feedback h2{font-size:22px}.hero-photo>.cover-photo{object-position:center 38%}}

@@ -45,11 +45,11 @@ Video lesson; concept lesson; reading/resource link; guided reflection; knowledg
 Draft; In review; Approved; Published; Needs update; Archived. Curated external resources must be labelled as external and attributed to the publisher. In-review procedure steps must not be presented as approved instruction.
 
 ## First-release scope
-Included: public access without login, responsive course-led interface, subject browsing, search, structured lesson routes, curated video resources, local progress and documentation.
+Included: public access without login, responsive course-led interface, subject browsing, search, four guided learning paths, embedded curated video resources, fictional scenario practice, knowledge checks, saved courses, local progress and documentation.
 Excluded: backend, database, user accounts, cloud sync, AI, student uploads, payments, ads, video hosting, institution dashboard and clinical competency claims.
 
 ## Data and privacy
-Only minimal lesson completion and last-course state are stored in localStorage. No identity, patient data or health information is collected. Progress is browser/device-specific and may disappear if storage is cleared. Never invite users to enter patient-identifiable information.
+Only lesson completion, last-course position, assessment scores and saved-course IDs are stored in localStorage. No identity, patient data or health information is collected. Progress is browser/device-specific and may disappear if storage is cleared. Never invite users to enter patient-identifiable information.
 
 ## Success measures
 Course discovery to first lesson; lesson completion; course continuation; repeat visits; video playback success on mobile data; knowledge-check improvement; educator approval; content error reports and resolution time.

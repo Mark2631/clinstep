@@ -29,7 +29,6 @@ function Mark(){return <svg className="brand-symbol" viewBox="0 0 40 40" aria-hi
 function Arrow(){return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}
 function Clock(){return <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" strokeWidth="1.4"/><path d="M10 5.8v4.5l3 1.8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round"/></svg>}
 function SearchIcon(){return <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>}
-function Play(){return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 10 6-10 6z" fill="currentColor"/></svg>}
 type Screen = "home" | "catalogue" | "my-learning";
 export default function Home(){
   const [screen,setScreen]=useState<Screen>("home");
@@ -66,7 +65,7 @@ export default function Home(){
       </header>
       <div className="page-wrap">
         {active ? <CourseRoom course={active} lesson={lesson} setLesson={setLesson} completed={progress.completed} onComplete={finishLesson} onBack={()=>setCourseId(null)}/> :
-        screen==="home" ? <HomeFeed progress={progress} onOpen={openCourse} onBrowse={()=>go("catalogue")} onCategory={(c)=>{setCategory(c);go("catalogue")}}/> :
+        screen==="home" ? <HomeFeed onOpen={openCourse} onBrowse={()=>go("catalogue")} onCategory={(c)=>{setCategory(c);go("catalogue")}}/> :
         screen==="catalogue" ? <section className="catalogue-page">
           <div className="page-intro"><div className="overline">THE CLINSTEP LIBRARY</div><h1>Find your next lesson.</h1><p>Short courses and guided study routes for healthcare students.</p></div>
           <div className="category-tabs">{categories.map(c=><button key={c} className={category===c?"active-tab":""} onClick={()=>setCategory(c)}>{c}</button>)}</div>
@@ -79,7 +78,7 @@ export default function Home(){
     </main>
   </div>
 }
-function HomeFeed({progress,onOpen,onBrowse,onCategory}:{progress:Progress;onOpen:(c:Course)=>void;onBrowse:()=>void;onCategory:(c:string)=>void}){
+function HomeFeed({onOpen,onBrowse,onCategory}:{onOpen:(c:Course)=>void;onBrowse:()=>void;onCategory:(c:string)=>void}){
  const featured=courses[0];
  return <section className="home-feed">
   <div className="welcome-line"><div><div className="overline">YOUR NEXT STEP STARTS HERE</div><h1>Learn the skill.<br/><em>Understand the why.</em></h1><p>Practical learning for the moments that matter in healthcare.</p></div><div className="welcome-aside"><span className="aside-number">01</span><span>Learn with intention<br/>Practise with guidance</span></div></div>
@@ -115,14 +114,14 @@ function CourseRoom({course,lesson,setLesson,completed,onComplete,onBack}:{cours
     <div className="lesson-controls"><button className="outline-button" disabled={lesson===0} onClick={()=>{setLesson(lesson-1);setAnswer(null);setChecked(false)}}>Previous lesson</button><button className="solid-button" onClick={()=>{if((course.id==="hand-hygiene"||course.id==="handwashing")&&lesson===course.lessons.length-1&&(!checked||answer!==1))return;onComplete();setAnswer(null);setChecked(false)}}>{last?"Complete course":"Mark lesson complete"} <Arrow/></button></div>
    </article>
   </div>
-  <div className="clinical-boundary"><b>Learning note</b><p>This is an independent learning resource. It does not replace your institution's current policy, skills-lab instruction or supervised assessment.</p></div>
+  <div className="clinical-boundary"><b>Learning note</b><p>This is an independent learning resource. It does not replace your institution&apos;s current policy, skills-lab instruction or supervised assessment.</p></div>
  </section>
 }
 function HandHygieneLesson({lesson}:{lesson:number}){
  const content=[
   <><p>Hand hygiene is one of the most important ways to reduce the spread of microorganisms in healthcare. The World Health Organization (WHO) provides practical learning resources for health workers and students.</p><h3>In this course</h3><ul><li>Understand the role of hand hygiene in preventing infection.</li><li>Recognise the five moments for hand hygiene.</li><li>Compare alcohol-based handrub with soap and water.</li></ul><p>Watch the WHO demonstration, then work through the lesson outline and check your understanding.</p></>,
   <><p>The WHO describes five key moments when healthcare workers should perform hand hygiene. They are designed around contact with the patient, exposure risk and the care environment.</p><ol><li>Before touching a patient.</li><li>Before a clean or aseptic procedure.</li><li>After body fluid exposure risk.</li><li>After touching a patient.</li><li>After touching patient surroundings.</li></ol><p>Use the WHO resource below to study the moments in context. Your institution may provide additional local instructions.</p></>,
-  <><p>Alcohol-based handrub is used when hands are not visibly soiled. WHO's demonstration shows the full hand-rubbing sequence and the importance of covering all hand surfaces.</p><p>The WHO reference describes a 20–30 second duration for the handrub procedure. Follow product instructions and your institution's current guidance.</p><p>Video: WHO, “How to handrub? With alcohol-based formulation”.</p></>,
+  <><p>Alcohol-based handrub is used when hands are not visibly soiled. WHO&apos;s demonstration shows the full hand-rubbing sequence and the importance of covering all hand surfaces.</p><p>The WHO reference describes a 20–30 second duration for the handrub procedure. Follow product instructions and your institution&apos;s current guidance.</p><p>Video: WHO, “How to handrub? With alcohol-based formulation”.</p></>,
   <><p>When hands are visibly soiled, soap and water should be used. The WHO handwashing guide describes a 40–60 second procedure, including rinsing and drying with a single-use towel.</p><p>Compare the handwashing and handrub resources. Notice which steps are shared and where the two methods differ.</p></>,
   <><p>Use the question below to check one key point from the WHO guidance. Revisit the earlier lessons if you need to review the distinction between the two methods.</p></>
  ];

@@ -21,6 +21,16 @@ Source: NCK, Guidelines for Conducting Online Teaching and Learning for Nursing 
 
 This is a starting point, not a substitute for checking current NCK standards, curricula, institution manuals and assessment rules before publication.
 
+## Seeded learning pathways and evidence
+
+The public student preview now contains six concise learning routes: hand hygiene; clinical communication; patient safety; vital-sign concepts; standard precautions; and patient identification. The two newest concept routes use the WHO 2025 infection-prevention pre-service curriculum, WHO patient-safety resources and CDC standard-precautions guidance as reference anchors. They are intentionally not written as local procedural checklists. Each still requires mapping to the chosen programme and review by a qualified educator before it can be represented as institution-approved teaching.
+
+Sources:
+- WHO, *Infection prevention and control pre-service education and training curriculum* (4 May 2025): https://www.who.int/publications/i/item/9789240109964
+- CDC, *Standard Precautions for All Patient Care* (3 April 2024): https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html
+- WHO, *Patient Safety Curriculum Guide: Multi-professional edition* (6 July 2011): https://www.who.int/publications/i/item/9789241501958
+- WHO, *Patient Safety Solutions*: https://www.who.int/teams/integrated-health-services/patient-safety/research/patient-safety-solutions
+
 ## Competitor landscape
 **Geeky Medics:** public OSCE guides, written explanations, videos and checklists; interactive OSCE stations, quizzes, flashcards, virtual patients and group practice. Sources: https://geekymedics.com/ ; https://app.geekymedics.com/ ; https://support.geekymedics.com/en/article/an-introduction-to-geeky-medics-18d8khi/ ; https://support.geekymedics.com/en/article/whats-the-difference-between-osce-guides-and-osce-stations-1pfx1nh/
 

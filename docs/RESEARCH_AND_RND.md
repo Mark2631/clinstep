@@ -61,3 +61,25 @@ Clinical misinformation; curriculum mismatch; overclaiming competence; copyright
 
 ## Limitations
 Competitor pages are promotional. Review findings aggregate heterogeneous settings and cannot be assumed to transfer directly to every Kenyan institution. The NCK source is from 2020 and must be checked against current rules. Public comments are qualitative anecdotes, not representative statistics. This document does not establish market size or willingness to pay.
+
+
+## Learning-product and interface research
+
+The interface direction has changed from a generic dashboard with one sample activity to a course-led learning platform. This is a product correction: the learner's main job is to find a useful course and continue a coherent lesson sequence, not inspect dashboard metrics.
+
+Alison's public product documentation describes courses as Course → Module → Topic → Assessment. Its 2026 learner dashboard update groups current and completed courses, simplifies navigation and makes course progress easier to locate. Its 2026 course-page update brings outcomes, module lists and course creator context into the course decision. These patterns support an information architecture centred on course discovery, a clear lesson outline, embedded media, source attribution and visible progress.
+
+References:
+- Alison learner dashboard redesign (2 June 2026): https://alison.com/press-room/mises-a-jour-nouveautes/alison-launches-redesigned-dashboard-to-help-learners-stay-on-track-and-achieve-their-learning-goals-more-easily
+- Alison course-page redesign (17 September 2026): https://alison.com/press-room/product-updates-%26-new-features/alison-redesigns-course-pages-to-help-learners-choose-the-right-course-with-confidence
+- Alison course structure: https://helpcenter.alison.com/en/articles/8206243-how-do-alison-courses-work
+
+ClinStep adopts the usability principles without copying Alison's visual design or content. The first implemented version now has:
+- A branded course-led home feed and subject navigation.
+- Searchable course catalogue with availability states.
+- Course rooms with lesson outlines, progress, embedded YouTube videos and source links.
+- Two seeded WHO hand-hygiene routes using official WHO videos.
+- Local progress without account creation or a backend.
+- Other course topics shown as in-development pathways with relevant external references rather than fake finished lessons.
+
+This is an interface and content-structure prototype, not evidence of learning effectiveness or product-market fit. The next validation step is observation with healthcare students on low-cost Android devices and review by a qualified clinical educator.

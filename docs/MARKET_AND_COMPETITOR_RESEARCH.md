@@ -105,3 +105,45 @@ The first moat is not code. It is trusted, maintained and locally relevant conte
 4. Confirm student device and connectivity realities.
 5. Pick a first learning objective that can be taught safely through digital rehearsal.
 6. Run the first student usability test before adding more screens.
+
+
+## 5. Learning-platform reference: Alison
+
+A review of Alison's public product updates and learner help pages suggests several useful interaction patterns for ClinStep. Alison describes a course structure of Course → Module → Topic → Assessment. Its 2026 dashboard update groups active and completed courses together, simplifies navigation and makes course progress easier to understand. Its 2026 course-page redesign foregrounds learning outcomes, module lists and creator information before enrolment. Its video autoplay update aims to reduce unnecessary interruptions between video topics.
+
+ClinStep should borrow the underlying usability principles, not Alison's visual identity or proprietary content:
+- Tell learners what a course covers before they begin.
+- Make the sequence and length of lessons visible.
+- Keep progress attached to courses rather than presenting detached dashboard statistics.
+- Put video and reading material inside the lesson flow.
+- Make the next lesson obvious and preserve a clear way back to the course outline.
+- Use a distinctive ClinStep identity, not a close visual imitation.
+
+Sources:
+- Alison, redesigned learner dashboard (2 June 2026): https://alison.com/press-room/mises-a-jour-nouveautes/alison-launches-redesigned-dashboard-to-help-learners-stay-on-track-and-achieve-their-learning-goals-more-easily
+- Alison, redesigned course pages (17 September 2026): https://alison.com/press-room/product-updates-%26-new-features/alison-redesigns-course-pages-to-help-learners-choose-the-right-course-with-confidence
+- Alison, course structure and assessment: https://helpcenter.alison.com/en/articles/8206243-how-do-alison-courses-work
+- Alison, video autoplay (4 August 2026): https://alison.com/press-room/mises-a-jour-nouveautes/alison-introduces-auto-play-to-make-video-learning-flow-more-naturally
+
+## 6. Seed content and video sourcing
+
+The initial course feed is seeded with healthcare learning themes so the platform is not an empty shell. Two hand-hygiene routes are available and use official WHO YouTube demonstrations:
+- WHO: How to handrub? With alcohol-based formulation — https://www.youtube.com/watch?v=ZnSjFr6J9HI
+- WHO: How to handwash? With soap and water — https://www.youtube.com/watch?v=3PmVJQUCm4E
+
+The course text links back to WHO's hand-hygiene training tools and key resources. These resources explain the five moments for hand hygiene and the distinction between handrub and handwashing. Other course cards are discovery placeholders with links to relevant public references; they are not presented as completed ClinStep courses.
+
+Sources:
+- WHO, IPC training resources: https://www.who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources
+- WHO, key resources on hand hygiene: https://www.who.int/campaigns/world-hand-hygiene-day/key-resources-on-hand-hygiene
+- WHO, hand-hygiene video demonstrations: https://www.youtube.com/watch?v=ZnSjFr6J9HI and https://www.youtube.com/watch?v=3PmVJQUCm4E
+
+## 7. Design and product implications
+
+The first UI iteration has been replaced by a course-led feed and learning room. The next research and implementation work should focus on:
+1. Test the course discovery and player journey on small Android screens and slower connections.
+2. Verify YouTube embed behaviour and provide a direct watch link as fallback.
+3. Add captions/transcripts or written alternatives where publishers provide them.
+4. Source each new video from a credible public institution or qualified educator and retain attribution.
+5. Build complete study routes only when source material and reviewer status are clear.
+6. Validate the interface with healthcare students and a clinical educator before expanding procedure content.

@@ -51,3 +51,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d18a
 .course-hero-photo>.cover-photo,.lesson-photo>.cover-photo,.continue-image>.cover-photo,.about-photo>.cover-photo{width:100%;height:100%;object-fit:cover}
 .course-image{background-image:none!important}
 @media(max-width:760px){.pilot-feedback{padding:19px 16px}.pilot-feedback h2{font-size:22px}.hero-photo>.cover-photo{object-position:center 38%}}
+
+.course-hero-photo,.lesson-photo,.continue-image,.about-photo{position:relative}
+.video-thumb{display:block;width:100%;height:100%;object-fit:cover}

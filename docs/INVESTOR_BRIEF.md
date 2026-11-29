@@ -146,3 +146,16 @@ It can organise preparation and demonstrate concepts. Hands-on technique, judgem
 
 **What is the moat?**  
 There is no proven moat at prototype stage. The intended defensibility is trusted educator relationships, curriculum alignment, reviewed content operations and evidence of learner value—not the interface alone.
+
+
+## Five-minute live demo sequence
+
+1. **Home (30 seconds):** point out the real clinical-learning photography, subject categories and four seeded paths. Explain that these are curated routes, not claims of institutional approval.
+2. **Open hand hygiene (60 seconds):** show the course scope, source, lesson outline and embedded WHO video. Open the video on YouTube if the room's network blocks embeds.
+3. **Learn (60 seconds):** move through the lesson outline and mark one lesson complete. Show the visible progress change.
+4. **Practise (45 seconds):** choose a response in the fictional scenario and explain why the feedback is shown immediately.
+5. **Assess (60 seconds):** answer the knowledge check, submit and show the saved score. State explicitly that this is not a practical competency test.
+6. **My Learning (45 seconds):** show lesson resume, saved courses and the local-only progress model.
+7. **Close (40 seconds):** open About, explain the clinical boundary and state the pilot ask: one educator, one programme, 5–8 students.
+
+**Demo preparation:** use a modern browser, test YouTube playback on the presentation network, open the site once before the meeting so images are cached, and keep a direct YouTube tab ready as a fallback. Local progress is browser-specific; use one device for the demo. Do not seed fake user counts or pretend a second device has synced.

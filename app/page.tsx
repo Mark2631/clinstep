@@ -169,7 +169,11 @@ const courseProgrammes:Record<string,Programme[]>={
 type Progress={completed:string[];lastCourse:string|null;lastLesson:number;scores:Record<string,number>;savedCourses:string[]};
 const EMPTY:Progress={completed:[],lastCourse:null,lastLesson:0,scores:{},savedCourses:[]};
 const KEY="clinstep-mvp-v1";
+const PROFILE_KEY="clinstep-profile-v1";
 function readProgress(){return typeof window==="undefined"?"":window.localStorage.getItem(KEY)||"";}
+function readProfile(){return typeof window==="undefined"?"":window.localStorage.getItem(PROFILE_KEY)||"";}
+function subscribeProfile(cb:()=>void){window.addEventListener("storage",cb);window.addEventListener("clinstep-profile-change",cb);return()=>{window.removeEventListener("storage",cb);window.removeEventListener("clinstep-profile-change",cb)};}
+function parseProfile(raw:string):{name:string;programme:Programme;year:string}{try{const p=JSON.parse(raw);return{name:typeof p.name==="string"?p.name:"",programme:programmes.includes(p.programme)?p.programme:programmes[1],year:typeof p.year==="string"?p.year:""}}catch{return{name:"",programme:programmes[1],year:""}}}
 function subscribe(cb:()=>void){window.addEventListener("storage",cb);window.addEventListener("clinstep-change",cb);return()=>{window.removeEventListener("storage",cb);window.removeEventListener("clinstep-change",cb)};}
 function parseProgress(raw:string):Progress{try{const p=JSON.parse(raw);return{completed:Array.isArray(p.completed)?p.completed:[],lastCourse:p.lastCourse||null,lastLesson:Number.isInteger(p.lastLesson)?Math.max(0,p.lastLesson):0,scores:p.scores&&typeof p.scores==="object"?p.scores:{},savedCourses:Array.isArray(p.savedCourses)?p.savedCourses:[]}}catch{return EMPTY}}
 function saveProgress(p:Progress){window.localStorage.setItem(KEY,JSON.stringify(p));window.dispatchEvent(new Event("clinstep-change"));}
@@ -192,9 +196,8 @@ function Profile({name,setName,programme,setProgramme,year,setYear,saved,onSave,
 
 export default function Home(){
  const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>(programmes[1]);
- const [profile,setProfile]=useState({name:"",programme:"" as Programme,year:""});
+ const profileRaw=useSyncExternalStore(subscribeProfile,readProfile,()=>"");const profile=useMemo(()=>parseProfile(profileRaw),[profileRaw]);
  const [profileName,setProfileName]=useState("");const [profileProgramme,setProfileProgramme]=useState<Programme>(programmes[1]);const [profileYear,setProfileYear]=useState("");
- useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("clinstep-profile-v1")||"{}");setProfile({name:typeof p.name==="string"?p.name:"",programme:programmes.includes(p.programme)?p.programme:programmes[1],year:typeof p.year==="string"?p.year:""});}catch{}},[]);
  const [query,setQuery]=useState("");const [courseId,setCourseId]=useState<string|null>(null);const [lesson,setLesson]=useState(0);const [tab,setTab]=useState<Tab>("learn");const [mobileNav,setMobileNav]=useState(false);
  const raw=useSyncExternalStore(subscribe,readProgress,()=>"");const progress=useMemo(()=>parseProgress(raw),[raw]);const active=courses.find(c=>c.id===courseId)||null;
  const filtered=courses.filter(c=>(category==="All courses"||(courseProgrammes[c.id]||[]).includes(category))&&(c.title+" "+c.category+" "+c.description+" "+(courseProgrammes[c.id]||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
@@ -204,7 +207,7 @@ export default function Home(){
  function selectLesson(n:number){if(!active)return;setLesson(n);saveProgress({...progress,lastCourse:active.id,lastLesson:n});}
  function completeLesson(){if(!active)return;const completed=[...new Set([...progress.completed,active.id+":"+lesson])];const next=Math.min(lesson+1,active.lessons.length-1);saveProgress({...progress,completed,lastCourse:active.id,lastLesson:next});if(lesson<active.lessons.length-1)setLesson(next);}
  function go(next:Screen){setScreen(next);setCourseId(null);setMobileNav(false);if(next==="profile"){setProfileName(profile.name);setProfileProgramme(profile.programme||programmes[1]);setProfileYear(profile.year);}}
- function saveProfile(){const next={name:profileName.trim(),programme:profileProgramme,year:profileYear};setProfile(next);localStorage.setItem("clinstep-profile-v1",JSON.stringify(next));setScreen("home");}
+ function saveProfile(){const next={name:profileName.trim(),programme:profileProgramme,year:profileYear};localStorage.setItem(PROFILE_KEY,JSON.stringify(next));window.dispatchEvent(new Event("clinstep-profile-change"));setScreen("home");}
  function saveScore(score:number){if(!active)return;saveProgress({...progress,scores:{...progress.scores,[active.id]:score},lastCourse:active.id,lastLesson:active.lessons.length-1});}
  function toggleSaved(id:string){const saved=progress.savedCourses.includes(id)?progress.savedCourses.filter(x=>x!==id):[...progress.savedCourses,id];saveProgress({...progress,savedCourses:saved});}
  function resetProgress(){if(window.confirm("Clear all learning progress and saved courses on this device?")){saveProgress(EMPTY);setCourseId(null);setScreen("my-learning");}}

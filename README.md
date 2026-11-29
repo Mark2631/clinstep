@@ -17,6 +17,7 @@
 - Saved courses and browser-local learning progress
 - Real clinical-learning photography credited to Pexels photographers
 - Browser-local lesson progress, assessment results and saved courses; no account required
+- Automated Playwright checks for course, practice, assessment, persistence, search and course-state isolation
 - Responsive layout and public access
 - No database, paid backend, AI service or sign-up requirement
 
@@ -33,6 +34,7 @@ Quality checks:
     npm run typecheck
     npm run lint
     npm run build
+npm run test:e2e
 
 ## Content and clinical governance
 ClinStep distinguishes curated external learning resources from original ClinStep clinical instruction. External video embeds retain publisher attribution and source links. Procedure content must be mapped to a relevant curriculum, supported by authoritative references, reviewed by a qualified educator, versioned and dated before it is presented as approved instruction.
@@ -50,6 +52,7 @@ See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/IN
 ## Documentation
 - docs/PRODUCT_SPEC.md
 - docs/INVESTOR_BRIEF.md
+- docs/STUDENT_PILOT_GUIDE.md
 - docs/RESEARCH_AND_RND.md
 - docs/MARKET_AND_COMPETITOR_RESEARCH.md
 - docs/CLINICAL_CONTENT_GOVERNANCE.md

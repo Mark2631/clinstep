@@ -9,6 +9,7 @@
 - Structured course pages with lesson outlines and progress
 - Embedded YouTube learning resources from trusted public publishers
 - Two available WHO hand-hygiene video courses, with source links
+- A direct link to the WHO five-moments interactive learning game
 - Additional course pathways clearly marked as in development, with links to relevant external learning references
 - Browser-local lesson progress; no account required
 - Responsive layout and public access

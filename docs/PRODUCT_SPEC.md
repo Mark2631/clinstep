@@ -1,57 +1,59 @@
 # ClinStep — Product Specification
-Version 0.1 · Working specification · 29 November 2026
+Version 0.2 · Working specification · 29 November 2026
 
 ## Product definition
-ClinStep is a mobile-first clinical practical-preparation platform for healthcare students. It combines curriculum-aware learning resources, guided decision rehearsal and structured knowledge checks in one continuous pathway: Learn → Practise → Assess → Reflect.
+ClinStep is an open-access, mobile-first learning platform for healthcare students. Its primary experience is a course catalogue and guided study environment: discover a subject, choose a course, follow its lessons, watch relevant demonstrations, check understanding and return to progress.
 
-It is not a medical reference substitute, clinical decision-support system, replacement for clinical placement or certification service.
+ClinStep is not a medical reference substitute, clinical decision-support system, replacement for clinical placement or certification service.
 
 ## Product promise
-Help healthcare students arrive at supervised practical learning better prepared by making learning goals, concepts, decision points and assessment expectations easier to understand and rehearse.
+Help healthcare students arrive at supervised practical learning better prepared by making concepts, demonstrations, learning objectives and study sequences easier to find and follow.
 
-Working tagline: **Learn. Practise. Demonstrate.** Demonstrate refers to learning in supervised settings. A digital score is never proof of hands-on competence.
+Working line: **Learn the skill. Understand the why.**
 
-## Users
-- Primary: healthcare students; initial nursing focus in Kenya, subject to programme and institution validation.
-- Secondary: clinical educators and skills-lab instructors who need control over accuracy, local variation and assessment criteria.
-- Tertiary: institutions that may later need curriculum mapping, cohort access and educator workflows.
+## Design direction
+The interface takes inspiration from the clarity and course structure of mature learning platforms such as Alison, without reproducing its identity or screens.
 
-## Core loop
-1. Discover a learning area and its intended level/status.
-2. Learn objectives, concepts, terminology, equipment context, safety boundaries and approved material.
-3. Practise decisions, sequencing understanding and communication through guided exercises.
-4. Assess against approved objectives using knowledge checks or structured station rehearsal.
-5. Reflect on explanations, weak objectives and supervised practice needs.
+- Editorial, human-feeling typography and restrained colour.
+- Course cards and subject categories are the primary discovery pattern.
+- Course pages show scope, estimated time, source and a visible lesson outline.
+- Video sits inside the lesson, not as a detached link collection.
+- Progress is visible at course and lesson level.
+- Navigation is short and consistent.
+- No decorative analytics, fake learner counts, gradients, empty dashboards or non-functional controls.
 
-Learn, Practise and Assess must use the same approved content version and learning objectives.
+## Core learner journey
+1. Arrive on a populated home feed.
+2. Browse by subject or search the course library.
+3. Open a course and understand its scope, source and lesson sequence.
+4. Study a lesson using text, an embedded video or a linked reference.
+5. Mark the lesson complete and move through the route.
+6. Check understanding where a reviewed assessment exists.
+7. Return to My Learning and continue.
 
 ## Information architecture
-- Overview: continue learning, featured activities, progress and safety boundary.
-- Explore skills: searchable catalogue with category, level, duration and publication status.
-- Learning activity: outcomes, Learn, Practise, Assess, result and repeat.
-- My learning: local progress and revision prompts.
-- About: purpose, limitations, governance and data handling.
+- Home: featured course, subjects, selected courses and learning guidance.
+- Explore courses: searchable catalogue and category filters.
+- Course room: lesson outline, embedded media, lesson text, sources and completion controls.
+- My learning: local progress and continue-learning entry point.
 
-Never expose a navigation item without a working destination. No fake user counts, social activity or non-functional controls.
+Every visible control must work. Where a ClinStep course is not ready, the card must say so and lead to a relevant external reference rather than pretending the course is available.
 
 ## Content types
-Concept lesson; approved demonstration with captions/transcript; guided exercise; knowledge check; OSCE-style rehearsal with approved rubric; reflection.
+Video lesson; concept lesson; reading/resource link; guided reflection; knowledge check; educator-reviewed scenario; supervised skills-lab preparation.
 
 ## Publication states
-Draft; In review; Approved; Published; Needs update; Archived. In-review procedure steps must not be available as approved instruction.
+Draft; In review; Approved; Published; Needs update; Archived. Curated external resources must be labelled as external and attributed to the publisher. In-review procedure steps must not be presented as approved instruction.
 
 ## First-release scope
-Included: public access without login, responsive views, searchable catalogue, one labelled sample learning activity, local progress persistence, visible review status and documentation.
+Included: public access without login, responsive course-led interface, subject browsing, search, structured lesson routes, curated video resources, local progress and documentation.
 Excluded: backend, database, user accounts, cloud sync, AI, student uploads, payments, ads, video hosting, institution dashboard and clinical competency claims.
 
-## UX and accessibility
-Mobile-first down to 360px. Clear headings, active navigation, back paths, feedback and empty states. Keyboard-operable controls, visible focus, semantic structure, adequate contrast, captions/transcripts and WCAG 2.2 AA target.
-
 ## Data and privacy
-Only minimal progress is stored in localStorage. No identity, patient data or health information is collected. Progress is browser/device-specific and may disappear if storage is cleared. Never invite users to enter patient-identifiable information.
+Only minimal lesson completion and last-course state are stored in localStorage. No identity, patient data or health information is collected. Progress is browser/device-specific and may disappear if storage is cleared. Never invite users to enter patient-identifiable information.
 
 ## Success measures
-Activation, completion of all stages, repeat practice after feedback, 7/30-day return, learning-check improvement, educator content approval, content error reports and resolution time.
+Course discovery to first lesson; lesson completion; course continuation; repeat visits; video playback success on mobile data; knowledge-check improvement; educator approval; content error reports and resolution time.
 
 ## Decisions to validate
-First nursing programme/institution; current curriculum and assessment expectations; qualified reviewer; device/connectivity profile; student needs; institutional adoption and willingness to pay.
+First nursing programme/institution; current curriculum and assessment expectations; qualified reviewer; student device/connectivity profile; course needs; institutional adoption and willingness to pay.

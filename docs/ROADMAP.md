@@ -1,56 +1,68 @@
-# ClinStep Roadmap and Acceptance Criteria
+# ClinStep roadmap and acceptance criteria
 
-## Phase 0 — Foundation
-- [x] Public-facing application shell and open access
-- [x] Overview, Explore, My learning and About views
-- [x] Searchable four-path catalogue and Learn → Practise → Assess loop
-- [x] Embedded videos from original publishers
-- [x] Fictional scenario practice with feedback
-- [x] Saved assessment scores and saved courses
-- [x] Browser-local lesson resume and course progress
-- [x] Browser-local progress
-- [x] Clinical review states and safety boundary
-- [x] Product, R&D, architecture and governance documentation
-- [ ] Git-connected Vercel deployment (manual public deployment is available; automatic Git deployment remains unconfigured)
-- [ ] Remote build, lint and type checks
-- [ ] Real-device Android and slow-network QA
-- [ ] Android/slow-network testing
-- [ ] Accessibility audit
+**Current stage:** Public student-preview prototype with six seeded learning paths. Not a clinically approved curriculum collection.
 
-## Phase 1 — Validate the first real module
+## Phase 0 — Public learning prototype
 
-A six-path student preview is now seeded for usability testing. It is not yet a clinically approved curriculum collection. Use `docs/PILOT_GUIDE.md` for the student test script. The two new concept routes are based on WHO/CDC sources; they still require local educator review before being described as approved course content.
+- [x] Public access without account creation
+- [x] Responsive course-led home feed, search and subject browsing
+- [x] Six guided learning paths with source attribution
+- [x] Learn → Practise → Assess learner route
+- [x] Video resources load only after the learner presses Play
+- [x] Fictional scenario practice with explanatory feedback
+- [x] Knowledge checks with saved results
+- [x] Browser-local lesson progress and saved courses
+- [x] Reset local learning data
+- [x] Clinical safety boundaries and content governance documentation
+- [x] Investor/pilot brief and student pilot guide
+- [x] Automated Playwright learner-flow tests added to CI
+- [ ] Confirm latest CI run is green
+- [ ] Verify latest production deployment against the current main commit
+- [ ] Test on real Android phones and slow/interrupted connections
+- [ ] Keyboard and screen-reader accessibility audit
 
+## Phase 1 — Validate one curriculum-aligned learning path
 
+1. Select one institution, programme, year and course unit.
+2. Obtain current curriculum outcomes, skills-lab checklist and institutional guidance with permission.
+3. Recruit a qualified nursing educator to author or review the module.
+4. Select a low-risk, well-scoped learning objective.
+5. Map each lesson, scenario and question to the approved learning outcomes.
+6. Record source edition, author, reviewer qualification, approval date and next review date.
+7. Test with 5–8 students on their own Android phones using docs/STUDENT_PILOT_GUIDE.md.
+8. Record usability, comprehension, mobile performance and content-fit findings.
+9. Correct the highest-impact problems and repeat the test.
 
-The current public demo has four guided learning paths for product demonstration. None should be represented as institution-approved clinical procedure content until the review gates below are met.
-1. Select one nursing programme, institution, year and course unit.
-2. Obtain current approved curriculum, procedure manual and skills-lab/OSCE materials with permission.
-3. Recruit a qualified nursing educator.
-4. Choose a low-risk, well-scoped learning objective.
-5. Map objectives, sources, scope and assessment.
-6. Build the module and obtain clinical/assessment approval.
-7. Test with 5–8 students on Android.
-8. Record comprehension, time-to-complete, confusion and errors.
-
-Acceptance: every objective traces to an approved source; reviewer/date are recorded; one content version powers all stages; students complete the loop; no certification claim; all controls work on mobile and keyboard.
+**Acceptance:** the educator approves the content for its stated scope; learners can complete the route without coaching; no patient data is collected; the product makes no claim of clinical competence or certification.
 
 ## Phase 2 — Small approved collection
-Target 3–5 complete modules, not dozens of shallow pages. Candidate areas, subject to educator selection: communication and patient identification; infection-prevention foundations; vital-sign concepts; documentation and handover; patient preparation and consent.
 
-Acceptance: each module passes clinical and assessment review; source edition/review date are recorded; review-state content cannot be opened; search works; feedback cannot include patient data.
+Target 3–5 fully reviewed modules, not dozens of shallow pages. Candidate areas must be selected with the educator and programme. Potential topics include communication and handover, patient identification, infection-prevention foundations and vital-sign concepts.
 
-## Phase 3 — Learning and offline access
-Installable PWA with deliberate offline caching; downloadable approved text modules; objective-level revision; captions/transcripts; WCAG 2.2 AA audit; optional user-controlled reminders.
+**Acceptance:** each module passes clinical and assessment review; sources and review dates are visible; unapproved content cannot be mistaken for approved instruction; search, progress and mobile controls work.
+
+## Phase 3 — Low-connectivity and accessibility
+
+- Deliberate offline caching for approved text content.
+- Downloadable text modules and video transcripts/captions where permitted.
+- Optimized image delivery and interrupted-session recovery.
+- WCAG 2.2 AA audit.
+- Optional reminders only if students request them.
+
+Do not claim offline support until the feature has been tested in airplane mode and with interrupted connections.
 
 ## Phase 4 — Educator workflow
-Only when content volume justifies it: secure educator authentication, role-based author/reviewer/publisher permissions, draft/review/approve/publish workflow, version history, audit trail, review reminders and takedown process. This phase requires a backend and privacy/security review.
+
+Only when the approved content collection justifies it: secure educator accounts, role-based author/reviewer/publisher permissions, draft/review/approve/publish workflow, version history, audit trail, review reminders and takedown process. This phase requires backend, privacy and security review.
 
 ## Phase 5 — Institutional pilot
-Pilot with one institution/cohort. Measure activation, completion, repeat practice, 7/30-day return and educator content alignment. Validate student vs institution payer, procurement, budget, data protection and support expectations.
+
+Pilot with one institution or cohort. Measure activation, course start, lesson completion, scenario use, assessment completion, 7/30-day return and educator content alignment. Validate student versus institution payer, procurement, budget and support expectations.
 
 ## Release gates
-Do not ship if source is missing/outdated, programme/level unclear, qualified review missing, rubric invented, copyright unresolved, digital completion implies competence, or a safety concern is open.
+
+Do not publish a procedure as approved teaching content if the source is missing or outdated, programme/level is unclear, qualified review is missing, assessment criteria are invented, copyright is unresolved or a safety concern is open. Digital completion must never imply psychomotor skill or clinical competence.
 
 ## Technical quality gates
-Typecheck, lint and production build pass. No browser console errors on core flows. Mobile at 360/390px. Search empty state/clear work. Progress survives refresh and can be cleared. Keyboard access and visible focus. No secrets or patient data. Verify Vercel production before release.
+
+Typecheck, lint, production build and browser tests pass. No blocking errors on core learner flows. Test 360px and 390px mobile layouts. Search empty state and clear work. Progress survives refresh and can be reset. Keyboard focus is visible. No secrets or patient-identifiable data. Verify the exact production deployment before sharing it as the current release.

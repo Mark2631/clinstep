@@ -8,8 +8,10 @@
 - Course-led home feed, subject browsing and searchable catalogue
 - Structured course pages with lesson outlines and progress
 - Embedded YouTube learning resources from trusted public publishers
-- Four guided learning paths covering hand hygiene, clinical communication, patient safety and vital-sign concepts
+- Six guided learning paths covering hand hygiene, clinical communication, patient safety, vital-sign concepts, standard precautions and patient identification
 - Embedded YouTube demonstrations from WHO, AHRQ TeamSTEPPS and RegisteredNurseRN
+- Two new concept-level pathways grounded in WHO's 2025 IPC pre-service curriculum, WHO patient-safety resources and CDC standard precautions guidance
+- Student-pilot preview with clear limits: not an institution-approved protocol or hands-on competency assessment
 - Fictional scenario practice with explanatory feedback
 - Knowledge checks with locally saved scores
 - Saved courses and browser-local learning progress
@@ -53,6 +55,7 @@ See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/IN
 - docs/CLINICAL_CONTENT_GOVERNANCE.md
 - docs/MODULE_AUTHORING_TEMPLATE.md
 - docs/ROADMAP.md
+- docs/PILOT_GUIDE.md
 - docs/ARCHITECTURE.md
 
 ## Principles

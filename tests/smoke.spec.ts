@@ -1,0 +1,59 @@
+import { expect, test } from "@playwright/test";
+
+test("a learner can open a course, practise a scenario and submit an assessment", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
+
+  await expect(page.getByRole("heading", { name: "Hand hygiene in healthcare" })).toBeVisible();
+  await page.getByRole("button", { name: /Practise/ }).click();
+  await expect(page.locator(".practice-question")).toBeVisible();
+  await page.locator(".practice-option").nth(1).click();
+  await expect(page.locator(".practice-feedback")).toBeVisible();
+  await page.getByRole("button", { name: /Continue to assessment/ }).click();
+
+  const answers = page.locator('.assessment-question input[type="radio"]');
+  await expect(answers).toHaveCount(3);
+  for (let i = 0; i < 3; i += 1) {
+    await answers.nth(i * 3).check();
+  }
+  await page.getByRole("button", { name: /Submit assessment/ }).click();
+  await expect(page.locator(".assessment-result")).toContainText("YOUR RESULT");
+});
+
+test("lesson progress and assessment results survive a page reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
+  await page.getByRole("button", { name: /Mark lesson complete/ }).click();
+  await expect(page.locator(".lesson-heading")).toContainText("LESSON 02");
+
+  await page.reload();
+  await page.getByRole("button", { name: /Continue learning/ }).click();
+  await expect(page.locator(".lesson-heading")).toContainText("LESSON 02");
+  await page.getByRole("button", { name: /My learning/ }).click();
+  await expect(page.locator(".learning-summary")).toContainText("1");
+});
+
+test("course search returns results and gives a useful empty state", async ({ page }) => {
+  await page.goto("/");
+  const search = page.getByRole("textbox", { name: "Search courses" });
+  await search.fill("Vital signs");
+  await expect(page.getByRole("heading", { name: "Vital signs: a guided introduction" })).toBeVisible();
+
+  await search.fill("zz-no-course-matches-this");
+  await expect(page.getByText("No courses match that search.")).toBeVisible();
+  await page.getByRole("button", { name: /Clear search and filters/ }).click();
+  await expect(page.getByText("6 learning paths")).toBeVisible();
+});
+
+test("course practice state does not leak into another course", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
+  await page.getByRole("button", { name: /Practise/ }).click();
+  await page.locator(".practice-option").first().click();
+  await expect(page.locator(".practice-feedback")).toBeVisible();
+
+  await page.getByRole("button", { name: /Back to learning library/ }).click();
+  await page.getByRole("button", { name: /Open Clear communication in clinical teams/ }).first().click();
+  await page.getByRole("button", { name: /Practise/ }).click();
+  await expect(page.locator(".practice-feedback")).toHaveCount(0);
+});

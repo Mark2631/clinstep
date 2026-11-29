@@ -52,6 +52,7 @@ See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/IN
 ## Documentation
 - docs/PRODUCT_SPEC.md
 - docs/INVESTOR_BRIEF.md
+- docs/PILOT_TESTER_GUIDE.md
 - docs/STUDENT_PILOT_GUIDE.md
 - docs/RESEARCH_AND_RND.md
 - docs/MARKET_AND_COMPETITOR_RESEARCH.md

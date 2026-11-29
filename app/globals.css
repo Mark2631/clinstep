@@ -208,3 +208,40 @@ body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,
  .mobile-bottom-nav button .ui-icon{width:22px;height:22px}
  .topbar .mobile-toggle{font-size:22px}
 }
+
+
+/* Accessibility and hierarchy refinements — ClinStep UX foundation */
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{font-size:15px;line-height:1.55}
+.skip-link{position:fixed;z-index:1000;top:12px;left:12px;transform:translateY(-160%);padding:12px 16px;background:var(--blue-dark);color:#fff;border-radius:4px;font-size:14px;font-weight:700;text-decoration:none;box-shadow:0 4px 18px rgba(16,59,87,.2)}
+.skip-link:focus{transform:translateY(0)}
+:focus-visible{outline:3px solid #d06f4d;outline-offset:3px}
+button:focus:not(:focus-visible),a:focus:not(:focus-visible){outline:none}
+button,a,input,select{touch-action:manipulation}
+button{line-height:1.35}
+input,select{min-height:44px}
+p{overflow-wrap:break-word}
+.page-wrap{scroll-margin-top:84px}
+.page-intro p,.home-hero-copy>p,.featured-course-copy p{line-height:1.75}
+.course-card p,.lesson-copy,.practice-intro p,.assessment-intro p{line-height:1.75}
+.side-nav button{min-height:46px}
+.top-actions button,.text-link{min-height:40px}
+.site-footer{line-height:1.6}
+@media(max-width:760px){
+ body{font-size:15px}
+ .page-wrap{padding-bottom:calc(104px + env(safe-area-inset-bottom))}
+ .mobile-bottom-nav{padding-bottom:env(safe-area-inset-bottom)}
+ .mobile-bottom-nav button{min-height:54px}
+ .mobile-toggle{min-width:44px;min-height:44px}
+ .top-search{min-height:44px}
+ .category-tabs button{min-height:48px}
+ .course-card p,.lesson-copy{font-size:14.5px}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+}
+@media(forced-colors:active){
+ :focus-visible{outline:2px solid Highlight}
+ .skip-link{border:1px solid ButtonText}
+}

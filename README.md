@@ -37,6 +37,7 @@ The current sample activity is a communication-learning prototype, not a clinica
 ## Documentation
 - docs/PRODUCT_SPEC.md
 - docs/RESEARCH_AND_RND.md
+- docs/MARKET_AND_COMPETITOR_RESEARCH.md
 - docs/CLINICAL_CONTENT_GOVERNANCE.md
 - docs/MODULE_AUTHORING_TEMPLATE.md
 - docs/ROADMAP.md

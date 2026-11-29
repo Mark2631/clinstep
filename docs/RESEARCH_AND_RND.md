@@ -1,0 +1,63 @@
+# ClinStep — Research and Product R&D
+Research snapshot: 29 November 2026. This is desk research, not completed primary market validation.
+
+## Executive view
+There is a credible educational problem space: students need structured preparation and repeated opportunities to reason through clinical situations. Digital learning can complement skills-lab teaching, but cannot establish psychomotor competence or replace supervised clinical experience.
+
+The opportunity is not another video library. Established competitors already have large catalogues, OSCE stations, checklists, quizzes and virtual-patient tools. ClinStep should test a narrower advantage: local curriculum mapping, educator-controlled content, low-friction mobile access and a coherent preparation loop.
+
+## Evidence review
+- Alharbi et al. (2024), BMC Medical Education, systematic review of simulation-based learning in nursing programmes. Simulation is a useful educational approach; long-term retention evidence remains an important gap. https://doi.org/10.1186/s12909-024-06080-z
+- Systematic review of virtual clinical learning in nursing education reports benefits for problem-solving, communication and core professional competencies when integrated into nursing education. https://pubmed.ncbi.nlm.nih.gov/40241119/
+- 2025 systematic review/meta-analysis of desktop virtual-patient simulation reports improved clinical reasoning, knowledge and self-confidence, but no significant effects for satisfaction or anxiety. https://pubmed.ncbi.nlm.nih.gov/41950798/
+- Review of high-fidelity simulation and virtual technology describes complementary roles: virtual learning can support foundational preparation while high-fidelity simulation develops practical and team skills. https://pubmed.ncbi.nlm.nih.gov/40865007/
+
+Interpretation: support preparation before and reflection after supervised practice. Do not claim a phone-based scenario replaces tactile, sterile, equipment-based or patient-facing practice.
+
+## Kenyan context
+The Nursing Council of Kenya's 2020 online teaching guidance lists virtual simulation, videos and case studies as possible modalities for teaching skills. The same document states that real-world clinical experience is core to nursing and midwifery education, virtual scenarios cannot replace direct patient practice, and practical assessments follow NCK requirements after prerequisite clinical placements.
+
+Source: NCK, Guidelines for Conducting Online Teaching and Learning for Nursing and Midwifery Programs During Interruptions (2020). https://nckenya.org/wp-content/uploads/2024/05/Guidelines-for-Online-Teaching-and-Learning-2020.pdf
+
+This is a starting point, not a substitute for checking current NCK standards, curricula, institution manuals and assessment rules before publication.
+
+## Competitor landscape
+**Geeky Medics:** public OSCE guides, written explanations, videos and checklists; interactive OSCE stations, quizzes, flashcards, virtual patients and group practice. Sources: https://geekymedics.com/ ; https://app.geekymedics.com/ ; https://support.geekymedics.com/en/article/an-introduction-to-geeky-medics-18d8khi/ ; https://support.geekymedics.com/en/article/whats-the-difference-between-osce-guides-and-osce-stations-1pfx1nh/
+
+**Oxford Medical Simulation:** virtual clinical simulation and scenario-based practice; more institutional/simulation-centred than a lightweight student study companion. Pricing and customer research remain open.
+
+**Laerdal:** established healthcare simulation and training ecosystem, including equipment and learning products. A reference point for simulation standards and institutional workflows, not a direct one-to-one competitor.
+
+## Competitive implication
+Do not try to beat mature providers on catalogue size or AI features. Test:
+1. Mapping to a specific Kenyan programme, unit and year.
+2. Local educator review and traceable source references.
+3. Simple mobile-first rehearsal with useful feedback.
+4. Clear distinction between digital practice and hands-on competence.
+5. Open access to basic learning without forced sign-up.
+
+These are hypotheses, not proven advantages.
+
+## Market hypotheses and tests
+| Hypothesis | Evidence needed | Test |
+|---|---|---|
+| Students feel underprepared | Repeated student accounts, educator confirmation | 10–15 student interviews |
+| Students need repeatable practice outside skills labs | Frequency/type of practice gaps | Short student diary |
+| Existing resources are fragmented or misaligned | Audit current course outline and resources | One-programme resource map |
+| Educators will review digital content | Time, incentive and governance concerns | 3–5 educator interviews |
+| Institutions may pay for trusted content | Buyer, budget and procurement route | Institution discovery calls |
+| Open access improves activation | Start/completion/return rates | No-sign-up pilot |
+
+Ask about a recent real preparation experience, resources used, where they got stuck, how they practised and what feedback they received. Avoid leading questions.
+
+## Initial market wedge
+Start with one institution, one programme, one year and one course unit. Nursing is the current working wedge, subject to confirmation with an educator. Select a first module only after checking learning outcomes, source availability, qualified reviewer, risk and student value.
+
+## Business model hypotheses
+After proving repeat value and educator trust, test free foundations with paid advanced pathways, a low-cost student plan, institution-funded cohort access or educator content partnerships. Do not add payments before validating the paying customer. Avoid ads in clinical learning screens.
+
+## Risks
+Clinical misinformation; curriculum mismatch; overclaiming competence; copyright infringement; privacy exposure; weak retention; uncertain monetization; connectivity constraints. Mitigate with review governance, source mapping, versioning, permission records, data minimization and lightweight pages.
+
+## Limitations
+Competitor pages are promotional. Review findings aggregate heterogeneous settings and cannot be assumed to transfer directly to every Kenyan institution. The NCK source is from 2020 and must be checked against current rules. Public comments are qualitative anecdotes, not representative statistics. This document does not establish market size or willingness to pay.

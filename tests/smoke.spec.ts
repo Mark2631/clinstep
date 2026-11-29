@@ -12,7 +12,7 @@ test("a learner can open a course, practise a scenario and submit an assessment"
   await page.getByRole("button", { name: /Continue to assessment/ }).click();
 
   const answers = page.locator('.assessment-question input[type="radio"]');
-  await expect(answers).toHaveCount(3);
+  await expect(answers).toHaveCount(9);
   for (let i = 0; i < 3; i += 1) {
     await answers.nth(i * 3).check();
   }

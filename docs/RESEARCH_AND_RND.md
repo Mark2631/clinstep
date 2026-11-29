@@ -93,3 +93,22 @@ ClinStep adopts the usability principles without copying Alison's visual design 
 - Other course topics shown as in-development pathways with relevant external references rather than fake finished lessons.
 
 This is an interface and content-structure prototype, not evidence of learning effectiveness or product-market fit. The next validation step is observation with healthcare students on low-cost Android devices and review by a qualified clinical educator.
+
+
+## November 2026 — investor-demo product expansion
+
+The public prototype now includes four learner routes: hand hygiene, clinical communication, patient safety and a guided introduction to vital signs. The routes intentionally use different source organisations and distinguish video-led material from concept and reflection lessons.
+
+Newly verified resources:
+- AHRQ TeamSTEPPS SBAR in Inpatient Medical Teams (1:36): https://www.ahrq.gov/teamstepps-program/resources/additional/sbar.html
+- RegisteredNurseRN, How to Check Vital Signs: https://www.youtube.com/watch?v=JpGuSxDQ8js
+- WHO handwashing demonstration: https://www.youtube.com/watch?v=3PmVJQUCm4E
+- WHO handrub demonstration: https://www.youtube.com/watch?v=ZnSjFr6J9HI
+
+Photography used in the prototype is real Pexels photography, not generated imagery:
+- Sahil Singh, nursing students practising patient care: https://www.pexels.com/photo/nursing-students-practicing-patient-care-35645504/
+- Sahil Singh, medical student practising with a training manikin: https://www.pexels.com/photo/medical-student-practicing-on-training-manikin-35645513/
+- Sahil Singh, nursing students and instructor in simulation: https://www.pexels.com/photo/nursing-students-in-clinical-training-with-mannequin-35645507/
+- Yusuf Çelik, student with nursing textbook: https://www.pexels.com/photo/female-student-in-lab-with-nursing-textbook-32213306/
+
+The current product adds local saved courses, course progress, assessment results, lesson resume, a learner library and a clearer pilot proposition. This is a demo-quality product hypothesis, not validated demand or evidence of learning gains. No active-user, retention, revenue or institutional adoption figures are claimed.

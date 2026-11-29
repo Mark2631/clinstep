@@ -50,6 +50,7 @@ The six current learning paths are curated study routes around public resources 
 See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/INVESTOR_BRIEF.md.
 
 ## Documentation
+- docs/BRAND_AND_MEDIA_GUIDE.md
 - docs/PRODUCT_SPEC.md
 - docs/INVESTOR_BRIEF.md
 - docs/PILOT_TESTER_GUIDE.md

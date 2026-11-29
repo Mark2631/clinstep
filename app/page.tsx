@@ -169,7 +169,7 @@ export default function Home(){
  const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState("All courses");const [query,setQuery]=useState("");const [courseId,setCourseId]=useState<string|null>(null);const [lesson,setLesson]=useState(0);const [tab,setTab]=useState<Tab>("learn");const [mobileNav,setMobileNav]=useState(false);
  const raw=useSyncExternalStore(subscribe,readProgress,()=>"");const progress=useMemo(()=>parseProgress(raw),[raw]);const active=courses.find(c=>c.id===courseId)||null;
  const filtered=courses.filter(c=>(category==="All courses"||c.category===category)&&(c.title+" "+c.category+" "+c.description).toLowerCase().includes(query.toLowerCase()));
- const done=progress.completed.length;const lastCourse=courses.find(c=>c.id===progress.lastCourse);
+ const lastCourse=courses.find(c=>c.id===progress.lastCourse);
  function openCourse(c:Course){const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab("learn");saveProgress({...progress,lastCourse:c.id,lastLesson:start});setMobileNav(false);}
  function selectLesson(n:number){if(!active)return;setLesson(n);saveProgress({...progress,lastCourse:active.id,lastLesson:n});}
  function completeLesson(){if(!active)return;const completed=[...new Set([...progress.completed,active.id+":"+lesson])];const next=Math.min(lesson+1,active.lessons.length-1);saveProgress({...progress,completed,lastCourse:active.id,lastLesson:next});if(lesson<active.lessons.length-1)setLesson(next);}

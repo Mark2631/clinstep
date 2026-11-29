@@ -11,7 +11,7 @@ export const metadata: Metadata = {
     title: "ClinStep",
     description: "Prepare with purpose. Practise with confidence.",
     type: "website",
-    images: [{ url: "/og-cover.jpg", width: 1200, height: 630, alt: "ClinStep clinical learning" }]
+    images: [{ url: "https://images.pexels.com/photos/35645504/pexels-photo-35645504.jpeg?auto=compress&cs=tinysrgb&w=1200", width: 1200, height: 630, alt: "Nursing students practising in a clinical simulation lab" }]
   }
 };
 export const viewport: Viewport = { themeColor: "#174d70", width: "device-width", initialScale: 1 };

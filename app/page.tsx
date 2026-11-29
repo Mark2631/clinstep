@@ -191,10 +191,10 @@ function Profile({name,setName,programme,setProgramme,year,setYear,saved,onSave,
 }
 
 export default function Home(){
- const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>("All courses");
+ const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>(programmes[1]);
  const [profile,setProfile]=useState({name:"",programme:"" as Programme,year:""});
  const [profileName,setProfileName]=useState("");const [profileProgramme,setProfileProgramme]=useState<Programme>("All courses");const [profileYear,setProfileYear]=useState("");
- useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("clinstep-profile-v1")||"{}");setProfile({name:typeof p.name==="string"?p.name:"",programme:programmes.includes(p.programme)?p.programme:"All courses",year:typeof p.year==="string"?p.year:""});}catch{}},[]);
+ useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("clinstep-profile-v1")||"{}");setProfile({name:typeof p.name==="string"?p.name:"",programme:programmes.includes(p.programme)?p.programme:programmes[1],year:typeof p.year==="string"?p.year:""});}catch{}},[]);
  const [query,setQuery]=useState("");const [query,setQuery]=useState("");const [courseId,setCourseId]=useState<string|null>(null);const [lesson,setLesson]=useState(0);const [tab,setTab]=useState<Tab>("learn");const [mobileNav,setMobileNav]=useState(false);
  const raw=useSyncExternalStore(subscribe,readProgress,()=>"");const progress=useMemo(()=>parseProgress(raw),[raw]);const active=courses.find(c=>c.id===courseId)||null;
  const filtered=courses.filter(c=>(category==="All courses"||(courseProgrammes[c.id]||[]).includes(category))&&(c.title+" "+c.category+" "+c.description+" "+(courseProgrammes[c.id]||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
@@ -203,7 +203,7 @@ export default function Home(){
  function startStage(stage:Tab){const c=lastCourse||courses[0];const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab(stage);saveProgress({...progress,lastCourse:c.id,lastLesson:start});setMobileNav(false);}
  function selectLesson(n:number){if(!active)return;setLesson(n);saveProgress({...progress,lastCourse:active.id,lastLesson:n});}
  function completeLesson(){if(!active)return;const completed=[...new Set([...progress.completed,active.id+":"+lesson])];const next=Math.min(lesson+1,active.lessons.length-1);saveProgress({...progress,completed,lastCourse:active.id,lastLesson:next});if(lesson<active.lessons.length-1)setLesson(next);}
- function go(next:Screen){setScreen(next);setCourseId(null);setMobileNav(false);if(next==="profile"){setProfileName(profile.name);setProfileProgramme(profile.programme||"All courses");setProfileYear(profile.year);}}
+ function go(next:Screen){setScreen(next);setCourseId(null);setMobileNav(false);if(next==="profile"){setProfileName(profile.name);setProfileProgramme(profile.programme||programmes[1]);setProfileYear(profile.year);}}
  function saveProfile(){const next={name:profileName.trim(),programme:profileProgramme,year:profileYear};setProfile(next);localStorage.setItem("clinstep-profile-v1",JSON.stringify(next));setScreen("home");}
  function saveScore(score:number){if(!active)return;saveProgress({...progress,scores:{...progress.scores,[active.id]:score},lastCourse:active.id,lastLesson:active.lessons.length-1});}
  function toggleSaved(id:string){const saved=progress.savedCourses.includes(id)?progress.savedCourses.filter(x=>x!==id):[...progress.savedCourses,id];saveProgress({...progress,savedCourses:saved});}

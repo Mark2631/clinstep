@@ -45,7 +45,7 @@ Video lesson; concept lesson; reading/resource link; guided reflection; knowledg
 Draft; In review; Approved; Published; Needs update; Archived. Curated external resources must be labelled as external and attributed to the publisher. In-review procedure steps must not be presented as approved instruction.
 
 ## First-release scope
-Included: public access without login, responsive course-led interface, subject browsing, search, four guided learning paths, embedded curated video resources, fictional scenario practice, knowledge checks, saved courses, local progress and documentation.
+Included: public access without login, responsive course-led interface, subject browsing, search, six guided learning paths, embedded curated video resources, fictional scenario practice, knowledge checks, saved courses, local progress and documentation.
 Excluded: backend, database, user accounts, cloud sync, AI, student uploads, payments, ads, video hosting, institution dashboard and clinical competency claims.
 
 ## Data and privacy

@@ -21,7 +21,7 @@
 - No database, paid backend, AI service or sign-up requirement
 
 ## Run locally
-Requirements: Node.js 20.9+ and npm.
+Requirements: Node.js 22.x and npm.
 
     npm install
     npm run dev

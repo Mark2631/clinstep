@@ -26,7 +26,7 @@ A learner can:
 5. Complete a low-stakes knowledge check and save the result.
 6. Return to the last lesson and save courses for later.
 
-The public demo currently contains four guided learning paths:
+The public demo currently contains six guided learning paths:
 - Hand hygiene in healthcare — WHO learning resources.
 - Clear communication in clinical teams — AHRQ TeamSTEPPS / SBAR.
 - Foundations of patient safety — WHO Patient Safety Curriculum Guide.
@@ -67,7 +67,7 @@ Do not build institutional dashboards, cloud progress or paid features until a p
 - No user accounts, database, AI service or paid backend.
 - Lesson completion, assessment scores and saved courses are stored in browser local storage; they do not sync between devices.
 - Videos are embedded from their original publishers; the user may need an internet connection and YouTube availability.
-- The app has four guided paths and a working Learn → Practise → Assess flow.
+- The app has six guided paths and a working Learn → Practise → Assess flow.
 
 **Not yet demonstrated:** active users, retention, learning gains, institutional adoption, clinical educator approval, revenue, or willingness to pay. No traction numbers should be claimed.
 
@@ -150,7 +150,7 @@ There is no proven moat at prototype stage. The intended defensibility is truste
 
 ## Five-minute live demo sequence
 
-1. **Home (30 seconds):** point out the real clinical-learning photography, subject categories and four seeded paths. Explain that these are curated routes, not claims of institutional approval.
+1. **Home (30 seconds):** point out the real clinical-learning photography, subject categories and six seeded paths. Explain that these are curated routes, not claims of institutional approval.
 2. **Open hand hygiene (60 seconds):** show the course scope, source, lesson outline and embedded WHO video. Open the video on YouTube if the room's network blocks embeds.
 3. **Learn (60 seconds):** move through the lesson outline and mark one lesson complete. Show the visible progress change.
 4. **Practise (45 seconds):** choose a response in the fictional scenario and explain why the feedback is shown immediately.

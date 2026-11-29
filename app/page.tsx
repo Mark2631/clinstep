@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import type { ReactNode } from "react";
 
 type Module = { id:string; title:string; category:string; duration:string; summary:string; status:"Sample activity"|"In review"|"Coming next"; outcomes:string[] };
 const modules:Module[]=[
@@ -17,7 +18,7 @@ const questions=[
 type View="Overview"|"Explore skills"|"My learning"|"About";
 type Progress={completed:string[];lastOpened:string|null};
 const initial:Progress={completed:[],lastOpened:null};
-function Icon({name}:{name:string}){const common={width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};const p:Record<string,React.ReactNode>={grid:<><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,book:<><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></>,chart:<><path d="M4 19V5M4 19h17M7 15l4-4 3 2 5-6"/></>,info:<><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>,search:<><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></>,arrow:<><path d="M5 12h14m-6-6 6 6-6 6"/></>,check:<path d="m5 12 4 4L19 6"/>,clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,shield:<><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></>,menu:<><path d="M4 7h16M4 12h16M4 17h16"/></>,close:<path d="m6 6 12 12M18 6 6 18"/>};return <svg {...common} aria-hidden="true">{p[name]||p.info}</svg>}
+function Icon({name}:{name:string}){const common={width:18,height:18,viewBox:"0 0 24 24",fill:"none",stroke:"currentColor",strokeWidth:1.7,strokeLinecap:"round" as const,strokeLinejoin:"round" as const};const p:Record<string,ReactNode>={grid:<><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></>,book:<><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21z"/><path d="M4 5.5v13A2.5 2.5 0 0 1 6.5 16H20"/></>,chart:<><path d="M4 19V5M4 19h17M7 15l4-4 3 2 5-6"/></>,info:<><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></>,search:<><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></>,arrow:<><path d="M5 12h14m-6-6 6 6-6 6"/></>,check:<path d="m5 12 4 4L19 6"/>,clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,shield:<><path d="M12 3 20 6v5c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z"/><path d="m9 12 2 2 4-4"/></>,menu:<><path d="M4 7h16M4 12h16M4 17h16"/></>,close:<path d="m6 6 12 12M18 6 6 18"/>};return <svg {...common} aria-hidden="true">{p[name]||p.info}</svg>}
 function readProgress():Progress{try{const s=localStorage.getItem("clinstep-progress-v1");if(!s)return initial;const p=JSON.parse(s) as Progress;return{completed:Array.isArray(p.completed)?p.completed:[],lastOpened:p.lastOpened||null}}catch{return initial}}
 
 export default function Home(){

@@ -1,6 +1,6 @@
 {
-  "name":"ClinStep — Clinical Skills Preparation","short_name":"ClinStep",
-  "description":"Structured learning and rehearsal for healthcare students.",
-  "start_url":"/","display":"standalone","background_color":"#f7f8f6","theme_color":"#f7f8f6",
+  "name":"ClinStep — Learn, Practice, Assess","short_name":"ClinStep",
+  "description":"Learn clinical concepts, practise decisions and assess understanding before supervised practical learning.",
+  "start_url":"/","display":"standalone","background_color":"#f7f8f6","theme_color":"#174d70",
   "icons":[{"src":"/icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
 }

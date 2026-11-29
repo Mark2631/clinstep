@@ -1,19 +1,18 @@
 # ClinStep
 
-**Prepare for clinical practice.** ClinStep is an open-access, mobile-first learning workspace for healthcare students. It is designed around Learn → Practise → Assess → Reflect.
+**Learn the skill. Understand the why.** ClinStep is an open-access learning platform for healthcare students. It brings course discovery, video-led lessons, guided study routes and knowledge checks into one simple learning experience.
 
-> ClinStep is an educational preparation tool. It does not replace clinical placement, supervised skills-lab teaching, institutional protocols or formal assessment of hands-on competence.
+> ClinStep supports preparation. It does not replace clinical placement, supervised skills-lab teaching, institutional protocols or formal assessment of hands-on competence.
 
-## Current release
-Static-first Next.js application for Vercel. No account, database, AI API or paid backend is required.
-
-- Overview dashboard, skills library, search and progress view
-- Sample learning activity with Learn, Practise and Assess stages
-- Browser-local progress persistence
-- Clinical review status and visible safety boundaries
+## Current experience
+- Course-led home feed, subject browsing and searchable catalogue
+- Structured course pages with lesson outlines and progress
+- Embedded YouTube learning resources from trusted public publishers
+- Two available WHO hand-hygiene video courses, with source links
+- Additional course pathways clearly marked as in development, with links to relevant external learning references
+- Browser-local lesson progress; no account required
 - Responsive layout and public access
-- Product, R&D, architecture, governance, roadmap and authoring documentation
-- GitHub Actions quality workflow
+- No database, paid backend, AI service or sign-up requirement
 
 ## Run locally
 Requirements: Node.js 20.9+ and npm.
@@ -29,10 +28,18 @@ Quality checks:
     npm run lint
     npm run build
 
-## Clinical content policy
-No clinical procedure is approved because it was drafted, uploaded or AI-generated. Every module needs curriculum mapping, authoritative references, qualified review, versioning and dates. See docs/CLINICAL_CONTENT_GOVERNANCE.md.
+## Content and clinical governance
+ClinStep distinguishes curated external learning resources from original ClinStep clinical instruction. External video embeds retain publisher attribution and source links. Procedure content must be mapped to a relevant curriculum, supported by authoritative references, reviewed by a qualified educator, versioned and dated before it is presented as approved instruction.
 
-The current sample activity is a communication-learning prototype, not a clinical procedure or competency assessment.
+The currently available hand-hygiene courses are guided study around WHO resources. They are not a local institutional protocol or a practical competency assessment. See docs/CLINICAL_CONTENT_GOVERNANCE.md.
+
+## Research and design references
+- Alison's course structure: Course → Module → Topic → Assessment
+- Alison's recent learner-dashboard redesign: clearer course progress, simplified navigation and grouped learning tools
+- WHO infection prevention and control learning resources
+- Kenya-specific student connectivity and device-access research
+
+See docs/MARKET_AND_COMPETITOR_RESEARCH.md and docs/RESEARCH_AND_RND.md.
 
 ## Documentation
 - docs/PRODUCT_SPEC.md
@@ -44,4 +51,4 @@ The current sample activity is a communication-learning prototype, not a clinica
 - docs/ARCHITECTURE.md
 
 ## Principles
-Clinical accuracy before content volume. Useful learning loops over decorative gamification. Mobile-first and low-bandwidth-aware. Open access. No AI/backend dependency. Complete flows only.
+Useful learning over decorative gamification. Human editorial design. Mobile-first and low-bandwidth-aware. Open access. No AI/backend dependency. No unsupported clinical claims. Every visible action should lead somewhere useful.

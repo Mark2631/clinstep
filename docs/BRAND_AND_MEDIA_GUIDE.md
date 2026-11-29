@@ -35,20 +35,20 @@ A knowledge check is not a practical skills assessment. Hands-on procedures requ
 
 ## Photography register
 
-All current course photography is credited to Sahil Singh via Pexels. The original Pexels pages identify these images as free stock photos. Keep photographer credit visible and link to the source page wherever the image is displayed.
+All current interface photography is selected from individual Unsplash photo pages and delivered through the matching images.unsplash.com CDN assets. Do not use random-source endpoints, generic search thumbnails or Pexels images. Each photograph has a visible contributor credit and links to its original Unsplash page.
 
-| Learning path | Photo credit | Original source |
+| Learning path / placement | Contributor | Original source |
 |---|---|---|
-| Hand hygiene | Sahil Singh / Pexels | https://www.pexels.com/photo/nursing-students-practicing-patient-care-35645504/ |
-| Clinical communication | Sahil Singh / Pexels | https://www.pexels.com/photo/medical-student-practicing-on-training-manikin-35645513/ |
-| Patient safety | Sahil Singh / Pexels | https://www.pexels.com/photo/nurse-trainee-with-medical-dummy-in-simulation-lab-35645531/ |
-| Vital signs | Sahil Singh / Pexels | https://www.pexels.com/photo/nursing-student-practicing-with-medical-mannequin-35645518/ |
-| Standard precautions | Sahil Singh / Pexels | https://www.pexels.com/photo/nurses-training-with-medical-mannequin-in-simulation-lab-35645529/ |
-| Patient identification | Sahil Singh / Pexels | https://www.pexels.com/photo/medical-training-simulation-with-mannequin-and-student-35645532/ |
+| Home hero — clinical simulation training | Navy Medicine | https://unsplash.com/photos/medical-students-practice-on-a-dummy-in-a-hospital-bed-tz6R39IjUQE |
+| Clinical communication | Navy Medicine | https://unsplash.com/photos/doctor-listens-to-patients-chest-with-stethoscope-bJGlmBnsFs8 |
+| Vital signs | Patty Brito | https://unsplash.com/photos/woman-in-scrubs-holding-heart-shaped-stethoscope-Y-3Dt0us7e0 |
+| Patient safety | Nappy | https://unsplash.com/photos/a-person-holding-a-stethoscope-vkqr2zpOPhQ |
+| Standard precautions | Bermix Studio | https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0 |
+| Patient identification | National Cancer Institute | https://unsplash.com/photos/person-sitting-while-using-laptop-computer-and-green-stethoscope-near-NFvdKIhxYlU |
 
-Pexels licensing reference: https://www.pexels.com/license/
+Unsplash licence reference: https://unsplash.com/license
 
-Do not use an image as evidence of a procedure. A photograph may illustrate the learning environment, but the procedure itself must be taught through reviewed instructional content and an appropriate demonstration. Do not use synthetic imagery to represent a real clinical procedure.
+The photographs are illustrative, not clinical teaching evidence. Alt text must describe what the image actually shows. Do not describe a stethoscope portrait as a mannequin demonstration or imply that a generic photograph teaches a procedure.
 
 ## Video register
 

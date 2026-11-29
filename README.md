@@ -15,7 +15,7 @@
 - Fictional scenario practice with explanatory feedback
 - Knowledge checks with locally saved scores
 - Saved courses and browser-local learning progress
-- Real clinical-learning photography credited to Pexels photographers
+- Real clinical-learning photography credited to Unsplash photographers
 - Browser-local lesson progress, assessment results and saved courses; no account required
 - Automated Playwright checks for course, practice, assessment, persistence, search and course-state isolation
 - Responsive layout and public access

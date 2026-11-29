@@ -5,7 +5,7 @@ test("a learner can open a course, practise a scenario and submit an assessment"
   await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
 
   await expect(page.getByRole("heading", { name: "Hand hygiene in healthcare" })).toBeVisible();
-  await page.getByRole("button", { name: /Practise/ }).click();
+  await page.getByRole("button", { name: /Practice/ }).click();
   await expect(page.locator(".practice-question")).toBeVisible();
   await page.locator(".practice-option").nth(1).click();
   await expect(page.locator(".practice-feedback")).toBeVisible();
@@ -27,14 +27,17 @@ test("lesson progress and assessment results survive a page reload", async ({ pa
   await expect(page.locator(".lesson-heading")).toContainText("LESSON 02");
 
   await page.reload();
-  await page.getByRole("button", { name: /Continue learning/ }).click();
+  await page.getByRole("button", { name: "Continue learning" }).click();
   await expect(page.locator(".lesson-heading")).toContainText("LESSON 02");
-  await page.locator(".top-actions button").click();
+  await page.getByRole("button", { name: "My learning" }).click();
   await expect(page.locator(".learning-summary")).toContainText("1");
 });
 
 test("course search returns results and gives a useful empty state", async ({ page }) => {
   await page.goto("/");
+  await page.getByRole("button", { name: "Explore courses" }).click();
+  await page.getByRole("button", { name: "All courses" }).click();
+
   const search = page.getByRole("textbox", { name: "Search courses" });
   await search.fill("Vital signs");
   await expect(page.getByRole("heading", { name: "Vital signs: a guided introduction" })).toBeVisible();
@@ -48,16 +51,15 @@ test("course search returns results and gives a useful empty state", async ({ pa
 test("course practice state does not leak into another course", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
-  await page.getByRole("button", { name: /Practise/ }).click();
+  await page.getByRole("button", { name: /Practice/ }).click();
   await page.locator(".practice-option").first().click();
   await expect(page.locator(".practice-feedback")).toBeVisible();
 
   await page.getByRole("button", { name: /Back to learning library/ }).click();
   await page.getByRole("button", { name: /Open Clear communication in clinical teams/ }).first().click();
-  await page.getByRole("button", { name: /Practise/ }).click();
+  await page.getByRole("button", { name: /Practice/ }).click();
   await expect(page.locator(".practice-feedback")).toHaveCount(0);
 });
-
 
 test("keyboard users can skip to main content", async ({ page }) => {
   await page.goto("/");
@@ -75,4 +77,18 @@ test("mobile navigation exposes its expanded state", async ({ page }) => {
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
   await expect(page.locator("#primary-navigation")).toHaveClass(/sidebar-open/);
+});
+
+test("student profile is saved locally and restored after reload", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "My profile" }).click();
+  await page.getByLabel("Full name").fill("Pilot Student");
+  await page.getByLabel("Year of study").selectOption("Year 2");
+  await page.getByRole("button", { name: /Save profile/ }).click();
+
+  await expect(page.getByRole("button", { name: "Open profile" })).toContainText("Pilot");
+  await page.reload();
+  await page.getByRole("button", { name: "Open profile" }).click();
+  await expect(page.getByLabel("Full name")).toHaveValue("Pilot Student");
+  await expect(page.getByLabel("Year of study")).toHaveValue("Year 2");
 });

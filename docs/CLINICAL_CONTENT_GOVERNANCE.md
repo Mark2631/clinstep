@@ -54,3 +54,11 @@ Capture module/version, section and issue description; optional contact only. Ne
 
 ## AI policy
 AI may assist formatting, drafting or translation only under human oversight. It is not an authoritative source, reviewer or approver. The initial ClinStep release does not use AI.
+
+
+## Additional authoritative source used in the student preview
+- CDC, Standard Precautions for All Patient Care: https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html
+- CDC, Core Infection Prevention and Control Practices: https://www.cdc.gov/infection-control/hcp/core-practices/
+- CDC, Donning and Doffing PPE in Clinical Laboratories video: https://www.youtube.com/watch?v=tB_u8EJt1iE
+
+These are source materials for concept-level study only. The embedded video does not constitute a locally approved PPE procedure or a competency checklist.

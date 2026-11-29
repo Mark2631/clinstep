@@ -21,7 +21,7 @@ const courses: Course[] = [
 {
  id:"hand-hygiene", title:"Hand hygiene in healthcare", category:"Infection prevention", level:"Foundations", duration:"25 min",
  description:"Understand the five moments for hand hygiene and compare handrub with handwashing using WHO learning resources.",
- image:photoTeam, imageAlt:"Nursing students in blue scrubs practising patient care with a medical mannequin", imageCredit:"Navy Medicine", imageSource:"https://unsplash.com/photos/medical-students-practice-on-a-dummy-in-a-hospital-bed-tz6R39IjUQE",
+ image:photoTeam, imageAlt:"U.S. Navy Medicine personnel completing a scenario-based clinical training exercise in a hospital simulation room", imageCredit:"Navy Medicine", imageSource:"https://unsplash.com/photos/medical-students-practice-on-a-dummy-in-a-hospital-bed-tz6R39IjUQE",
  source:"World Health Organization", sourceUrl:"https://www.who.int/teams/integrated-health-services/infection-prevention-control/hand-hygiene/training-tools",
  lessons:[
   {title:"Why clean hands matter",minutes:4,videoId:"ZnSjFr6J9HI",videoTitle:"WHO: How to handrub? With alcohol-based formulation",paragraphs:["Hand hygiene is a core infection prevention measure. In healthcare, hands can transfer microorganisms between people, equipment and the care environment.","This course uses the World Health Organization (WHO) hand hygiene resources. It is a guided study route, not a substitute for your institution’s current infection-prevention policy or supervised skills assessment."],bullets:["Recognise when hand hygiene is needed.","Identify the five moments described by WHO.","Distinguish handrub from handwashing."]},
@@ -44,7 +44,7 @@ const courses: Course[] = [
 {
  id:"clinical-communication",title:"Clear communication in clinical teams",category:"Clinical communication",level:"Foundations",duration:"20 min",
  description:"Learn a structured way to share important information, clarify understanding and make a clear request within a care team.",
- image:photoSkills,imageAlt:"Medical student in blue scrubs practising with a patient training manikin", imageCredit:"Navy Medicine", imageSource:"https://unsplash.com/photos/doctor-listens-to-patients-chest-with-stethoscope-bJGlmBnsFs8",
+ image:photoSkills,imageAlt:"Healthcare professional using a stethoscope during a clinical examination", imageCredit:"Navy Medicine", imageSource:"https://unsplash.com/photos/doctor-listens-to-patients-chest-with-stethoscope-bJGlmBnsFs8",
  source:"Agency for Healthcare Research and Quality · TeamSTEPPS",sourceUrl:"https://www.ahrq.gov/teamstepps-program/curriculum/communication/tools/sbar.html",
  lessons:[
   {title:"Why structured communication helps",minutes:4,paragraphs:["Clinical teams exchange information across roles, shifts and settings. A structured approach can make a message easier to follow and can help a team member raise a concern clearly.","This route introduces SBAR as a communication framework. It does not provide patient-specific advice. Use the communication and escalation procedures required by your institution."],bullets:["Keep the message focused.","Share relevant context.","Make the request or next step explicit."]},
@@ -66,7 +66,7 @@ const courses: Course[] = [
 {
  id:"patient-safety",title:"Foundations of patient safety",category:"Patient safety",level:"Foundations",duration:"22 min",
  description:"Explore safety culture, teamwork, speaking up and learning from incidents through a WHO curriculum resource.",
- image:photoSafety,imageAlt:"Nurse trainee studying beside a medical training mannequin in a simulation lab", imageCredit:"Nappy", imageSource:"https://unsplash.com/photos/a-person-holding-a-stethoscope-vkqr2zpOPhQ",
+ image:photoSafety,imageAlt:"Healthcare professional holding a stethoscope in a clinical setting", imageCredit:"Nappy", imageSource:"https://unsplash.com/photos/a-person-holding-a-stethoscope-vkqr2zpOPhQ",
  source:"World Health Organization · Patient Safety Curriculum Guide",sourceUrl:"https://www.who.int/publications/i/item/9789241501958",
  lessons:[
   {title:"Patient safety is a team responsibility",minutes:5,paragraphs:["Patient safety education considers how people, processes, equipment and the care environment interact. A systems perspective looks beyond individual blame and asks how safer conditions can be created.","The WHO multi-professional Patient Safety Curriculum Guide was developed for learners in nursing, medicine, midwifery, dentistry and pharmacy."],bullets:["Notice hazards and changing conditions.","Communicate concerns early through local channels.","Work within your role, training and supervision."]},
@@ -88,7 +88,7 @@ const courses: Course[] = [
 {
  id:"vital-signs",title:"Vital signs: a guided introduction",category:"Clinical skills",level:"Foundations",duration:"24 min",
  description:"Build a structured understanding of common observations, measurement context and when to seek supervision.",
- image:photoVitals,imageAlt:"Nursing student practising a clinical skill on a medical mannequin in a training laboratory",imageCredit:"Patty Brito",imageSource:"https://unsplash.com/photos/woman-in-scrubs-holding-heart-shaped-stethoscope-Y-3Dt0us7e0",
+ image:photoVitals,imageAlt:"Healthcare worker in scrubs holding a stethoscope",imageCredit:"Patty Brito",imageSource:"https://unsplash.com/photos/woman-in-scrubs-holding-heart-shaped-stethoscope-Y-3Dt0us7e0",
  source:"RegisteredNurseRN · educational video resource",sourceUrl:"https://www.youtube.com/watch?v=JpGuSxDQ8js",
  lessons:[
   {title:"Why observations matter",minutes:7,videoId:"JpGuSxDQ8js",videoTitle:"RegisteredNurseRN: How to Check Vital Signs",paragraphs:["Vital signs are observations that help a care team understand a person's current condition and changes over time. Their meaning depends on the person, context, measurement method and the wider clinical picture.","This lesson links to a demonstration from RegisteredNurseRN. The video is an external educational resource; it is not a substitute for your programme's current skills checklist or local clinical policy."],bullets:["Know which observations your programme expects you to study.","Use the equipment and method taught in your skills lab.","Do not interpret a number in isolation."]},
@@ -111,7 +111,7 @@ const courses: Course[] = [
 {
  id:"standard-precautions",title:"Standard precautions in healthcare",category:"Infection prevention",level:"Foundations",duration:"28 min",
  description:"Understand the risk-based principles that help protect patients, healthcare workers and care environments across settings.",
- image:photoPrecautions,imageAlt:"Nursing students practising patient care with a medical mannequin in a simulation lab",imageCredit:"Bermix Studio",imageSource:"https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0",
+ image:photoPrecautions,imageAlt:"Medical textbooks and a stethoscope arranged for student study",imageCredit:"Bermix Studio",imageSource:"https://unsplash.com/photos/a-stethoscope-sitting-on-top-of-a-pile-of-books-00heEp9LFP0",
  source:"World Health Organization · Infection prevention and control pre-service curriculum (2025)",sourceUrl:"https://www.who.int/publications/i/item/9789240109964",references:[{label:"CDC · Standard Precautions for All Patient Care",url:"https://www.cdc.gov/infection-control/hcp/basics/standard-precautions.html"},{label:"CDC · Core Infection Prevention Practices",url:"https://www.cdc.gov/infection-control/hcp/core-practices/"}],
  lessons:[
   {title:"Why standard precautions matter",minutes:6,paragraphs:["Standard precautions are a foundation for preventing transmission of infection during healthcare. They apply to patient care broadly and are selected using an assessment of likely exposure and the care context.","The US Centers for Disease Control and Prevention (CDC) describes standard precautions as applying to all patient care. The World Health Organization's 2025 pre-service curriculum is designed for students across nursing, medicine, midwifery, dentistry, public health and allied health programmes.","This is a concept-level learning route. It does not teach a complete PPE procedure or replace your institution's infection-prevention manual."],bullets:["Think about exposure risk, not assumptions about a patient's diagnosis.","Use the current precautions and procedures taught by your institution.","Protect patients, healthcare workers and the care environment."]},
@@ -134,7 +134,7 @@ const courses: Course[] = [
 {
  id:"patient-identification",title:"Patient identification and safer care",category:"Patient safety",level:"Foundations",duration:"24 min",
  description:"Explore why identification errors happen, how teams reduce risk and why reliable communication matters.",
- image:photoIdentification,imageAlt:"Medical students practising a patient-care scenario with a training mannequin",imageCredit:"National Cancer Institute",imageSource:"https://unsplash.com/photos/person-sitting-while-using-laptop-computer-and-green-stethoscope-near-NFvdKIhxYlU",
+ image:photoIdentification,imageAlt:"Laptop and stethoscope arranged for healthcare learning and study",imageCredit:"National Cancer Institute",imageSource:"https://unsplash.com/photos/person-sitting-while-using-laptop-computer-and-green-stethoscope-near-NFvdKIhxYlU",
  source:"World Health Organization · Patient Safety Solutions",sourceUrl:"https://www.who.int/teams/integrated-health-services/patient-safety/research/patient-safety-solutions",
  lessons:[
   {title:"Why identification is a patient-safety issue",minutes:5,paragraphs:["Identification errors can occur when care teams rely on assumptions, incomplete information, interruptions or similar names and circumstances. A mismatch can affect many parts of care, including tests, records and transitions between teams.","The World Health Organization identifies patient identification as a patient-safety solution and includes the topic in its multi-professional patient-safety curriculum."],bullets:["Treat identification as a safety process, not an administrative formality.","Be alert to interruptions and incomplete information.","Never assume that a familiar face or location is enough."]},

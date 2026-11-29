@@ -57,3 +57,22 @@ test("course practice state does not leak into another course", async ({ page })
   await page.getByRole("button", { name: /Practise/ }).click();
   await expect(page.locator(".practice-feedback")).toHaveCount(0);
 });
+
+
+test("keyboard users can skip to main content", async ({ page }) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  await expect(page.locator(".skip-link")).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("#main-content")).toBeFocused();
+});
+
+test("mobile navigation exposes its expanded state", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  const toggle = page.getByRole("button", { name: "Toggle navigation" });
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await toggle.click();
+  await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(page.locator("#primary-navigation")).toHaveClass(/sidebar-open/);
+});

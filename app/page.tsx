@@ -80,7 +80,7 @@ const courses: Course[] = [
   {prompt:"What should a learner do after noticing a safety concern?",options:["Use the institution’s escalation process","Wait until the end of the term","Share it publicly online"],answer:0,explanation:"Use the approved local escalation and reporting channels."},
   {prompt:"What is a useful purpose of reviewing a near miss?",options:["Assign blame immediately","Identify process improvements","Avoid documenting it"],answer:1,explanation:"Learning from near misses can reveal process changes that reduce future risk."}
  ]
-}
+},
 {
  id:"vital-signs",title:"Vital signs: a guided introduction",category:"Clinical skills",level:"Foundations",duration:"24 min",
  description:"Build a structured understanding of common observations, measurement context and when to seek supervision.",

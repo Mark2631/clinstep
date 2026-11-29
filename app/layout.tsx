@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import type { ReactNode } from "react";
 import "./globals.css";
 export const metadata: Metadata = {
   title: "ClinStep — Prepare for clinical practice",
@@ -9,6 +10,6 @@ export const metadata: Metadata = {
   icons: { icon: "/icon.svg", apple: "/icon.svg" }
 };
 export const viewport: Viewport = { themeColor: "#f7f8fa", width: "device-width", initialScale: 1 };
-export default function RootLayout({children}: Readonly<{children: React.ReactNode}>) {
+export default function RootLayout({children}: Readonly<{children: ReactNode}>) {
   return <html lang="en"><body>{children}</body></html>;
 }

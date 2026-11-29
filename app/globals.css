@@ -158,3 +158,53 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d18a
  .home-hero-copy h1{font-size:45px}
  .stage-card{padding:17px}
 }
+
+
+/* Programme-first navigation, accessible iconography and student profile */
+.ui-icon{width:19px;height:19px;display:inline-block;flex:0 0 auto;vertical-align:middle}
+.side-nav button{display:flex;align-items:center;gap:12px;font-size:14px;min-height:46px}
+.side-nav button .ui-icon{color:#66808e}
+.top-actions{align-items:center}
+.profile-trigger{display:inline-flex;align-items:center;gap:7px;border:1px solid #dce4e5;background:#fff;padding:8px 11px;color:#35576a;font-size:12px;font-weight:700}
+.profile-trigger .ui-icon{width:17px;height:17px}
+.mobile-bottom-nav button .ui-icon{width:21px;height:21px}
+.category-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.category-tabs button{font-size:12px;line-height:1.35;padding:10px 13px;border:1px solid #dfe6e6;background:#fff;color:#566b76;min-height:40px}
+.category-tabs button.active-tab{background:#174d70;border-color:#174d70;color:#fff}
+.catalogue-count{font-size:12px}
+.profile-page{max-width:920px}
+.profile-layout{display:grid;grid-template-columns:180px minmax(0,1fr);gap:30px;align-items:start;background:#fff;border:1px solid var(--line);padding:30px;margin-top:25px}
+.profile-avatar{display:grid;place-items:center;align-content:center;gap:10px;aspect-ratio:1;background:#edf3f5;color:var(--blue);border:1px solid #dce7e9}
+.profile-avatar .ui-icon{width:40px;height:40px}
+.profile-avatar span{font-family:Georgia,serif;font-size:25px}
+.profile-form{display:grid;gap:17px;max-width:560px}
+.profile-form label{display:grid;gap:8px;color:#415966;font-size:13px;font-weight:700}
+.profile-form input,.profile-form select{width:100%;min-height:48px;border:1px solid #d7e0e1;background:#fff;padding:11px 13px;color:var(--ink);font:inherit;font-size:14px;border-radius:0}
+.profile-actions{display:flex;gap:10px;align-items:center;margin-top:4px}
+.profile-privacy{font-size:12px;color:#7b898f;margin:0}
+.profile-page .page-intro p{font-size:15px;line-height:1.7}
+body{font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+.page-wrap{font-size:14px}
+.page-intro p,.home-hero-copy>p,.featured-course-copy p{font-size:15px;line-height:1.7}
+.course-card p,.lesson-copy,.practice-intro p,.assessment-intro p{font-size:14px;line-height:1.7}
+.course-card h3{font-size:22px}
+.course-card-body{padding:19px}
+.course-card-progress,.card-topline{font-size:12px}
+.course-card .card-open,.text-link{font-size:13px}
+.section-heading h2,.section-title{font-size:25px}
+.eyebrow{font-size:11px;letter-spacing:1.1px}
+@media(max-width:760px){
+ .profile-layout{grid-template-columns:1fr;padding:18px;gap:20px}
+ .profile-avatar{width:104px}
+ .profile-form label{font-size:13px}
+ .profile-form input,.profile-form select{font-size:16px;min-height:49px}
+ .category-tabs{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+ .category-tabs button{font-size:12px;min-height:47px;padding:9px 10px;text-align:left}
+ .page-intro p,.home-hero-copy>p{font-size:14px}
+ .course-card p,.lesson-copy{font-size:14px}
+ .course-card h3{font-size:21px}
+ .section-heading h2,.section-title{font-size:23px}
+ .mobile-bottom-nav button{font-size:11px}
+ .mobile-bottom-nav button .ui-icon{width:22px;height:22px}
+ .topbar .mobile-toggle{font-size:22px}
+}

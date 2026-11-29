@@ -29,7 +29,7 @@ test("lesson progress and assessment results survive a page reload", async ({ pa
   await page.reload();
   await page.getByRole("button", { name: "Continue learning" }).click();
   await expect(page.locator(".lesson-heading")).toContainText("LESSON 02");
-  await page.getByRole("button", { name: "My learning" }).click();
+  await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
   await expect(page.locator(".learning-summary")).toContainText("1");
 });
 

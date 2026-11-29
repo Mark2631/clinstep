@@ -73,6 +73,8 @@ Do not build institutional dashboards, cloud progress or paid features until a p
 
 **Not yet demonstrated:** active users, retention, learning gains, institutional adoption, clinical educator approval, revenue, or willingness to pay. No traction numbers should be claimed.
 
+The app includes a short mobile feedback form. Testers choose a course, rate usefulness and share a written observation through their phone's native share sheet. Feedback is user-initiated; the prototype does not silently collect personal data or centralise progress.
+
 ## The next 30-day validation plan
 
 **Week 1 — Content and curriculum**
@@ -85,7 +87,7 @@ Do not build institutional dashboards, cloud progress or paid features until a p
 - Test with 5–8 students on their own Android phones.
 - Observe course discovery, video playback, lesson completion, scenario use and assessment submission.
 - Record where learners hesitate, misunderstand or abandon the flow.
-- Ask students what they currently use and what they would return to ClinStep for.
+- Ask students what they currently use and what they would return to ClinStep for. Collect the in-app feedback reports and compare them with observed behaviour.
 
 **Week 3 — Improve and re-test**
 - Fix the top usability problems.

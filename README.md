@@ -34,12 +34,12 @@ Quality checks:
     npm run typecheck
     npm run lint
     npm run build
-npm run test:e2e
+    npm run test:e2e
 
 ## Content and clinical governance
 ClinStep distinguishes curated external learning resources from original ClinStep clinical instruction. External video embeds retain publisher attribution and source links. Procedure content must be mapped to a relevant curriculum, supported by authoritative references, reviewed by a qualified educator, versioned and dated before it is presented as approved instruction.
 
-The currently available hand-hygiene courses are guided study around WHO resources. They are not a local institutional protocol or a practical competency assessment. See docs/CLINICAL_CONTENT_GOVERNANCE.md.
+The six current learning paths are curated study routes around public resources and concept-level material. They are not institution-approved protocols or practical competency assessments. Every path still needs local curriculum mapping and qualified educator review before it can be represented as approved teaching. See docs/CLINICAL_CONTENT_GOVERNANCE.md.
 
 ## Research and design references
 - Alison's course structure: Course → Module → Topic → Assessment
@@ -58,7 +58,6 @@ See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/IN
 - docs/CLINICAL_CONTENT_GOVERNANCE.md
 - docs/MODULE_AUTHORING_TEMPLATE.md
 - docs/ROADMAP.md
-- docs/PILOT_GUIDE.md
 - docs/ARCHITECTURE.md
 
 ## Principles

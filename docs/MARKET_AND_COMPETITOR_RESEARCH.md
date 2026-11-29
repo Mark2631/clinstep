@@ -147,3 +147,6 @@ The first UI iteration has been replaced by a course-led feed and learning room.
 4. Source each new video from a credible public institution or qualified educator and retain attribution.
 5. Build complete study routes only when source material and reviewer status are clear.
 6. Validate the interface with healthcare students and a clinical educator before expanding procedure content.
+
+
+The WHO also provides a free interactive learning game on the five moments for hand hygiene, developed collaboratively by the WHO Infection Prevention and Control Hub, WHO Academy, Marist University and Serious Games Interactive. ClinStep links to the external game rather than copying or rehosting it: https://5mgame.lxp.academy.who.int/ . WHO resource page: https://www.who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources

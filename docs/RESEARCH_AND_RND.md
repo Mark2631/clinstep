@@ -113,3 +113,24 @@ Photography used in the prototype is real Pexels photography, not generated imag
 - Yusuf Çelik, student with nursing textbook: https://www.pexels.com/photo/female-student-in-lab-with-nursing-textbook-32213306/
 
 The current product adds local saved courses, course progress, assessment results, lesson resume, a learner library and a clearer pilot proposition. This is a demo-quality product hypothesis, not validated demand or evidence of learning gains. No active-user, retention, revenue or institutional adoption figures are claimed.
+
+
+## 29 November 2026 — Product design evidence update
+
+### Findings
+
+- A November 2026 systematic review of scenario-based simulation learning included 52 studies and 4,774 pre-licensure nursing and midwifery learners. It found promising but uneven outcomes: only 55.8% of included studies reported statistically significant between-group superiority. More consistent benefits were associated with explicit learning frameworks, appropriately calibrated scenario difficulty and structured debriefing. This supports strengthening the Practice stage with reflection and feedback, not simply adding more quiz questions. Source: https://www.sciencedirect.com/science/article/pii/S1471595326003082
+- A September 2026 rapid review of video-assisted debriefing found some support when learning objectives involve skills or communication, but mixed effects on knowledge, confidence and self-efficacy. Video review should therefore be an optional, educator-guided enhancement rather than a core promise. Source: https://www.sciencedirect.com/science/article/pii/S1876139926001271
+- A 2023 KMTC Nairobi study of 259 nursing students reported that 65.1% faced unreliable internet access and 50.2% had difficulty accessing a computer. The sample is institution- and time-specific, not a national estimate. Source: https://repository.kemu.ac.ke/items/e99f956c-3bbe-40ff-8360-cee88c7c5e60
+- A 2026 study of 200 upgrading nursing students in a resource-constrained Kenyan university setting found that infrastructure factors—including stable internet, computer availability and powered learning spaces—were associated with online-learning quality. Source: https://oapub.org/edu/index.php/ejes/article/view/7038
+
+### Product implications
+
+1. Keep the first screen light. Load the hero image with priority, lazy-load course imagery, and do not create YouTube players until the learner chooses Play.
+2. Preserve written lesson content alongside video. Future offline support should start with text, checklists and low-size learning resources before attempting offline video.
+3. Make the Practice stage a structured learning loop: scenario briefing → learner decision → explanation → reflection → educator-led debrief where available. Do not represent self-reflection as an assessment of clinical competence.
+4. Keep Assess focused on knowledge checks with explanations and a clear invitation to revisit relevant lessons.
+5. Test on ordinary Android phones and mobile data. Measure video-start success, lesson completion, return-to-course behaviour and learner comprehension; do not rely on page views alone.
+6. Do not expand into high-risk procedural instruction until each module has a mapped curriculum outcome, authoritative references, qualified educator review, version date and local-protocol boundary.
+
+These findings inform product priorities; they do not establish that ClinStep itself improves learning outcomes. Student and educator testing is still required.

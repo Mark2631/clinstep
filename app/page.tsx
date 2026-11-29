@@ -12,6 +12,7 @@ type Course = {
 };
 const photoTeam = "https://images.pexels.com/photos/35645530/pexels-photo-35645530.jpeg?auto=compress&cs=tinysrgb&w=1400";
 const photoSkills = "https://images.pexels.com/photos/35645513/pexels-photo-35645513.jpeg?auto=compress&cs=tinysrgb&w=1200";
+const photoStudy = "https://images.pexels.com/photos/32213306/pexels-photo-32213306.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const courses: Course[] = [
 {
  id:"hand-hygiene", title:"Hand hygiene in healthcare", category:"Infection prevention", level:"Foundations", duration:"25 min",
@@ -61,7 +62,7 @@ const courses: Course[] = [
 {
  id:"patient-safety",title:"Foundations of patient safety",category:"Patient safety",level:"Foundations",duration:"22 min",
  description:"Explore safety culture, teamwork, speaking up and learning from incidents through a WHO curriculum resource.",
- image:photoTeam,imageAlt:"Students working together during clinical simulation",
+ image:photoStudy,imageAlt:"Healthcare student studying with a nursing textbook",
  source:"World Health Organization · Patient Safety Curriculum Guide",sourceUrl:"https://www.who.int/publications/i/item/9789241501958",
  lessons:[
   {title:"Patient safety is a team responsibility",minutes:5,paragraphs:["Patient safety education considers how people, processes, equipment and the care environment interact. A systems perspective looks beyond individual blame and asks how safer conditions can be created.","The WHO multi-professional Patient Safety Curriculum Guide was developed for learners in nursing, medicine, midwifery, dentistry and pharmacy."],bullets:["Notice hazards and changing conditions.","Communicate concerns early through local channels.","Work within your role, training and supervision."]},

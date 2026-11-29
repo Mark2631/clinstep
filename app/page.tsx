@@ -13,6 +13,7 @@ type Course = {
 const photoTeam = "https://images.pexels.com/photos/35645504/pexels-photo-35645504.jpeg?auto=compress&cs=tinysrgb&w=1400";
 const photoSkills = "https://images.pexels.com/photos/35645513/pexels-photo-35645513.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const photoStudy = "https://images.pexels.com/photos/32213306/pexels-photo-32213306.jpeg?auto=compress&cs=tinysrgb&w=1200";
+const photoVitals = "https://images.pexels.com/photos/35645518/pexels-photo-35645518.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const courses: Course[] = [
 {
  id:"hand-hygiene", title:"Hand hygiene in healthcare", category:"Infection prevention", level:"Foundations", duration:"25 min",
@@ -84,7 +85,7 @@ const courses: Course[] = [
 {
  id:"vital-signs",title:"Vital signs: a guided introduction",category:"Clinical skills",level:"Foundations",duration:"24 min",
  description:"Build a structured understanding of common observations, measurement context and when to seek supervision.",
- image:"https://images.pexels.com/photos/35645507/pexels-photo-35645507.jpeg?auto=compress&cs=tinysrgb&w=1200",imageAlt:"Nursing students and an instructor learning with a patient simulator in a clinical training room",imageCredit:"Sahil Singh / Pexels",
+ image:photoVitals,imageAlt:"Nursing student practising a clinical skill on a medical mannequin in a training laboratory",imageCredit:"Sahil Singh / Pexels",
  source:"RegisteredNurseRN · educational video resource",sourceUrl:"https://www.youtube.com/watch?v=JpGuSxDQ8js",
  lessons:[
   {title:"Why observations matter",minutes:7,videoId:"JpGuSxDQ8js",videoTitle:"RegisteredNurseRN: How to Check Vital Signs",paragraphs:["Vital signs are observations that help a care team understand a person's current condition and changes over time. Their meaning depends on the person, context, measurement method and the wider clinical picture.","This lesson links to a demonstration from RegisteredNurseRN. The video is an external educational resource; it is not a substitute for your programme's current skills checklist or local clinical policy."],bullets:["Know which observations your programme expects you to study.","Use the equipment and method taught in your skills lab.","Do not interpret a number in isolation."]},

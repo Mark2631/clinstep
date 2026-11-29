@@ -11,13 +11,17 @@
 - [x] Browser-local progress
 - [x] Clinical review states and safety boundary
 - [x] Product, R&D, architecture and governance documentation
-- [ ] Git-connected Vercel deployment
+- [ ] Git-connected Vercel deployment (manual public deployment is available; automatic Git deployment remains unconfigured)
 - [ ] Remote build, lint and type checks
 - [ ] Real-device Android and slow-network QA
 - [ ] Android/slow-network testing
 - [ ] Accessibility audit
 
 ## Phase 1 — Validate the first real module
+
+A six-path student preview is now seeded for usability testing. It is not yet a clinically approved curriculum collection. Use `docs/PILOT_GUIDE.md` for the student test script. The two new concept routes are based on WHO/CDC sources; they still require local educator review before being described as approved course content.
+
+
 
 The current public demo has four guided learning paths for product demonstration. None should be represented as institution-approved clinical procedure content until the review gates below are met.
 1. Select one nursing programme, institution, year and course unit.

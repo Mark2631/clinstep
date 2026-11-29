@@ -3,16 +3,23 @@
 ## Phase 0 — Foundation
 - [x] Public-facing application shell and open access
 - [x] Overview, Explore, My learning and About views
-- [x] Searchable catalogue and sample Learn → Practise → Assess loop
+- [x] Searchable four-path catalogue and Learn → Practise → Assess loop
+- [x] Embedded videos from original publishers
+- [x] Fictional scenario practice with feedback
+- [x] Saved assessment scores and saved courses
+- [x] Browser-local lesson resume and course progress
 - [x] Browser-local progress
 - [x] Clinical review states and safety boundary
 - [x] Product, R&D, architecture and governance documentation
 - [ ] Git-connected Vercel deployment
 - [ ] Remote build, lint and type checks
+- [ ] Real-device Android and slow-network QA
 - [ ] Android/slow-network testing
 - [ ] Accessibility audit
 
 ## Phase 1 — Validate the first real module
+
+The current public demo has four guided learning paths for product demonstration. None should be represented as institution-approved clinical procedure content until the review gates below are met.
 1. Select one nursing programme, institution, year and course unit.
 2. Obtain current approved curriculum, procedure manual and skills-lab/OSCE materials with permission.
 3. Recruit a qualified nursing educator.

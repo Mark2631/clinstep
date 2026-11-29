@@ -13,7 +13,6 @@ Working line: **Learn the skill. Understand the why.**
 
 ## Design direction
 The interface takes inspiration from the clarity and course structure of mature learning platforms such as Alison, without reproducing its identity or screens.
-
 - Editorial, human-feeling typography and restrained colour.
 - Course cards and subject categories are the primary discovery pattern.
 - Course pages show scope, estimated time, source and a visible lesson outline.

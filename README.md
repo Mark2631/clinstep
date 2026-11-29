@@ -8,10 +8,13 @@
 - Course-led home feed, subject browsing and searchable catalogue
 - Structured course pages with lesson outlines and progress
 - Embedded YouTube learning resources from trusted public publishers
-- Two available WHO hand-hygiene video courses, with source links
-- A direct link to the WHO five-moments interactive learning game
-- Additional course pathways clearly marked as in development, with links to relevant external learning references
-- Browser-local lesson progress; no account required
+- Four guided learning paths covering hand hygiene, clinical communication, patient safety and vital-sign concepts
+- Embedded YouTube demonstrations from WHO, AHRQ TeamSTEPPS and RegisteredNurseRN
+- Fictional scenario practice with explanatory feedback
+- Knowledge checks with locally saved scores
+- Saved courses and browser-local learning progress
+- Real clinical-learning photography credited to Pexels photographers
+- Browser-local lesson progress, assessment results and saved courses; no account required
 - Responsive layout and public access
 - No database, paid backend, AI service or sign-up requirement
 
@@ -40,10 +43,11 @@ The currently available hand-hygiene courses are guided study around WHO resourc
 - WHO infection prevention and control learning resources
 - Kenya-specific student connectivity and device-access research
 
-See docs/MARKET_AND_COMPETITOR_RESEARCH.md and docs/RESEARCH_AND_RND.md.
+See docs/MARKET_AND_COMPETITOR_RESEARCH.md, docs/RESEARCH_AND_RND.md and docs/INVESTOR_BRIEF.md.
 
 ## Documentation
 - docs/PRODUCT_SPEC.md
+- docs/INVESTOR_BRIEF.md
 - docs/RESEARCH_AND_RND.md
 - docs/MARKET_AND_COMPETITOR_RESEARCH.md
 - docs/CLINICAL_CONTENT_GOVERNANCE.md

@@ -18,12 +18,12 @@ const courses: Course[] = [
   { id:"clinical-learning", title:"Preparing for the skills laboratory", category:"Study skills", level:"Starter", duration:"15 min", description:"Plan a purposeful practice session, set learning goals and make the most of educator feedback.", lessons:["Set a clear learning goal","Prepare questions","Use feedback","Reflect after practice"], source:"ClinStep learning team", sourceUrl:"https://www.who.int/publications/i/item/simulation-training-in-nursing-and-midwifery-education", status:"Coming soon", kind:"Guided study" }
 ];
 const categories = ["All courses","Infection prevention","Patient safety","Clinical communication","Patient assessment","Study skills"];
-type Progress = { completed: string[]; lastCourse: string | null };
-const EMPTY: Progress = { completed: [], lastCourse: null };
+type Progress = { completed: string[]; lastCourse: string | null; lastLesson: number };
+const EMPTY: Progress = { completed: [], lastCourse: null, lastLesson: 0 };
 const KEY = "clinstep-learning-v2";
 function readProgress(): string { return typeof window === "undefined" ? "" : window.localStorage.getItem(KEY) || ""; }
 function subscribe(cb:()=>void){ window.addEventListener("storage",cb); window.addEventListener("clinstep-change",cb); return ()=>{window.removeEventListener("storage",cb);window.removeEventListener("clinstep-change",cb)}; }
-function parseProgress(raw:string):Progress { try { const p=JSON.parse(raw); return {completed:Array.isArray(p.completed)?p.completed:[],lastCourse:p.lastCourse||null}; } catch { return EMPTY; } }
+function parseProgress(raw:string):Progress { try { const p=JSON.parse(raw); return {completed:Array.isArray(p.completed)?p.completed:[],lastCourse:p.lastCourse||null,lastLesson:Number.isInteger(p.lastLesson)?Math.max(0,p.lastLesson):0}; } catch { return EMPTY; } }
 function saveProgress(p:Progress){window.localStorage.setItem(KEY,JSON.stringify(p));window.dispatchEvent(new Event("clinstep-change"));}
 function Mark(){return <svg className="brand-symbol" viewBox="0 0 40 40" aria-hidden="true"><path d="M5 8h13v9h8v8h9v10H5z" fill="currentColor"/><path d="M11 14h7m-1 9h9m-1 8h8" stroke="#fff" strokeWidth="2.4" strokeLinecap="round"/></svg>}
 function Arrow(){return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}
@@ -43,8 +43,8 @@ export default function Home(){
   const available=courses.filter(c=>c.status==="Available");
   const filtered=courses.filter(c=>(category==="All courses"||c.category===category)&&(c.title+" "+c.category+" "+c.description).toLowerCase().includes(query.toLowerCase()));
   const completed=progress.completed.length;
-  function openCourse(c:Course){if(c.status!=="Available")return;setCourseId(c.id);setLesson(0);saveProgress({...progress,lastCourse:c.id});setMobileNav(false);}
-  function finishLesson(){if(!active)return;const done=[...new Set([...progress.completed,active.id+":"+lesson])];saveProgress({...progress,completed:done,lastCourse:active.id});if(lesson<active.lessons.length-1)setLesson(lesson+1);}
+  function openCourse(c:Course){if(c.status!=="Available")return;const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);saveProgress({...progress,lastCourse:c.id,lastLesson:start});setMobileNav(false);}
+  function finishLesson(nextLesson:number){if(!active)return;const done=[...new Set([...progress.completed,active.id+":"+lesson])];saveProgress({...progress,completed:done,lastCourse:active.id,lastLesson:nextLesson});if(nextLesson<active.lessons.length)setLesson(nextLesson);}
   function go(screenName:Screen){setScreen(screenName);setCourseId(null);setMobileNav(false);}
   return <div className="app-shell">
     <aside className={"sidebar "+(mobileNav?"sidebar-open":"")}>
@@ -64,7 +64,7 @@ export default function Home(){
         <div className="top-actions"><button onClick={()=>go("my-learning")}>My learning</button><span className="profile-dot">S</span></div>
       </header>
       <div className="page-wrap">
-        {active ? <CourseRoom course={active} lesson={lesson} setLesson={setLesson} completed={progress.completed} onComplete={finishLesson} onBack={()=>setCourseId(null)}/> :
+        {active ? <CourseRoom course={active} lesson={lesson} completed={progress.completed} onSelectLesson={(n)=>{setLesson(n);saveProgress({...progress,lastCourse:active.id,lastLesson:n});}} onComplete={finishLesson} onBack={()=>setCourseId(null)}/> :
         screen==="home" ? <HomeFeed onOpen={openCourse} onBrowse={()=>go("catalogue")} onCategory={(c)=>{setCategory(c);go("catalogue")}}/> :
         screen==="catalogue" ? <section className="catalogue-page">
           <div className="page-intro"><div className="overline">THE CLINSTEP LIBRARY</div><h1>Find your next lesson.</h1><p>Short courses and guided study routes for healthcare students.</p></div>
@@ -96,14 +96,14 @@ function CourseCard({course,onOpen}:{course:Course;onOpen:(c:Course)=>void}){
   <div className="course-card-body"><div className="course-card-meta">{course.category} <span>·</span> {course.level}</div><h3>{course.title}</h3><p>{course.description}</p><div className="card-bottom"><span><Clock/> {course.duration}</span><span className={course.status==="Available"?"status-live":"status-soon"}>{course.status}</span></div>{course.status==="Available"?<button className="card-open" onClick={()=>onOpen(course)}>View course <Arrow/></button>:<a className="card-open source-open" href={course.sourceUrl} target="_blank" rel="noreferrer">Study external source ↗</a>}</div>
  </article>
 }
-function CourseRoom({course,lesson,setLesson,completed,onComplete,onBack}:{course:Course;lesson:number;setLesson:(n:number)=>void;completed:string[];onComplete:()=>void;onBack:()=>void}){
+function CourseRoom({course,lesson,onSelectLesson,completed,onComplete,onBack}:{course:Course;lesson:number;onSelectLesson:(n:number)=>void;completed:string[];onComplete:(nextLesson:number)=>void;onBack:()=>void}){
  const [answer,setAnswer]=useState<number|null>(null);const [checked,setChecked]=useState(false);
  const done=course.lessons.filter((_,i)=>completed.includes(course.id+":"+i)).length;
  const last=lesson===course.lessons.length-1;
  return <section className="course-room">
   <button className="back-link" onClick={onBack}>← Course library</button>
   <div className="course-room-head"><div><div className="course-meta">{course.category.toUpperCase()} <span>·</span> {course.level.toUpperCase()}</div><h1>{course.title}</h1><p>{course.description}</p></div><div className="course-progress"><b>{Math.round(done/course.lessons.length*100)}%</b><span>course progress</span></div></div>
-  <div className="room-layout"><aside className="lesson-outline"><div className="outline-top"><b>COURSE CONTENT</b><span>{done}/{course.lessons.length}</span></div><div className="outline-track"><i style={{width:(done/course.lessons.length*100)+"%"}}/></div>{course.lessons.map((t,i)=><button key={t} className={lesson===i?"lesson-current":""} onClick={()=>{setLesson(i);setAnswer(null);setChecked(false)}}><span className="lesson-index">{completed.includes(course.id+":"+i)?"✓":String(i+1).padStart(2,"0")}</span><span>{t}</span></button>)}</aside>
+  <div className="room-layout"><aside className="lesson-outline"><div className="outline-top"><b>COURSE CONTENT</b><span>{done}/{course.lessons.length}</span></div><div className="outline-track"><i style={{width:(done/course.lessons.length*100)+"%"}}/></div>{course.lessons.map((t,i)=><button key={t} className={lesson===i?"lesson-current":""} onClick={()=>{onSelectLesson(i);setAnswer(null);setChecked(false)}}><span className="lesson-index">{completed.includes(course.id+":"+i)?"✓":String(i+1).padStart(2,"0")}</span><span>{t}</span></button>)}</aside>
    <article className="lesson-content">
     <div className="lesson-heading"><span>LESSON {String(lesson+1).padStart(2,"0")} OF {String(course.lessons.length).padStart(2,"0")}</span><span><Clock/> {course.duration}</span></div>
     <h2>{course.lessons[lesson]}</h2>
@@ -111,7 +111,7 @@ function CourseRoom({course,lesson,setLesson,completed,onComplete,onBack}:{cours
     {(course.id==="hand-hygiene"||course.id==="handwashing")?<HandHygieneLesson lesson={lesson}/>:<div className="lesson-placeholder"><h3>Learning material is being prepared.</h3><p>This course will open when its lesson content has been checked against current guidance and reviewed by a qualified educator.</p></div>}
     <div className="source-line">Learning reference: <a href={course.sourceUrl} target="_blank" rel="noreferrer">{course.source} ↗</a></div>
     {(course.id==="hand-hygiene"||course.id==="handwashing")&&lesson===course.lessons.length-1?<div className="knowledge-check"><div className="overline">QUICK KNOWLEDGE CHECK</div><h3>Which hand hygiene method is recommended when hands are visibly soiled?</h3>{["Alcohol-based handrub","Soap and water","Gloves only"].map((v,i)=><button key={v} className={answer===i?"answer-selected":""} onClick={()=>{setAnswer(i);setChecked(false)}}>{v}</button>)}{checked?<p className={answer===1?"check-right":"check-wrong"}>{answer===1?"Correct.":"Not quite. " }WHO guidance says to wash hands with soap and water when visibly soiled.</p>:null}<button className="check-answer" disabled={answer===null} onClick={()=>setChecked(true)}>Check answer</button></div>:null}
-    <div className="lesson-controls"><button className="outline-button" disabled={lesson===0} onClick={()=>{setLesson(lesson-1);setAnswer(null);setChecked(false)}}>Previous lesson</button><button className="solid-button" onClick={()=>{if((course.id==="hand-hygiene"||course.id==="handwashing")&&lesson===course.lessons.length-1&&(!checked||answer!==1))return;onComplete();setAnswer(null);setChecked(false)}}>{last?"Complete course":"Mark lesson complete"} <Arrow/></button></div>
+    <div className="lesson-controls"><button className="outline-button" disabled={lesson===0} onClick={()=>{setLesson(lesson-1);setAnswer(null);setChecked(false)}}>Previous lesson</button><button className="solid-button" onClick={()=>{if((course.id==="hand-hygiene"||course.id==="handwashing")&&lesson===course.lessons.length-1&&(!checked||answer!==1))return;onComplete(last?lesson:lesson+1);setAnswer(null);setChecked(false)}}>{last?"Complete course":"Mark lesson complete"} <Arrow/></button></div>
    </article>
   </div>
   <div className="clinical-boundary"><b>Learning note</b><p>This is an independent learning resource. It does not replace your institution&apos;s current policy, skills-lab instruction or supervised assessment.</p></div>

@@ -38,7 +38,7 @@ test("course search returns results and gives a useful empty state", async ({ pa
   await page.getByRole("button", { name: "Explore courses" }).click();
   await page.getByRole("button", { name: "All courses" }).click();
 
-  const search = page.getByRole("textbox", { name: "Search courses" });
+  const search = page.getByRole("textbox", { name: "Search courses and skills" });
   await search.fill("Vital signs");
   await expect(page.getByRole("heading", { name: "Vital signs: a guided introduction" })).toBeVisible();
 

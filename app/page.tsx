@@ -13,7 +13,6 @@ type Course = {
 };
 const photoTeam = "https://images.pexels.com/photos/35645504/pexels-photo-35645504.jpeg?auto=compress&cs=tinysrgb&w=1400";
 const photoSkills = "https://images.pexels.com/photos/35645513/pexels-photo-35645513.jpeg?auto=compress&cs=tinysrgb&w=1200";
-const photoStudy = "https://images.pexels.com/photos/32213306/pexels-photo-32213306.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const photoVitals = "https://images.pexels.com/photos/35645518/pexels-photo-35645518.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const photoSafety = "https://images.pexels.com/photos/35645531/pexels-photo-35645531.jpeg?auto=compress&cs=tinysrgb&w=1200";
 const photoPrecautions = "https://images.pexels.com/photos/35645529/pexels-photo-35645529.jpeg?auto=compress&cs=tinysrgb&w=1200";

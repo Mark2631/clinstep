@@ -72,3 +72,89 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d18a
  .top-search input{min-width:0;font-size:10px}
  .top-actions{display:none}
 }
+
+/* ClinStep refreshed visual system — Unsplash photography and stethoscope identity */
+.brand{color:var(--blue);font-weight:800;letter-spacing:-.7px}
+.logo-mark{width:42px;height:42px}
+.mobile-brand .logo-mark{width:29px;height:29px}
+.home-hero{display:grid;grid-template-columns:1fr 1.02fr;min-height:390px;background:#fff;border:1px solid #e4e8e6;margin:0 0 22px;overflow:hidden}
+.home-hero-copy{padding:46px 38px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.eyebrow-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--coral);margin:0 7px 1px 0}
+.home-hero-copy h1{font-family:Georgia,"Times New Roman",serif;font-weight:500;font-size:clamp(42px,4.4vw,62px);line-height:.98;letter-spacing:-2px;margin:22px 0 16px;color:#172d3a}
+.home-hero-copy h1 em{font-style:italic;color:var(--blue)}
+.home-hero-copy>p{max-width:430px;font-size:14px;line-height:1.75;color:#697780;margin:0}
+.home-hero-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:24px 0 20px}
+.secondary-button{height:43px;padding:0 16px;border:1px solid #d8e0e1;background:#fff;color:#38566a;font-size:12px;font-weight:700}
+.secondary-button:hover{border-color:var(--blue);background:#f5f8f8}
+.home-trust-line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;color:#8a969b;font-size:9px;letter-spacing:.2px}
+.home-trust-line i{height:3px;width:3px;border-radius:50%;background:#bdc6c8}
+.home-hero-visual{position:relative;min-height:390px;background:#dce4e5;overflow:hidden}
+.home-hero-visual:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgba(8,27,39,.72))}
+.home-hero-visual>.cover-photo{position:absolute;inset:0;object-position:center 42%}
+.home-hero-visual .photo-credit{top:16px;left:16px}
+.hero-visual-label{position:absolute;z-index:2;left:25px;bottom:23px;color:white;display:grid;gap:9px}
+.hero-visual-label span{font-size:9px;letter-spacing:1.5px;font-weight:800}
+.hero-visual-label b{font-family:Georgia,serif;font-size:25px;line-height:1.12;font-weight:500}
+.pilot-notice{margin:0 0 35px}
+.stage-section{margin-bottom:43px}
+.stage-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.stage-card{position:relative;min-height:205px;text-align:left;border:1px solid #e1e7e6;background:#fff;padding:22px 20px 17px;color:var(--ink);display:flex;flex-direction:column;align-items:flex-start;transition:transform .18s,border-color .18s,box-shadow .18s}
+.stage-card:hover{transform:translateY(-2px);border-color:#9db3bd;box-shadow:0 8px 22px #183c4d0c}
+.stage-number{position:absolute;right:17px;top:17px;color:#bdc8ca;font-family:Georgia,serif;font-size:21px}
+.stage-icon{display:grid;place-items:center;width:37px;height:37px;background:#edf3f5;color:var(--blue);font-size:21px;margin-bottom:16px}
+.stage-practice .stage-icon{background:#f6eee9;color:#a85c43}
+.stage-assess .stage-icon{background:#edf2ef;color:#557665}
+.stage-card>b{font-family:Georgia,serif;font-size:22px;font-weight:500}
+.stage-card>p{font-size:11px;line-height:1.65;color:#75828a;margin:7px 0 15px;max-width:290px}
+.stage-link{display:flex;align-items:center;gap:7px;color:var(--blue);font-size:10px;font-weight:800;margin-top:auto}
+.stage-link svg{width:14px;height:14px}
+.featured-course-row{display:grid;grid-template-columns:34% 1fr;background:#fff;border:1px solid var(--line);margin-bottom:42px}
+.featured-course-image{position:relative;min-height:230px;overflow:hidden;background:#dfe5e5}
+.featured-course-image>.cover-photo{position:absolute;inset:0}
+.featured-course-copy{padding:27px 30px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center}
+.featured-course-copy h3{font-family:Georgia,serif;font-size:25px;font-weight:500;line-height:1.15;margin:9px 0}
+.featured-course-copy p{font-size:12px;color:#718089;line-height:1.7;max-width:560px;margin:0}
+.featured-course-copy .hero-meta{margin:13px 0}
+.mobile-bottom-nav{display:none}
+.course-image .course-photo-credit{background:rgba(12,31,43,.55);padding:4px 6px;border-radius:2px}
+.lesson-image-credit{font-size:9px;text-decoration:none}
+@media(max-width:760px){
+ .page-wrap{padding:16px 13px 95px}
+ .home-hero{grid-template-columns:1fr;margin-bottom:15px}
+ .home-hero-copy{padding:27px 21px 25px}
+ .home-hero-copy h1{font-size:43px;margin:15px 0 11px}
+ .home-hero-copy>p{font-size:12px;line-height:1.65}
+ .home-hero-actions{margin:17px 0 15px;width:100%}
+ .home-hero-actions .primary-button,.home-hero-actions .secondary-button{flex:1;padding:0 10px;font-size:11px}
+ .home-trust-line{font-size:8px;gap:7px}
+ .home-hero-visual{min-height:215px}
+ .hero-visual-label{left:17px;bottom:16px}
+ .hero-visual-label b{font-size:21px}
+ .pilot-notice{margin:0 0 24px}
+ .stage-section{margin-bottom:31px}
+ .stage-section .section-heading{margin-bottom:12px}
+ .stage-section .section-heading h2{font-size:20px;line-height:1.2}
+ .stage-grid{grid-template-columns:1fr;gap:8px}
+ .stage-card{min-height:0;padding:15px 16px 14px;display:grid;grid-template-columns:39px 1fr auto;column-gap:11px;align-items:center}
+ .stage-number{top:9px;right:12px;font-size:14px}
+ .stage-icon{grid-row:1/3;width:36px;height:36px;margin:0}
+ .stage-card>b{font-size:19px;padding-right:28px}
+ .stage-card>p{grid-column:2/4;margin:2px 0 7px;font-size:10px;max-width:none}
+ .stage-link{grid-column:2/4;font-size:9px}
+ .featured-course-row{grid-template-columns:1fr;margin-bottom:30px}
+ .featured-course-image{min-height:165px}
+ .featured-course-copy{padding:17px}
+ .featured-course-copy h3{font-size:22px}
+ .featured-course-copy p{font-size:11px}
+ .mobile-bottom-nav{position:fixed;z-index:40;left:0;right:0;bottom:0;height:62px;padding:5px 12px calc(5px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid #e1e7e5;display:grid;grid-template-columns:repeat(3,1fr);box-shadow:0 -5px 18px #122b3a0a}
+ .mobile-bottom-nav button{border:0;background:transparent;color:#7c8990;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:9px;font-weight:650}
+ .mobile-bottom-nav button span{font-size:19px;line-height:1.1}
+ .mobile-bottom-nav button.active{color:var(--blue)}
+ .site-footer{padding-bottom:85px}
+}
+@media(min-width:761px) and (max-width:1100px){
+ .home-hero{grid-template-columns:1fr 1fr}
+ .home-hero-copy{padding:28px}
+ .home-hero-copy h1{font-size:45px}
+ .stage-card{padding:17px}
+}

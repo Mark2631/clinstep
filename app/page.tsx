@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 
 type Lesson = { title: string; minutes: number; paragraphs: string[]; bullets?: string[]; videoId?: string; videoTitle?: string; videoSource?: string; };
 type Question = { prompt: string; options: string[]; answer: number; explanation: string; };
@@ -178,7 +178,7 @@ function SearchIcon(){return <svg viewBox="0 0 20 20" aria-hidden="true"><circle
 function Arrow(){return <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>}
 type Screen="home"|"catalogue"|"my-learning"|"about"|"profile";
 type Tab="learn"|"practice"|"assess";
-function Icon({name}:{name:"home"|"book"|"clock"|"user"|"info"|"chevron"}){const paths:Record<string,React.ReactNode>={
+function Icon({name}:{name:"home"|"book"|"clock"|"user"|"info"|"chevron"}){const paths:Record<string,ReactNode>={
  home:<><path d="m3 10 9-7 9 7"/><path d="M5 9v11h14V9M9 20v-6h6v6"/></>,
  book:<><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z"/><path d="M4 16a2 2 0 0 1 2-2h14M8 6h8"/></>,
  clock:<><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></>,
@@ -193,7 +193,7 @@ function Profile({name,setName,programme,setProgramme,year,setYear,saved,onSave,
 export default function Home(){
  const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>(programmes[1]);
  const [profile,setProfile]=useState({name:"",programme:"" as Programme,year:""});
- const [profileName,setProfileName]=useState("");const [profileProgramme,setProfileProgramme]=useState<Programme>("All courses");const [profileYear,setProfileYear]=useState("");
+ const [profileName,setProfileName]=useState("");const [profileProgramme,setProfileProgramme]=useState<Programme>(programmes[1]);const [profileYear,setProfileYear]=useState("");
  useEffect(()=>{try{const p=JSON.parse(localStorage.getItem("clinstep-profile-v1")||"{}");setProfile({name:typeof p.name==="string"?p.name:"",programme:programmes.includes(p.programme)?p.programme:programmes[1],year:typeof p.year==="string"?p.year:""});}catch{}},[]);
  const [query,setQuery]=useState("");const [query,setQuery]=useState("");const [courseId,setCourseId]=useState<string|null>(null);const [lesson,setLesson]=useState(0);const [tab,setTab]=useState<Tab>("learn");const [mobileNav,setMobileNav]=useState(false);
  const raw=useSyncExternalStore(subscribe,readProgress,()=>"");const progress=useMemo(()=>parseProgress(raw),[raw]);const active=courses.find(c=>c.id===courseId)||null;

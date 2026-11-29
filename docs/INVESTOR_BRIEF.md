@@ -31,6 +31,8 @@ The public demo currently contains six guided learning paths:
 - Clear communication in clinical teams — AHRQ TeamSTEPPS / SBAR.
 - Foundations of patient safety — WHO Patient Safety Curriculum Guide.
 - Vital signs: a guided introduction — RegisteredNurseRN video resource.
+- Standard precautions in healthcare — WHO 2025 infection-prevention curriculum and CDC reference material.
+- Patient identification and safer care — WHO patient-safety resources.
 
 The content is curated for demonstration and independent study. It is not yet mapped to one Kenyan institution's current curriculum or approved by a named clinical educator. The app states this limitation in the learner experience.
 
@@ -110,7 +112,7 @@ If the pilot demonstrates repeated learner use, educator alignment and a clear i
 
 Healthcare students are expected to arrive at practical sessions ready to apply what they have learned, but their preparation is often spread across notes, videos, checklists and informal resources. We are testing whether a guided learning route can make that preparation clearer and easier to repeat.
 
-ClinStep brings a course, its lessons, trusted demonstrations, a fictional practice scenario and a knowledge check into one mobile-first experience. A learner can start without an account, follow a sequence and return to their progress. The current demo includes hand hygiene, clinical communication, patient safety and an introduction to vital signs.
+ClinStep brings a course, its lessons, trusted demonstrations, a fictional practice scenario and a knowledge check into one mobile-first experience. A learner can start without an account, follow a sequence and return to their progress. The current demo includes hand hygiene, clinical communication, patient safety, vital-sign concepts, standard precautions and patient identification.
 
 We are deliberately not claiming that a phone can teach or certify hands-on clinical competence. The goal is to help students build understanding before supervised skills-lab practice, while keeping clinical educators and local curriculum requirements central.
 

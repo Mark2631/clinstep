@@ -8,10 +8,10 @@
 
 - Browse the current six student-preview learning paths by programme, discipline and level.
 - Search skill names, topics, sources and lesson text.
-- Open a Skill with four distinct stages: Learn, Procedure, Practice and Assess.
+- Open a Skill with Learn, Rehearse and Check; Prepare appears only when reviewed procedure content exists.
 - Rehearse fictional decisions, sequence reconstruction and spot-the-error exercises.
 - Complete outcome-mapped knowledge checks with explanatory feedback.
-- Track local lesson, practice and assessment history in a Skill Passport that is not a credential.
+- Track local lesson, rehearsal and knowledge-check history in a Learning record that is not a credential.
 - Create, read, update and delete private study notes inside a Skill.
 - Save Skills and resume learning without an account.
 - Prepare a clinical-content concern for sharing with maintainers. The static preview does not submit reports to a server.

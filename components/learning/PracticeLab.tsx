@@ -3,7 +3,7 @@
 import { useState } from "react";
 import type { PracticeItem, PracticeAttempt } from "../../lib/skills";
 
-export function PracticeLab({ items, onAttempt }: { items: PracticeItem[]; onAttempt: (attempt: Omit<PracticeAttempt, "attemptedAt">) => void }) {
+export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeItem[]; onAttempt: (attempt: Omit<PracticeAttempt, "attemptedAt">) => void; onContinue: () => void }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [choice, setChoice] = useState<number | null>(null);
   const [branchChoice, setBranchChoice] = useState<number | null>(null);
@@ -58,23 +58,26 @@ export function PracticeLab({ items, onAttempt }: { items: PracticeItem[]; onAtt
       </div>
 
       {active.type === "scenario" && (
-        <div className="practice-lab-card">
+        <div className="practice-lab-card practice-question">
           <div className="eyebrow">FICTIONAL SCENARIO</div>
           <h3>{active.title}</h3>
           <div className="scenario-card"><span>CONTEXT</span><p>{active.context}</p></div>
           <h4>{active.prompt}</h4>
           <div className="practice-lab-options">
             {active.options.map((option, index) => (
-              <button key={option.label} type="button" className={choice === index ? "chosen" : ""} onClick={() => { setChoice(index); setBranchChoice(null); onAttempt({ activityId: active.id, type: "scenario", correct: option.correct }); }}>
+              <button key={option.label} type="button" className={"practice-option " + (choice === index ? "chosen" : "")} onClick={() => { setChoice(index); setBranchChoice(null); onAttempt({ activityId: active.id, type: "scenario", correct: option.correct }); }}>
                 <span>{String.fromCharCode(65 + index)}</span>{option.label}
               </button>
             ))}
           </div>
           {choice !== null && (
-            <div className={active.options[choice].correct ? "practice-lab-feedback is-correct" : "practice-lab-feedback is-review"} role="status">
+            <div className={active.options[choice].correct ? "practice-lab-feedback practice-feedback is-correct" : "practice-lab-feedback practice-feedback is-review"} role="status">
               <strong>{active.options[choice].correct ? "Reasoning aligned" : "Review this choice"}</strong>
               <p>{active.options[choice].feedback}</p>
             </div>
+          )}
+          {choice !== null && (
+            <button className="primary-button practice-continue" type="button" onClick={onContinue}>Continue to assessment →</button>
           )}
           {choice !== null && active.options[choice].followUp && (
             <div className="practice-branch">

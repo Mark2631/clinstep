@@ -447,7 +447,7 @@ p{overflow-wrap:break-word}
 html,body{font-family:"Public Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3,h4,.section-title,.welcome-line h1,.page-intro h1,.course-card h3,.course-hero-copy h1,.lesson-content h2,.practice-lab-card h3,.assessment-intro h2,.assessment-question h3,.assessment-result h3,.procedure-heading h2,.procedure-panel h3,.featured-course-copy h3,.my-notebook-item h3,.study-notes-heading h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
 .primary-button{background:var(--coral);border-color:var(--coral);border-radius:4px;color:#121212}
-.primary-button:hover{background:#B75B40;border-color:#B75B40}
+.primary-button:hover{background:#D78668;border-color:#D78668;color:#121212}
 .learning-tabs button.active{color:var(--blue);border-color:var(--coral)}
 .progress-track i,.outline-track i{background:var(--coral)}
 .course-card{border:1px solid var(--line);border-radius:10px;box-shadow:none;overflow:hidden;background:var(--white)}
@@ -526,3 +526,14 @@ h1,h2,h3,h4,.section-title,.welcome-line h1,.page-intro h1,.course-card h3,.cour
  .assessment-result-card strong{font-size:27px}
 }
 @media(max-width:380px){.assessment-result-grid{grid-template-columns:1fr}.skill-card-meta{gap:10px}}
+
+/* Keep governance colors exclusive to governance states. */
+.open-pill{color:var(--blue);background:var(--blue-pale)}
+.assessment-status{background:#F0F2EF;color:var(--ink)}
+.assessment-outcome-complete{background:var(--blue-pale);color:var(--blue);border-left:3px solid var(--blue)}
+.practice-feedback.correct,.practice-lab-feedback.is-correct,.branch-feedback.is-correct,.answer-good{
+ background:var(--blue-pale);border-color:#D7E3E7;color:var(--blue)
+}
+.practice-feedback.review,.practice-lab-feedback.is-review,.branch-feedback.is-review,.answer-review{
+ background:#F2F1ED;border-color:#DDD9CE;color:#5D6263
+}

@@ -61,12 +61,29 @@ test("student can prepare a separate clinical content concern report", async ({ 
   await expect(page.getByRole("button", { name: "Prepare report" })).toBeEnabled();
 });
 
-test("My Learning includes an honest per-skill Passport state", async ({ page }) => {
+test("My Learning keeps per-skill lesson, practice and assessment history locally", async ({ page }) => {
   await openCommunicationSkill(page);
+  await page.getByRole("button", { name: /Mark lesson complete/ }).click();
+  await page.getByRole("button", { name: /Practice/ }).click();
+  await page.getByRole("button", { name: "Spot the error" }).click();
+  await page.getByRole("button", { name: /Opening/ }).click();
+  await page.getByRole("button", { name: /Assess/ }).click();
+  await page.locator(".assessment-question").nth(0).locator("label").nth(0).click();
+  await page.locator(".assessment-question").nth(1).locator("label").nth(0).click();
+  await page.locator(".assessment-question").nth(2).locator("label").nth(0).click();
+  await page.getByRole("button", { name: /Submit assessment/ }).click();
   await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
 
   await expect(page.getByRole("heading", { name: "Skill Passport" })).toBeVisible();
   await expect(page.locator(".skill-passport")).toContainText("Studying");
+  await expect(page.locator(".skill-passport")).toContainText("1 lesson");
+  await expect(page.locator(".skill-passport")).toContainText("1 practice attempt");
+  await expect(page.locator(".skill-passport")).toContainText("1 knowledge check");
   await expect(page.locator(".skill-passport")).toContainText("No educator observation recorded");
   await expect(page.getByText(/not a clinical competency logbook or credential/)).toBeVisible();
+
+  await page.reload();
+  await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
+  await expect(page.locator(".skill-passport")).toContainText("1 practice attempt");
+  await expect(page.locator(".skill-passport")).toContainText("1 knowledge check");
 });

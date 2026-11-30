@@ -1,0 +1,149 @@
+"use client";
+
+import { useState } from "react";
+import type { PracticeItem, PracticeAttempt } from "../../lib/skills";
+
+export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeItem[]; onAttempt: (attempt: Omit<PracticeAttempt, "attemptedAt">) => void; onContinue: () => void }) {
+  const [activeId, setActiveId] = useState(items[0]?.id ?? "");
+  const [choice, setChoice] = useState<number | null>(null);
+  const [branchChoice, setBranchChoice] = useState<number | null>(null);
+  const [sequenceOrder, setSequenceOrder] = useState<number[]>([]);
+  const [sequenceChecked, setSequenceChecked] = useState(false);
+  const [errorChoice, setErrorChoice] = useState<number | null>(null);
+
+  const active = items.find((item) => item.id === activeId) ?? items[0];
+  if (!active) return <div className="empty-learning"><h3>Practice is not available yet.</h3><p>This learning path does not contain a practice activity.</p></div>;
+
+  function selectItem(id: string) {
+    const next = items.find((item) => item.id === id);
+    setActiveId(id);
+    setChoice(null);
+    setBranchChoice(null);
+    setSequenceOrder(next?.type === "sequence" ? next.steps.map((_, index) => index) : []);
+    setSequenceChecked(false);
+    setErrorChoice(null);
+  }
+
+  function moveSequenceItem(index: number, direction: -1 | 1) {
+    setSequenceOrder((current) => {
+      const destination = index + direction;
+      if (destination < 0 || destination >= current.length) return current;
+      const next = current.slice();
+      [next[index], next[destination]] = [next[destination], next[index]];
+      return next;
+    });
+    setSequenceChecked(false);
+  }
+
+  const modes = items.map((item) => ({
+    id: item.id,
+    label: item.type === "scenario" ? "Scenario" : item.type === "sequence" ? "Sequence" : "Spot the error"
+  }));
+
+  return (
+    <section className="practice-lab" aria-label="Practice activities">
+      <div className="practice-lab-heading">
+        <div>
+          <div className="eyebrow">ACTIVE REHEARSAL</div>
+          <h2>Practise the decision, not just the answer.</h2>
+          <p>Work through the activity, then read the feedback. These fictional exercises support learning and do not assess hands-on competence.</p>
+        </div>
+      </div>
+      <div className="practice-mode-tabs" role="group" aria-label="Choose practice activity">
+        {modes.map((mode) => (
+          <button key={mode.id} type="button" className={active.id === mode.id ? "active" : ""} onClick={() => selectItem(mode.id)} aria-pressed={active.id === mode.id}>
+            {mode.label}
+          </button>
+        ))}
+      </div>
+
+      {active.type === "scenario" && (
+        <div className="practice-lab-card practice-question">
+          <div className="eyebrow">FICTIONAL SCENARIO</div>
+          <h3>{active.title}</h3>
+          <div className="scenario-card"><span>CONTEXT</span><p>{active.context}</p></div>
+          <h4>{active.prompt}</h4>
+          <div className="practice-lab-options">
+            {active.options.map((option, index) => (
+              <button key={option.label} type="button" className={"practice-option " + (choice === index ? "chosen" : "")} onClick={() => { setChoice(index); setBranchChoice(null); onAttempt({ activityId: active.id, type: "scenario", correct: option.correct }); }}>
+                <span>{String.fromCharCode(65 + index)}</span>{option.label}
+              </button>
+            ))}
+          </div>
+          {choice !== null && (
+            <div className={active.options[choice].correct ? "practice-lab-feedback practice-feedback is-correct" : "practice-lab-feedback practice-feedback is-review"} role="status">
+              <strong>{active.options[choice].correct ? "Reasoning aligned" : "Review this choice"}</strong>
+              <p>{active.options[choice].feedback}</p>
+            </div>
+          )}
+          {choice !== null && (
+            <button className="primary-button practice-continue" type="button" onClick={onContinue}>Continue to assessment →</button>
+          )}
+          {choice !== null && active.options[choice].followUp && (
+            <div className="practice-branch">
+              <div className="eyebrow">NEXT DECISION</div>
+              <h4>{active.options[choice].followUp!.prompt}</h4>
+              {active.options[choice].followUp!.options.map((option, index) => (
+                <button key={option.label} type="button" className={branchChoice === index ? "chosen" : ""} onClick={() => { setBranchChoice(index); onAttempt({ activityId: active.id + ":branch", type: "scenario", correct: option.correct }); }}>{option.label}</button>
+              ))}
+              {branchChoice !== null && (
+                <p className={active.options[choice].followUp!.options[branchChoice].correct ? "branch-feedback is-correct" : "branch-feedback is-review"}>
+                  {active.options[choice].followUp!.options[branchChoice].feedback}
+                </p>
+              )}
+            </div>
+          )}
+        </div>
+      )}
+
+      {active.type === "sequence" && (
+        <div className="practice-lab-card">
+          <div className="eyebrow">SEQUENCE RECONSTRUCTION</div>
+          <h3>{active.title}</h3>
+          <p>{active.prompt}</p>
+          <ol className="sequence-list">
+            {sequenceOrder.map((stepIndex, index) => (
+              <li key={stepIndex}>
+                <span className="sequence-position">{index + 1}</span>
+                <strong>{active.steps[stepIndex]}</strong>
+                <div className="sequence-controls">
+                  <button type="button" onClick={() => moveSequenceItem(index, -1)} disabled={index === 0} aria-label={`Move ${active.steps[stepIndex]} up`}>↑</button>
+                  <button type="button" onClick={() => moveSequenceItem(index, 1)} disabled={index === sequenceOrder.length - 1} aria-label={`Move ${active.steps[stepIndex]} down`}>↓</button>
+                </div>
+              </li>
+            ))}
+          </ol>
+          <button className="primary-button" type="button" onClick={() => { const correct = sequenceOrder.every((value, index) => value === active.correctOrder[index]); setSequenceChecked(true); onAttempt({ activityId: active.id, type: "sequence", correct }); }}>Check sequence</button>
+          {sequenceChecked && (
+            <div className={sequenceOrder.every((value, index) => value === active.correctOrder[index]) ? "practice-lab-feedback is-correct" : "practice-lab-feedback is-review"} role="status">
+              <strong>{sequenceOrder.every((value, index) => value === active.correctOrder[index]) ? "Correct order" : "Review the order"}</strong>
+              <p>{active.explanation}</p>
+            </div>
+          )}
+        </div>
+      )}
+
+      {active.type === "spotError" && (
+        <div className="practice-lab-card">
+          <div className="eyebrow">ERROR RECOGNITION</div>
+          <h3>{active.title}</h3>
+          <p>{active.prompt}</p>
+          <div className="spot-error-list">
+            {active.walkthrough.map((item, index) => (
+              <button key={item.label} type="button" className={errorChoice === index ? "chosen" : ""} onClick={() => { setErrorChoice(index); onAttempt({ activityId: active.id, type: "spotError", correct: index === active.correctIndex }); }}>
+                <span>{index + 1}</span><b>{item.label}</b><small>{item.description}</small>
+              </button>
+            ))}
+          </div>
+          {errorChoice !== null && (
+            <div className={errorChoice === active.correctIndex ? "practice-lab-feedback is-correct" : "practice-lab-feedback is-review"} role="status">
+              <strong>{errorChoice === active.correctIndex ? "You found the error" : "Not the error — examine the other parts"}</strong>
+              <p>{active.walkthrough[errorChoice].feedback}</p>
+              {errorChoice === active.correctIndex && <p>{active.explanation}</p>}
+            </div>
+          )}
+        </div>
+      )}
+    </section>
+  );
+}

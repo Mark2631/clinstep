@@ -17,7 +17,7 @@ test("a learner can open a course, practise a scenario and submit an assessment"
     await answers.nth(i * 3).check();
   }
   await page.getByRole("button", { name: /Submit assessment/ }).click();
-  await expect(page.locator(".assessment-result")).toContainText("YOUR RESULT");
+  await expect(page.locator(".assessment-result")).toContainText("KNOWLEDGE CHECK RESULT");
 });
 
 test("lesson progress and assessment results survive a page reload", async ({ page }) => {

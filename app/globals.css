@@ -245,3 +245,132 @@ p{overflow-wrap:break-word}
  :focus-visible{outline:2px solid Highlight}
  .skip-link{border:1px solid ButtonText}
 }
+
+
+/* Skill-centred learning experience */
+.review-badge{display:inline-flex;align-items:center;gap:7px;width:max-content;max-width:100%;padding:7px 9px;border:1px solid #dfe5e5;background:#f3f5f5;color:#596a72;font-size:10px;font-weight:750;line-height:1.35;letter-spacing:.15px}
+.review-badge__dot{width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:#87969b}
+.review-badge--in-review{background:#fff6e8;border-color:#efd8ad;color:#765a27}
+.review-badge--in-review .review-badge__dot{background:#c58b32}
+.review-badge--reviewed{background:#edf6f0;border-color:#c7dfcf;color:#315f42}
+.review-badge--reviewed .review-badge__dot{background:#3f8a59}
+.card-topline{align-items:center;gap:8px;flex-wrap:wrap}
+.card-topline .review-badge{font-size:9px;padding:4px 6px}
+.learning-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.learning-tabs button{min-width:0;text-align:center;padding-left:7px;padding-right:7px}
+.course-hero-copy .review-badge{margin:9px 0 3px}
+.question-outcome{margin:8px 0 12px;color:#697b84;font-size:11px;line-height:1.5}
+.critical-label{display:inline-flex;width:max-content;margin:6px 0;padding:5px 7px;background:#fff2e8;border:1px solid #f0d1b9;color:#86502c;font-size:9px;font-weight:800;letter-spacing:.3px}
+.assessment-result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:15px 0}
+.assessment-result-grid>div{display:grid;gap:5px;padding:14px;background:#f6f8f8;border:1px solid #e1e8e8}
+.assessment-result-grid small{font-size:10px;color:#667983}
+.assessment-result-grid b{font-family:Georgia,serif;font-size:24px;font-weight:500;color:#244d63}
+.assessment-governance-note{padding:11px;background:#f4f6f6;border-left:3px solid #9aa8ad}
+.procedure-tab{display:grid;gap:16px}
+.procedure-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;background:#fff;border:1px solid var(--line);padding:23px}
+.procedure-heading h2,.practice-lab-heading h2{font-family:Georgia,serif;font-size:27px;font-weight:500;line-height:1.2;margin:8px 0}
+.procedure-heading p,.practice-lab-heading p{max-width:720px;color:#6f7e85;font-size:13px;line-height:1.7;margin:0}
+.procedure-callout{padding:15px 18px;background:#f2f5f6;border-left:3px solid var(--blue);color:#425d6a}
+.procedure-callout strong{font-size:12px}
+.procedure-callout p{margin:5px 0 0;font-size:12px;line-height:1.65}
+.procedure-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.procedure-panel{background:#fff;border:1px solid var(--line);padding:20px}
+.procedure-panel h3{font-family:Georgia,serif;font-size:21px;font-weight:500;margin:5px 0 12px}
+.procedure-panel h4{font-size:11px;font-weight:800;color:#425966;margin:14px 0 6px}
+.procedure-panel p,.procedure-panel li{font-size:12px;line-height:1.7;color:#63737b}
+.procedure-panel ul{padding-left:18px;margin:8px 0}
+.procedure-empty{color:#7a878e!important;font-size:11px!important}
+.procedure-safety{border-top:3px solid #d6a56a}
+.procedure-safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.procedure-steps ol{display:grid;gap:10px;padding-left:25px;margin:16px 0}
+.procedure-steps ol>li{padding:14px 15px;background:#f8f9f8;border:1px solid #e6ebea}
+.procedure-step-title{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.procedure-step-title strong{font-size:13px;line-height:1.55;color:#243f4d}
+.procedure-steps ol>li>p{margin:8px 0 0}
+.procedure-errors{margin-top:9px;padding-top:8px;border-top:1px solid #e3e9e7}
+.procedure-errors b{font-size:10px;color:#7a5c50}
+.procedure-errors ul{margin:4px 0}
+.procedure-step--critical{border-left:3px solid #b65d40!important;background:#fff8f4!important}
+.procedure-pending{padding:16px;background:#f5f7f7;border:1px dashed #bdc9ca}
+.procedure-pending strong{font-size:13px;color:#425c68}
+.procedure-pending p{margin:6px 0 0}
+.practice-lab{display:grid;gap:15px}
+.practice-lab-heading{background:#fff;border:1px solid var(--line);padding:23px}
+.practice-lab-heading h2{margin-top:7px}
+.practice-mode-tabs{display:flex;flex-wrap:wrap;gap:8px}
+.practice-mode-tabs button{min-height:42px;padding:9px 15px;border:1px solid #dbe3e3;background:#fff;color:#58717e;font-size:12px;font-weight:750}
+.practice-mode-tabs button.active{background:#174d70;border-color:#174d70;color:#fff}
+.practice-lab-card{padding:23px;background:#fff;border:1px solid var(--line)}
+.practice-lab-card h3{font-family:Georgia,serif;font-size:23px;font-weight:500;margin:7px 0 12px}
+.practice-lab-card h4{font-size:14px;line-height:1.55;color:#304d5d;margin:17px 0 10px}
+.practice-lab-card>p{font-size:12px;line-height:1.7;color:#687a82}
+.practice-lab-options{display:grid;gap:8px}
+.practice-lab-options>button,.practice-branch>button{display:flex;align-items:center;gap:11px;width:100%;padding:13px;text-align:left;border:1px solid #e1e7e6;background:#fff;color:#52636c;font-size:12px;line-height:1.55}
+.practice-lab-options>button>span,.spot-error-list>button>span{display:grid;place-items:center;width:26px;height:26px;flex:0 0 auto;background:#edf3f5;color:#315d73;font-weight:800}
+.practice-lab-options>button.chosen,.practice-branch>button.chosen{border-color:#5f8293;background:#f3f7f8}
+.practice-lab-feedback{margin-top:13px;padding:13px 15px;border-left:3px solid #9eabb0;background:#f4f6f6}
+.practice-lab-feedback.is-correct{border-color:#52836a;background:#f0f7f2}
+.practice-lab-feedback.is-review{border-color:#c28a4c;background:#fff8ef}
+.practice-lab-feedback strong{font-size:12px;color:#405b68}
+.practice-lab-feedback p{font-size:12px;line-height:1.65;color:#60727a;margin:5px 0 0}
+.practice-branch{margin-top:18px;padding:17px;background:#f7f9f9;border:1px solid #e3e9e8}
+.practice-branch h4{margin:7px 0 12px}
+.practice-branch>button{margin:7px 0}
+.branch-feedback{font-size:12px;line-height:1.65;padding:10px 12px;background:#f0f7f2}
+.branch-feedback.is-review{background:#fff8ef}
+.sequence-list{list-style:none;padding:0;margin:16px 0;display:grid;gap:8px}
+.sequence-list li{display:grid;grid-template-columns:29px minmax(0,1fr) auto;align-items:center;gap:12px;padding:10px 12px;border:1px solid #e2e8e7;background:#fbfcfb}
+.sequence-position{display:grid;place-items:center;width:27px;height:27px;background:#edf3f5;color:#315d73;font-size:11px;font-weight:800}
+.sequence-list strong{font-size:12px;color:#465d68}
+.sequence-controls{display:flex;gap:5px}
+.sequence-controls button{width:34px;height:34px;border:1px solid #dce4e4;background:#fff;color:#315d73;font-size:17px}
+.sequence-controls button:disabled{opacity:.35;cursor:not-allowed}
+.spot-error-list{display:grid;gap:8px;margin-top:13px}
+.spot-error-list>button{display:grid;grid-template-columns:28px 95px minmax(0,1fr);align-items:start;gap:10px;width:100%;padding:12px;text-align:left;border:1px solid #e2e8e7;background:#fff}
+.spot-error-list>button.chosen{border-color:#6b8997;background:#f4f8f8}
+.spot-error-list>button b{font-size:11px;color:#445b66}
+.spot-error-list>button small{font-size:11px;line-height:1.6;color:#687980}
+.skill-passport{margin:24px 0 31px;padding:22px;background:#fff;border:1px solid var(--line)}
+.skill-passport-heading h2{font-family:Georgia,serif;font-size:25px;font-weight:500;margin:6px 0}
+.skill-passport-heading p,.skill-passport-note{font-size:11px;color:#74818a;line-height:1.65}
+.skill-passport-list{display:grid;margin-top:16px;border-top:1px solid #e8eceb}
+.skill-passport-row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 2px;border-bottom:1px solid #e8eceb}
+.skill-passport-row>div:first-child{display:grid;gap:4px}
+.skill-passport-row strong{font-size:12px;color:#334d5b}
+.skill-passport-row span,.skill-passport-row small{font-size:10px;color:#7a888e}
+.skill-passport-row>div:last-child{display:grid;gap:4px;justify-items:end;text-align:right}
+.mastery-state{display:inline-flex;width:max-content;padding:5px 7px;border:1px solid #e0e6e5;background:#f4f6f6;color:#5b6d75;font-size:9px;font-weight:800}
+.mastery-state--studying{background:#f1f6f8;border-color:#d5e1e6;color:#3f6476}
+.mastery-state--knowledge_checked{background:#f2f5f1;border-color:#d9e2d5;color:#536b4e}
+.mastery-state--educator_observed{background:#edf6f0;border-color:#c7dfcf;color:#315f42}
+.skill-passport-note{margin:14px 0 0}
+.clinical-issue-report{margin:15px 0 24px;background:#fff;border:1px solid #ead8d0}
+.clinical-report-toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;padding:15px 17px;border:0;background:#fff;color:#85523f;text-align:left;font-size:12px;font-weight:800}
+.clinical-report-toggle span{font-size:19px}
+.clinical-report-form{display:grid;gap:12px;padding:0 17px 17px}
+.clinical-report-form>p{font-size:11px;line-height:1.65;color:#6d7a81}
+.clinical-report-form label{display:grid;gap:6px;font-size:11px;font-weight:750;color:#536872}
+.clinical-report-form select,.clinical-report-form textarea{width:100%;max-width:680px;padding:11px;border:1px solid #dbe3e3;background:#fbfcfc;color:#334b57;font:inherit;font-size:12px}
+.clinical-report-form textarea{resize:vertical;line-height:1.6}
+.clinical-report-status{font-size:11px;color:#496d5b;line-height:1.6}
+@media(max-width:760px){
+ .learning-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .learning-tabs button{padding:12px 3px;font-size:9px}
+ .learning-tabs button b{font-size:10px;margin-left:3px}
+ .procedure-heading{display:grid;padding:17px}
+ .procedure-heading h2,.practice-lab-heading h2{font-size:23px}
+ .procedure-grid,.procedure-safety-grid{grid-template-columns:1fr}
+ .procedure-panel,.practice-lab-card,.practice-lab-heading{padding:17px}
+ .procedure-step-title{display:grid;gap:6px}
+ .practice-mode-tabs{display:grid;grid-template-columns:repeat(auto-fit,minmax(95px,1fr))}
+ .practice-mode-tabs button{padding:9px 7px;font-size:11px}
+ .sequence-list li{grid-template-columns:27px minmax(0,1fr) auto;gap:7px;padding:9px}
+ .sequence-list strong{font-size:11px}
+ .sequence-controls button{width:30px;height:32px}
+ .spot-error-list>button{grid-template-columns:28px 1fr;gap:8px}
+ .spot-error-list>button small{grid-column:2}
+ .skill-passport{padding:17px}
+ .skill-passport-row{align-items:flex-start;flex-direction:column}
+ .skill-passport-row>div:last-child{display:flex;align-items:center;justify-items:start;justify-content:space-between;width:100%;text-align:left}
+ .assessment-result-grid{grid-template-columns:1fr 1fr}
+}

@@ -7,9 +7,12 @@ export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeI
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [choice, setChoice] = useState<number | null>(null);
   const [branchChoice, setBranchChoice] = useState<number | null>(null);
-  const [sequenceOrder, setSequenceOrder] = useState<number[]>([]);
+  const [sequenceOrder, setSequenceOrder] = useState<number[]>(() => items[0]?.type === "sequence" ? items[0].steps.map((_, index) => index) : []);
   const [sequenceChecked, setSequenceChecked] = useState(false);
+  const [scenarioChecked, setScenarioChecked] = useState(false);
+  const [branchChecked, setBranchChecked] = useState(false);
   const [errorChoice, setErrorChoice] = useState<number | null>(null);
+  const [errorChecked, setErrorChecked] = useState(false);
 
   const active = items.find((item) => item.id === activeId) ?? items[0];
   if (!active) return <div className="empty-learning"><h3>Practice is not available yet.</h3><p>This learning path does not contain a practice activity.</p></div>;
@@ -19,9 +22,12 @@ export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeI
     setActiveId(id);
     setChoice(null);
     setBranchChoice(null);
+    setScenarioChecked(false);
+    setBranchChecked(false);
     setSequenceOrder(next?.type === "sequence" ? next.steps.map((_, index) => index) : []);
     setSequenceChecked(false);
     setErrorChoice(null);
+    setErrorChecked(false);
   }
 
   function moveSequenceItem(index: number, direction: -1 | 1) {
@@ -65,7 +71,7 @@ export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeI
           <h4>{active.prompt}</h4>
           <div className="practice-lab-options">
             {active.options.map((option, index) => (
-              <button key={option.label} type="button" className={"practice-option " + (choice === index ? "chosen" : "")} onClick={() => { setChoice(index); setBranchChoice(null); onAttempt({ activityId: active.id, type: "scenario", correct: option.correct }); }}>
+              <button key={option.label} type="button" className={"practice-option " + (choice === index ? "chosen" : "")} onClick={() => { setChoice(index); setBranchChoice(null); setScenarioChecked(false); setBranchChecked(false); }} aria-pressed={choice === index}>
                 <span>{String.fromCharCode(65 + index)}</span>{option.label}
               </button>
             ))}
@@ -84,7 +90,7 @@ export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeI
               <div className="eyebrow">NEXT DECISION</div>
               <h4>{active.options[choice].followUp!.prompt}</h4>
               {active.options[choice].followUp!.options.map((option, index) => (
-                <button key={option.label} type="button" className={branchChoice === index ? "chosen" : ""} onClick={() => { setBranchChoice(index); onAttempt({ activityId: active.id + ":branch", type: "scenario", correct: option.correct }); }}>{option.label}</button>
+                <button key={option.label} type="button" className={branchChoice === index ? "chosen" : ""} onClick={() => { setBranchChoice(index); setBranchChecked(false); }} aria-pressed={branchChoice === index}>{option.label}</button>
               ))}
               {branchChoice !== null && (
                 <p className={active.options[choice].followUp!.options[branchChoice].correct ? "branch-feedback is-correct" : "branch-feedback is-review"}>
@@ -130,7 +136,7 @@ export function PracticeLab({ items, onAttempt, onContinue }: { items: PracticeI
           <p>{active.prompt}</p>
           <div className="spot-error-list">
             {active.walkthrough.map((item, index) => (
-              <button key={item.label} type="button" className={errorChoice === index ? "chosen" : ""} onClick={() => { setErrorChoice(index); onAttempt({ activityId: active.id, type: "spotError", correct: index === active.correctIndex }); }}>
+              <button key={item.label} type="button" className={errorChoice === index ? "chosen" : ""} onClick={() => { setErrorChoice(index); setErrorChecked(false); }} aria-pressed={errorChoice === index}>
                 <span>{index + 1}</span><b>{item.label}</b><small>{item.description}</small>
               </button>
             ))}

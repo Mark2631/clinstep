@@ -214,15 +214,15 @@ const courseContent: Omit<Skill, "learningOutcomes" | "governance" | "procedure"
 ];
 export const programmes=[
   "All programmes",
-  "Medicine (MBChB)",
-  "Dentistry / oral health",
-  "Nursing and midwifery",
-  "Clinical medicine and community health",
   "Medical laboratory",
   "Public health",
+  "Clinical medicine and community health",
   "Medical microbiology",
   "Health records and information management",
   "Community health development",
+  "Medicine (MBChB)",
+  "Dentistry / oral health",
+  "Nursing and midwifery",
   "Pharmacy",
   "Medical imaging and radiography",
   "Physiotherapy and rehabilitation",
@@ -242,22 +242,35 @@ export const disciplines=[
 export type Discipline=typeof disciplines[number];
 
 /**
- * These tags indicate broad subject relevance for discovery. They are not a
- * claim that a skill is mapped to an institution's approved curriculum.
+ * Only the six programme tags already represented in the current preview are
+ * active. Additional programmes are listed for discovery but remain empty
+ * until content is mapped and reviewed with their educators.
  */
-const crossProgrammeFoundations: Programme[] = programmes.filter((programme): programme is Exclude<Programme, "All programmes"> => programme !== "All programmes");
+const currentPreviewProgrammes: Programme[] = [
+  "Medical laboratory",
+  "Public health",
+  "Clinical medicine and community health",
+  "Medical microbiology",
+  "Health records and information management",
+  "Community health development"
+];
 export const courseProgrammes:Record<string,Programme[]>={
- "hand-hygiene":crossProgrammeFoundations,
- "clinical-communication":crossProgrammeFoundations,
- "patient-safety":crossProgrammeFoundations,
+ "hand-hygiene":currentPreviewProgrammes,
+ "clinical-communication":currentPreviewProgrammes,
+ "patient-safety":currentPreviewProgrammes,
  "vital-signs":[
-   "Medicine (MBChB)","Nursing and midwifery","Clinical medicine and community health",
-   "Community health development","Public health","Physiotherapy and rehabilitation"
+   "Clinical medicine and community health",
+   "Community health development",
+   "Public health"
  ],
- "standard-precautions":crossProgrammeFoundations,
- "patient-identification":crossProgrammeFoundations
+ "standard-precautions":currentPreviewProgrammes,
+ "patient-identification":[
+   "Clinical medicine and community health",
+   "Health records and information management",
+   "Public health",
+   "Community health development"
+ ]
 };
-
 
 const outcomeMap: Record<string, LearningOutcome[]> = {
   "hand-hygiene": [

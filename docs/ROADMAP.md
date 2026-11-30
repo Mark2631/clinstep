@@ -9,10 +9,10 @@
 - [x] Six preview Skill records and source attribution
 - [x] Programme/discipline/level discovery and lesson-text search
 - [x] Forthcoming programmes labelled without implying content coverage
-- [x] Separate Learn, Procedure, Practice and Assess stages
+- [x] Separate Learn, optional Prepare, Rehearse and Check modes
 - [x] Scenario, sequence and spot-the-error practice proof of concept
 - [x] Outcome-mapped knowledge checks without pass/competence claims
-- [x] Per-Skill activity history and four-state Skill Passport
+- [x] Per-Skill activity history and Learning record (not a credential)
 - [x] Private per-Skill study notes with local create/read/update/delete
 - [x] Clinical concern report preparation without false server-submission claims
 - [x] Existing progress records remain readable

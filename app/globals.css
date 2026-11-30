@@ -354,7 +354,7 @@ p{overflow-wrap:break-word}
 .clinical-report-form textarea{resize:vertical;line-height:1.6}
 .clinical-report-status{font-size:11px;color:#496d5b;line-height:1.6}
 @media(max-width:760px){
- .learning-tabs{grid-template-columns:repeat(4,minmax(0,1fr));gap:0}
+ .learning-tabs{grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:0}
  .learning-tabs button{padding:12px 3px;font-size:9px}
  .learning-tabs button b{font-size:10px;margin-left:3px}
  .procedure-heading{display:grid;padding:17px}
@@ -576,7 +576,7 @@ h1,h2,h3,h4,.section-title,.welcome-line h1,.page-intro h1,.course-card h3,.cour
   --coral: var(--accent);
   --paper: var(--bg);
   --white: var(--surface);
-  --muted: var(--muted);
+  --muted: #55636d;
 }
 html, body {
   min-height: 100%;

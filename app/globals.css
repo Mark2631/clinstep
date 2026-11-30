@@ -446,7 +446,7 @@ p{overflow-wrap:break-word}
 }
 html,body{font-family:"Public Sans",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 h1,h2,h3,h4,.section-title,.welcome-line h1,.page-intro h1,.course-card h3,.course-hero-copy h1,.lesson-content h2,.practice-lab-card h3,.assessment-intro h2,.assessment-question h3,.assessment-result h3,.procedure-heading h2,.procedure-panel h3,.featured-course-copy h3,.my-notebook-item h3,.study-notes-heading h3{font-family:"Source Serif 4",Georgia,"Times New Roman",serif}
-.primary-button{background:var(--coral);border-color:var(--coral);border-radius:4px}
+.primary-button{background:var(--coral);border-color:var(--coral);border-radius:4px}color:#121212;
 .primary-button:hover{background:#B75B40;border-color:#B75B40}
 .learning-tabs button.active{color:var(--blue);border-color:var(--coral)}
 .progress-track i,.outline-track i{background:var(--coral)}

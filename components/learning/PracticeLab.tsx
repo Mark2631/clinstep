@@ -189,7 +189,7 @@ export function PracticeLab({
               </li>
             ))}
           </ol>
-          <button className="primary-button" type="button" onClick={() => {
+          <button className="primary-button" type="button" disabled={sequenceChecked} onClick={() => {
             const correct = sequenceOrder.every((value, index) => value === active.correctOrder[index]);
             setSequenceChecked(true);
             onAttempt({ activityId: active.id, type: "sequence", correct });

@@ -1,58 +1,75 @@
 # ClinStep — Product Specification
-Version 0.2 · Working specification · 29 November 2026
+Version 0.3 · Skill-centred MVP implementation · 30 November 2026
 
 ## Product definition
-ClinStep is an open-access, mobile-first learning platform for healthcare students. Its primary experience is a course catalogue and guided study environment: discover a subject, choose a course, follow its lessons, watch relevant demonstrations, check understanding and return to progress.
+
+ClinStep is an open-access, mobile-first learning platform for healthcare students. Its primary learning unit is a **Skill**: the smallest ability or concept a learner is trying to understand and rehearse. A Skill brings together outcomes, lessons, procedure/preparation context, practice, assessment and source/governance information.
 
 ClinStep is not a medical reference substitute, clinical decision-support system, replacement for clinical placement or certification service.
 
 ## Product promise
-Help healthcare students arrive at supervised practical learning better prepared by making concepts, demonstrations, learning objectives and study sequences easier to find and follow.
+
+Help healthcare students arrive at supervised practical learning better prepared by making concepts, demonstrations, learning outcomes and study sequences easier to find, understand and rehearse.
 
 Working line: **Learn the skill. Understand the why.**
 
-## Design direction
-The interface takes inspiration from the clarity and course structure of mature learning platforms such as Alison, without reproducing its identity or screens.
-- Editorial, human-feeling typography and restrained colour.
-- Course cards and subject categories are the primary discovery pattern.
-- Course pages show scope, estimated time, source and a visible lesson outline.
-- Video sits inside the lesson, not as a detached link collection.
-- Progress is visible at course and lesson level.
-- Navigation is short and consistent.
-- No decorative analytics, fake learner counts, gradients, empty dashboards or non-functional controls.
-
-## Core learner journey
-1. Arrive on a populated home feed.
-2. Browse by subject or search the course library.
-3. Open a course and understand its scope, source and lesson sequence.
-4. Study a lesson using text, an embedded video or a linked reference.
-5. Mark the lesson complete and move through the route.
-6. Check understanding where a reviewed assessment exists.
-7. Return to My Learning and continue.
-
 ## Information architecture
-- Home: featured course, subjects, selected courses and learning guidance.
-- Explore courses: searchable catalogue and category filters.
-- Course room: lesson outline, embedded media, lesson text, sources and completion controls.
-- My learning: local progress and continue-learning entry point.
 
-Every visible control must work. Where a ClinStep course is not ready, the card must say so and lead to a relevant external reference rather than pretending the course is available.
+- **Home** — resume learning and discover a small set of learning paths.
+- **Explore** — search and browse by programme and category.
+- **Skill room** — a single learning unit with four tabs:
+  1. **Learn** — lessons, rationale, relevant video and source links.
+  2. **Procedure** — equipment/preparation, safety context and a standalone sequence only when suitable reviewed content exists.
+  3. **Practice** — fictional scenario, branching decision, sequence reconstruction or spot-the-error activity.
+  4. **Assess** — outcome-mapped knowledge check with explanatory results.
+- **My Learning** — local progress, saved learning and Skill Passport.
+- **Profile** — local learner preferences.
+- **About** — scope, evidence and governance limitations.
 
-## Content types
-Video lesson; concept lesson; reading/resource link; guided reflection; knowledge check; educator-reviewed scenario; supervised skills-lab preparation.
+## Skill model
 
-## Publication states
-Draft; In review; Approved; Published; Needs update; Archived. Curated external resources must be labelled as external and attributed to the publisher. In-review procedure steps must not be presented as approved instruction.
+Each Skill has stable identity, title, discipline/category, programme mapping, level, estimated time, summary, learning outcomes, governance metadata, equipment and safety fields, procedure steps, lessons, practice items, assessment items and references.
+
+Current content keeps the original six learning-path IDs to preserve browser-local progress.
+
+## Practice and assessment
+
+Practice supports three distinct activity types: scenario, sequence reconstruction and spot-the-error. Scenario choices can lead to a follow-up decision. The SBAR learning path is the first proof of concept for all three types.
+
+Every assessment item maps to a learning outcome. Critical-safety classification is not inferred: the current preview has no items marked safety-critical. Results separate general knowledge and any explicitly reviewed critical items. Scores never create a pass/fail, certificate or claim of hands-on competence.
+
+## Governance states
+
+A Skill stores author, reviewer, reviewer qualification, version, reviewed date, next review date and publication status. A reviewed badge is rendered only when named reviewer, qualification and date are present. Current preview skills remain not clinically reviewed.
+
+## Privacy and progress
+
+Lesson progress, local profile preferences, assessment results, saved skill IDs and per-skill mastery state are stored in the learner's browser. The four states are:
+- Not started
+- Studying
+- Knowledge checked
+- Educator observed
+
+Educator-observed state requires a future controlled educator workflow and sign-off. Self-practice and a digital score must never promote a learner to educator-observed status. Browser-local data is device-specific and may be cleared.
+
+No patient data is collected or accepted.
+
+## Clinical concern route
+
+Learners can prepare a concern with Skill ID/version, urgency, section and description. The static preview shares or copies the report using the device; it does not submit it to a backend or guarantee acknowledgement. Direct submission and triage remain future work.
 
 ## First-release scope
-Included: public access without login, responsive course-led interface, subject browsing, search, six guided learning paths, embedded curated video resources, fictional scenario practice, knowledge checks, saved courses, local progress, a user-initiated student feedback share flow and documentation.
-Excluded: backend, database, user accounts, cloud sync, AI, student uploads, payments, ads, video hosting, institution dashboard and clinical competency claims.
 
-## Data and privacy
-Only lesson completion, last-course position, assessment scores and saved-course IDs are stored in localStorage. No identity, patient data or health information is collected. Progress is browser/device-specific and may disappear if storage is cleared. Never invite users to enter patient-identifiable information.
+Included: public access without login, responsive discovery, six concept-level learning paths, source-linked media, procedure/preparation surface, three practice formats (initially implemented as a fuller set on SBAR), outcome-mapped knowledge checks, local progress, Skill Passport, local profile, student pilot feedback share and clinical concern report preparation.
+
+Excluded: backend, accounts, cloud sync, AI, student uploads, payments, ads, video hosting, educator sign-off, institution dashboard and claims of clinical competence.
 
 ## Success measures
-Course discovery to first lesson; lesson completion; course continuation; repeat visits; video playback success on mobile data; knowledge-check improvement; educator approval; content error reports and resolution time.
+
+Pilot measures: ability to find a skill; ability to explain a learning outcome and safety boundary; successful Learn → Procedure → Practice → Assess completion on a real Android phone; clarity of feedback; whether students revisit missed outcomes; educator judgement of content alignment; error-report clarity.
+
+Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
 
 ## Decisions to validate
-First nursing programme/institution; current curriculum and assessment expectations; qualified reviewer; student device/connectivity profile; course needs; institutional adoption and willingness to pay.
+
+First institution/programme/year/unit; current approved curriculum and skills-lab guide; qualified reviewer; student device/connectivity profile; learning needs; report intake workflow; educator and institutional adoption requirements.

@@ -3,13 +3,13 @@
 import Image from "next/image";
 import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 
-import { courses, skills, programmes, courseProgrammes, photoTeam, photoIdentification, type Course, type Programme, type MasteryState, type SkillProgressRecord, type PracticeAttempt, type AssessmentAttempt } from "../lib/skills";
+import { courses, skills, programmes, disciplines, courseProgrammes, photoTeam, photoIdentification, type Course, type Programme, type Discipline, type MasteryState, type SkillProgressRecord, type PracticeAttempt, type AssessmentAttempt, type StudyNote } from "../lib/skills";
 import { ReviewBadge } from "../components/learning/ReviewBadge";
 import { ProcedureTab } from "../components/learning/ProcedureTab";
 import { PracticeLab } from "../components/learning/PracticeLab";
 import { ClinicalIssueReport } from "../components/learning/ClinicalIssueReport";
-type Progress={completed:string[];lastCourse:string|null;lastLesson:number;scores:Record<string,number>;savedCourses:string[];skillProgress:Record<string,SkillProgressRecord>};
-const EMPTY:Progress={completed:[],lastCourse:null,lastLesson:0,scores:{},savedCourses:[],skillProgress:{}};
+type Progress={completed:string[];lastCourse:string|null;lastLesson:number;scores:Record<string,number>;savedCourses:string[];skillProgress:Record<string,SkillProgressRecord>;notes:StudyNote[]};
+const EMPTY:Progress={completed:[],lastCourse:null,lastLesson:0,scores:{},savedCourses:[],skillProgress:{},notes:[]};
 const KEY="clinstep-mvp-v1";
 const PROFILE_KEY="clinstep-profile-v1";
 function readProgress(){return typeof window==="undefined"?"":window.localStorage.getItem(KEY)||"";}
@@ -65,7 +65,12 @@ function parseProgress(raw:string):Progress{
    lastLesson:Number.isInteger(p.lastLesson)?Math.max(0,p.lastLesson):0,
    scores:p.scores&&typeof p.scores==="object"&&!Array.isArray(p.scores)?p.scores:{},
    savedCourses:Array.isArray(p.savedCourses)?p.savedCourses.filter((item:unknown):item is string=>typeof item==="string"):[],
-   skillProgress
+   skillProgress,
+   notes:Array.isArray(p.notes)?p.notes.filter((value:unknown):value is StudyNote=>{
+    if(!value||typeof value!=="object")return false;
+    const note=value as Record<string,unknown>;
+    return typeof note.id==="string"&&typeof note.skillId==="string"&&typeof note.title==="string"&&note.title.trim().length>0&&typeof note.body==="string"&&note.body.trim().length>0&&typeof note.createdAt==="string"&&typeof note.updatedAt==="string"&&note.title.length<=80&&note.body.length<=4000;
+   }):[]
   };
  }catch{return EMPTY;}
 }

@@ -15,14 +15,15 @@ Working line: **Learn the skill. Understand the why.**
 
 ## Information architecture
 
-- **Home** — one clear entry to continue a Skill or begin a foundation; four-stage learning loop.
+- **Home** — one clear entry to continue a Skill or begin a foundation; the learning model is consistent with the Skill room.
 - **Explore Skills** — discover by Programme → Discipline → Skill; search lesson content and filter by level.
-- **Skill room** — four distinct stages:
-  1. **Learn** — short explanations, lessons, video and cited references.
-  2. **Procedure** — preparation and safety context, with numbered instruction only when reviewed content exists.
-  3. **Practice** — fictional scenario, branching decision, sequence reconstruction or spot-the-error.
-  4. **Assess** — outcome-mapped knowledge check with immediate explanations and an honest result.
-- **My Learning** — continue, saved Skills, per-Skill Skill Passport and private study notebook.
+- **Skill room** — three primary modes and one conditional mode:
+  1. **Learn** — concepts, clinical context, retrieval prompts and cited references. Always available.
+  2. **Prepare** — reviewed equipment, safety and procedure context. Shown only when reviewed procedure content exists.
+  3. **Rehearse** — fictional scenario, branching decision, sequence reconstruction or spot-the-error.
+  4. **Check** — outcome-mapped knowledge check with explanatory feedback and an honest result.
+- **Review** — a follow-through after Check: missed outcomes, confidence, notes and a suggested revisit date. The review queue is a planned capability, not yet implemented.
+- **My Learning** — continue, saved Skills, Learning record and private study notebook.
 - **Profile** — local programme and year preferences.
 - **About** — purpose, current scope and governance boundaries.
 
@@ -34,7 +35,7 @@ The active preview tags only the six programme areas already represented in the 
 
 ## Skill model
 
-Each Skill has stable identity, title, discipline, programme relevance tags, level, estimated time, summary, learning outcomes, governance metadata, equipment and safety fields, procedure steps, lessons, practice items, assessment items and references. Existing IDs remain stable to preserve prior browser-local progress.
+Each Skill has stable identity, title, discipline, programme relevance tags, level, estimated time, summary, learning outcomes, governance metadata, optional procedure and safety fields, lessons, practice items, assessment items and references. Existing IDs remain stable to preserve prior browser-local progress.
 
 ## Learning and assessment
 
@@ -58,13 +59,13 @@ A learner can prepare a clinical concern with Skill/version, urgency, section an
 
 ## First-release scope
 
-Included: public access without login; programme/discipline/level discovery; six source-linked learning paths; four-stage Skill room; three practice formats in the SBAR proof of concept; outcome-mapped knowledge checks; local progress; Skill Passport; local profile; private note CRUD; saved Skills; pilot feedback share; clinical concern report preparation.
+Included: public access without login; programme/discipline/level discovery; six source-linked learning paths; conditional Skill room with three primary modes and optional Prepare; three practice formats in the SBAR proof of concept; outcome-mapped knowledge checks; local progress; Learning record; local profile; private note CRUD; saved Skills; pilot feedback share; clinical concern report preparation.
 
 Excluded: backend, authentication, cross-device sync, AI clinical content, student content publishing, open social/chat, payments, advertising, custom video hosting, educator sign-off and clinical competence claims.
 
 ## Success measures
 
-Pilot measures: programme discovery success, search usefulness, completion of Learn → Procedure → Practice → Assess on real Android devices, practice-to-assessment use, outcomes revisited, personal note usage, error reports and educator judgement of content alignment. Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
+Pilot measures: programme discovery success, search usefulness, completion of Learn → Rehearse → Check, with Prepare shown only for reviewed procedures and Review follow-through on real Android devices, practice-to-assessment use, outcomes revisited, personal note usage, error reports and educator judgement of content alignment. Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
 
 ## Decisions to validate
 

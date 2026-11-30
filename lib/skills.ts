@@ -1,4 +1,5 @@
 export type MasteryState = "not_started" | "studying" | "knowledge_checked" | "educator_observed";
+export type SkillProgressRecord = { masteryState: MasteryState; updatedAt: string; educatorSignoff?: { by: string; qualification: string; date: string; note?: string } };
 export type GovernanceStatus = "not_reviewed" | "in_review" | "reviewed";
 export type LearningOutcome = { id: string; title: string };
 export type SkillGovernance = {

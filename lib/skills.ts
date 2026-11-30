@@ -1,4 +1,5 @@
 export type MasteryState = "not_started" | "studying" | "knowledge_checked" | "educator_observed";
+export type StudyNote = { id: string; skillId: string; title: string; body: string; createdAt: string; updatedAt: string };
 export type PracticeAttempt = { activityId: string; type: "scenario" | "sequence" | "spotError"; attemptedAt: string; correct: boolean };
 export type AssessmentAttempt = { attemptedAt: string; score: number; correct: number; total: number };
 export type SkillProgressRecord = {
@@ -211,15 +212,50 @@ const courseContent: Omit<Skill, "learningOutcomes" | "governance" | "procedure"
 }
 
 ];
-export const programmes=["All courses","Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"] as const;
+export const programmes=[
+  "All programmes",
+  "Medicine (MBChB)",
+  "Dentistry / oral health",
+  "Nursing and midwifery",
+  "Clinical medicine and community health",
+  "Medical laboratory",
+  "Public health",
+  "Medical microbiology",
+  "Health records and information management",
+  "Community health development",
+  "Pharmacy",
+  "Medical imaging and radiography",
+  "Physiotherapy and rehabilitation",
+  "Nutrition and dietetics",
+  "Occupational therapy",
+  "Medical engineering",
+  "Other healthcare programme"
+] as const;
 export type Programme=typeof programmes[number];
+export const disciplines=[
+  "All disciplines",
+  "Clinical communication",
+  "Clinical skills",
+  "Infection prevention",
+  "Patient safety"
+] as const;
+export type Discipline=typeof disciplines[number];
+
+/**
+ * These tags indicate broad subject relevance for discovery. They are not a
+ * claim that a skill is mapped to an institution's approved curriculum.
+ */
+const crossProgrammeFoundations: Programme[] = programmes.filter((programme): programme is Exclude<Programme, "All programmes"> => programme !== "All programmes");
 export const courseProgrammes:Record<string,Programme[]>={
- "hand-hygiene":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "clinical-communication":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "patient-safety":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "vital-signs":["Clinical medicine and community health","Community health development","Public health"],
- "standard-precautions":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "patient-identification":["Clinical medicine and community health","Health records and information management","Public health","Community health development"]
+ "hand-hygiene":crossProgrammeFoundations,
+ "clinical-communication":crossProgrammeFoundations,
+ "patient-safety":crossProgrammeFoundations,
+ "vital-signs":[
+   "Medicine (MBChB)","Nursing and midwifery","Clinical medicine and community health",
+   "Community health development","Public health","Physiotherapy and rehabilitation"
+ ],
+ "standard-precautions":crossProgrammeFoundations,
+ "patient-identification":crossProgrammeFoundations
 };
 
 

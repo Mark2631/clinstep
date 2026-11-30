@@ -629,3 +629,26 @@ a { text-underline-offset: .18em; }
     transition-duration: .01ms !important;
   }
 }
+
+
+/* Readability and landmark refinements */
+.side-caption, .eyebrow, .photo-credit, .course-card-progress,
+.skill-card-meta, .catalogue-governance-note, .skill-passport-note,
+.card-topline, .lesson-heading, .outline-top, .lesson-index,
+.source-line, .video-caption, .skill-passport-row span,
+.skill-passport-row small, .assessment-question > span,
+.scenario-card span {
+  font-size: max(12px, .75rem);
+}
+.course-card p, .lesson-copy, .practice-lab-card > p,
+.practice-option, .practice-lab-options > button,
+.assessment-intro > p, .assessment-question p,
+.procedure-panel p, .procedure-panel li,
+.study-note-content p, .profile-form label {
+  font-size: max(14px, .875rem);
+}
+.text-link, .card-open, .back-link { min-height: 44px; }
+@media (max-width: 760px) {
+  .sidebar:not(.sidebar-open) { visibility: hidden; }
+  .sidebar.sidebar-open { visibility: visible; }
+}

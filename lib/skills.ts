@@ -246,7 +246,7 @@ export type Discipline=typeof disciplines[number];
  * active. Additional programmes are listed for discovery but remain empty
  * until content is mapped and reviewed with their educators.
  */
-const currentPreviewProgrammes: Programme[] = [
+export const previewProgrammes: Programme[] = [
   "Medical laboratory",
   "Public health",
   "Clinical medicine and community health",
@@ -255,15 +255,15 @@ const currentPreviewProgrammes: Programme[] = [
   "Community health development"
 ];
 export const courseProgrammes:Record<string,Programme[]>={
- "hand-hygiene":currentPreviewProgrammes,
- "clinical-communication":currentPreviewProgrammes,
- "patient-safety":currentPreviewProgrammes,
+ "hand-hygiene":previewProgrammes,
+ "clinical-communication":previewProgrammes,
+ "patient-safety":previewProgrammes,
  "vital-signs":[
    "Clinical medicine and community health",
    "Community health development",
    "Public health"
  ],
- "standard-precautions":currentPreviewProgrammes,
+ "standard-precautions":previewProgrammes,
  "patient-identification":[
    "Clinical medicine and community health",
    "Health records and information management",

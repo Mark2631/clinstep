@@ -1,9 +1,9 @@
 "use client";
 
 import { useState } from "react";
-import type { PracticeItem } from "../../lib/skills";
+import type { PracticeItem, PracticeAttempt } from "../../lib/skills";
 
-export function PracticeLab({ items }: { items: PracticeItem[] }) {
+export function PracticeLab({ items, onAttempt }: { items: PracticeItem[]; onAttempt: (attempt: Omit<PracticeAttempt, "attemptedAt">) => void }) {
   const [activeId, setActiveId] = useState(items[0]?.id ?? "");
   const [choice, setChoice] = useState<number | null>(null);
   const [branchChoice, setBranchChoice] = useState<number | null>(null);
@@ -65,7 +65,7 @@ export function PracticeLab({ items }: { items: PracticeItem[] }) {
           <h4>{active.prompt}</h4>
           <div className="practice-lab-options">
             {active.options.map((option, index) => (
-              <button key={option.label} type="button" className={choice === index ? "chosen" : ""} onClick={() => { setChoice(index); setBranchChoice(null); }}>
+              <button key={option.label} type="button" className={choice === index ? "chosen" : ""} onClick={() => { setChoice(index); setBranchChoice(null); onAttempt({ activityId: active.id, type: "scenario", correct: option.correct }); }}>
                 <span>{String.fromCharCode(65 + index)}</span>{option.label}
               </button>
             ))}
@@ -81,7 +81,7 @@ export function PracticeLab({ items }: { items: PracticeItem[] }) {
               <div className="eyebrow">NEXT DECISION</div>
               <h4>{active.options[choice].followUp!.prompt}</h4>
               {active.options[choice].followUp!.options.map((option, index) => (
-                <button key={option.label} type="button" className={branchChoice === index ? "chosen" : ""} onClick={() => setBranchChoice(index)}>{option.label}</button>
+                <button key={option.label} type="button" className={branchChoice === index ? "chosen" : ""} onClick={() => { setBranchChoice(index); onAttempt({ activityId: active.id + ":branch", type: "scenario", correct: option.correct }); }}>{option.label}</button>
               ))}
               {branchChoice !== null && (
                 <p className={active.options[choice].followUp!.options[branchChoice].correct ? "branch-feedback is-correct" : "branch-feedback is-review"}>
@@ -110,7 +110,7 @@ export function PracticeLab({ items }: { items: PracticeItem[] }) {
               </li>
             ))}
           </ol>
-          <button className="primary-button" type="button" onClick={() => setSequenceChecked(true)}>Check sequence</button>
+          <button className="primary-button" type="button" onClick={() => { const correct = sequenceOrder.every((value, index) => value === active.correctOrder[index]); setSequenceChecked(true); onAttempt({ activityId: active.id, type: "sequence", correct }); }}>Check sequence</button>
           {sequenceChecked && (
             <div className={sequenceOrder.every((value, index) => value === active.correctOrder[index]) ? "practice-lab-feedback is-correct" : "practice-lab-feedback is-review"} role="status">
               <strong>{sequenceOrder.every((value, index) => value === active.correctOrder[index]) ? "Correct order" : "Review the order"}</strong>
@@ -127,7 +127,7 @@ export function PracticeLab({ items }: { items: PracticeItem[] }) {
           <p>{active.prompt}</p>
           <div className="spot-error-list">
             {active.walkthrough.map((item, index) => (
-              <button key={item.label} type="button" className={errorChoice === index ? "chosen" : ""} onClick={() => setErrorChoice(index)}>
+              <button key={item.label} type="button" className={errorChoice === index ? "chosen" : ""} onClick={() => { setErrorChoice(index); onAttempt({ activityId: active.id, type: "spotError", correct: index === active.correctIndex }); }}>
                 <span>{index + 1}</span><b>{item.label}</b><small>{item.description}</small>
               </button>
             ))}

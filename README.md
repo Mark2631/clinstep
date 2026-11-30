@@ -1,25 +1,22 @@
 # ClinStep
 
-**Learn the skill. Understand the why.** ClinStep is an open-access learning platform for healthcare students. It brings course discovery, structured learning, decision rehearsal and knowledge checks into one simple learning experience.
+**Learn the skill. Understand the why.** ClinStep is an open-access, mobile-first preparation platform for students across medicine and allied health programmes.
 
-> ClinStep supports preparation. It does not replace clinical placement, supervised skills-lab teaching, institutional protocols or formal assessment of hands-on competence.
+> ClinStep helps learners prepare. It does not replace local protocols, supervised clinical education, placement or formal assessment of hands-on competence.
 
-## Current experience
+## Current student experience
 
-- Course-led discovery with programme filters, search and saved learning paths
-- Six source-linked, concept-level learning paths
-- Structured lesson content and attributed external video resources
-- A dedicated Procedure and preparation tab, with reviewed content separated from preview content
-- Scenario practice, including branching decisions, sequence reconstruction and spot-the-error rehearsal for SBAR
-- Knowledge checks mapped to learning outcomes
-- Separate display for general knowledge and any reviewer-designated safety-critical items
-- Browser-local progress with four explicit mastery states: not started, studying, knowledge checked and educator observed
-- A Skill Passport that records learning state without presenting it as a clinical credential
-- A separate clinical-content concern form that prepares a shareable report; the static preview does not submit reports to a server
-- Student preview labels, source attribution and an explicit educational-use boundary
-- No account, database, paid backend or AI service required
+- Browse the current six student-preview learning paths by programme, discipline and level.
+- Search skill names, topics, sources and lesson text.
+- Open a Skill with four distinct stages: Learn, Procedure, Practice and Assess.
+- Rehearse fictional decisions, sequence reconstruction and spot-the-error exercises.
+- Complete outcome-mapped knowledge checks with explanatory feedback.
+- Track local lesson, practice and assessment history in a Skill Passport that is not a credential.
+- Create, read, update and delete private study notes inside a Skill.
+- Save Skills and resume learning without an account.
+- Prepare a clinical-content concern for sharing with maintainers. The static preview does not submit reports to a server.
 
-The data model is Skill-centred. Existing course IDs and local progress are retained for compatibility while the interface and content move toward the Skill model.
+Additional healthcare programme areas are shown as coming soon. Programme tags in this preview indicate broad subject relevance; they are not institution-approved curriculum mappings.
 
 ## Run locally
 
@@ -37,28 +34,29 @@ Quality checks:
     npm run build
     npm run test:e2e
 
-## Content and clinical governance
+## Clinical content governance
 
-ClinStep distinguishes curated external learning resources from original ClinStep clinical instruction. External videos retain publisher attribution and source links. Procedure content must be mapped to a relevant curriculum, supported by authoritative references, reviewed by a qualified educator, versioned and dated before it is presented as approved teaching.
+The current Skills are source-linked student-preview study routes, not approved procedures or practical competency assessments. No reviewed equipment list, indication, contraindication or clinical procedure is invented where programme-specific sources and qualified review are absent.
 
-The six current learning paths remain student-preview study routes, not institution-approved protocols or practical competency assessments. No current course is represented as clinically reviewed. Where reviewed equipment, indications, contraindications or procedure sequences do not exist, the interface says so rather than inventing content. See `docs/CLINICAL_CONTENT_GOVERNANCE.md`.
+Clinical instruction must be mapped to the intended programme and level, supported by current sources, reviewed by a qualified educator, versioned and dated before it is presented as approved instruction. Quiz outcomes and personal notes are never clinical sign-off. See `docs/CLINICAL_CONTENT_GOVERNANCE.md`.
 
-Clinical concern reporting in this preview uses the device share sheet or clipboard. A server-side submission, triage, notification and takedown process remains future work.
+Clinical concern reporting currently prepares a share/copy report; it does not submit to ClinStep or guarantee receipt.
+
+## CRUD and privacy
+
+Student-owned data stays in the browser: profile, progress, saved Skills and private study notes. Notes must not include patient names, case identifiers, clinical records or identifiable health information. Browser-local data is device-specific and may be lost when storage is cleared. Content authoring, clinical review, educator sign-off, server-side report triage and cloud sync are not part of this static-first release. See `docs/PRODUCT_AUDIT_AND_CRUD.md`.
 
 ## Documentation
 
-- `docs/BRAND_AND_MEDIA_GUIDE.md`
 - `docs/PRODUCT_SPEC.md`
-- `docs/INVESTOR_BRIEF.md`
-- `docs/PILOT_TESTER_GUIDE.md`
-- `docs/STUDENT_PILOT_GUIDE.md`
-- `docs/RESEARCH_AND_RND.md`
-- `docs/MARKET_AND_COMPETITOR_RESEARCH.md`
+- `docs/PRODUCT_AUDIT_AND_CRUD.md`
+- `docs/ARCHITECTURE.md`
+- `docs/ROADMAP.md`
 - `docs/CLINICAL_CONTENT_GOVERNANCE.md`
 - `docs/MODULE_AUTHORING_TEMPLATE.md`
-- `docs/ROADMAP.md`
-- `docs/ARCHITECTURE.md`
+- `docs/STUDENT_PILOT_GUIDE.md`
+- `docs/BRAND_AND_MEDIA_GUIDE.md`
 
 ## Principles
 
-Useful learning over decorative gamification. Human editorial design. Mobile-first and low-bandwidth-aware. Open access. No AI-generated clinical instruction. No unsupported clinical claims. Every visible action should lead somewhere useful.
+Useful learning over decorative gamification. Human-reviewed clinical content. Mobile-first and low-bandwidth-aware. Open access. No AI-generated clinical instruction. No unsupported clinical claims. Every visible action should lead somewhere useful.

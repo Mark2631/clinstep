@@ -33,19 +33,18 @@ test("lesson progress and assessment results survive a page reload", async ({ pa
   await expect(page.locator(".learning-summary")).toContainText("1");
 });
 
-test("course search returns results and gives a useful empty state", async ({ page }) => {
+test("skill search returns results and gives a useful empty state", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Explore courses" }).click();
-  await page.getByRole("button", { name: "All courses" }).click();
+  await page.locator("#primary-navigation").getByRole("button", { name: "Explore skills" }).click();
 
-  const search = page.getByRole("textbox", { name: "Search courses and skills" });
+  const search = page.getByRole("textbox", { name: "Search skills, topics and learning resources" });
   await search.fill("Vital signs");
   await expect(page.getByRole("heading", { name: "Vital signs: a guided introduction" })).toBeVisible();
 
-  await search.fill("zz-no-course-matches-this");
-  await expect(page.getByText("No courses match that search.")).toBeVisible();
+  await search.fill("zz-no-skill-matches-this");
+  await expect(page.getByText("No skills match these filters.")).toBeVisible();
   await page.getByRole("button", { name: /Clear search and filters/ }).click();
-  await expect(page.getByText("6 learning paths")).toBeVisible();
+  await expect(page.getByText("6 skills")).toBeVisible();
 });
 
 test("course practice state does not leak into another course", async ({ page }) => {
@@ -55,7 +54,7 @@ test("course practice state does not leak into another course", async ({ page })
   await page.locator(".practice-option").first().click();
   await expect(page.locator(".practice-feedback")).toBeVisible();
 
-  await page.getByRole("button", { name: /Back to learning library/ }).click();
+  await page.getByRole("button", { name: /Back to skill library/ }).click();
   await page.getByRole("button", { name: /Open Clear communication in clinical teams/ }).first().click();
   await page.getByRole("button", { name: /Practice/ }).click();
   await expect(page.locator(".practice-feedback")).toHaveCount(0);

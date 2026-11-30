@@ -1,4 +1,5 @@
 export type MasteryState = "not_started" | "studying" | "knowledge_checked" | "educator_observed";
+export type StudyNote = { id: string; skillId: string; title: string; body: string; createdAt: string; updatedAt: string };
 export type PracticeAttempt = { activityId: string; type: "scenario" | "sequence" | "spotError"; attemptedAt: string; correct: boolean };
 export type AssessmentAttempt = { attemptedAt: string; score: number; correct: number; total: number };
 export type SkillProgressRecord = {
@@ -211,17 +212,65 @@ const courseContent: Omit<Skill, "learningOutcomes" | "governance" | "procedure"
 }
 
 ];
-export const programmes=["All courses","Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"] as const;
+export const programmes=[
+  "All programmes",
+  "Medical laboratory",
+  "Public health",
+  "Clinical medicine and community health",
+  "Medical microbiology",
+  "Health records and information management",
+  "Community health development",
+  "Medicine (MBChB)",
+  "Dentistry / oral health",
+  "Nursing and midwifery",
+  "Pharmacy",
+  "Medical imaging and radiography",
+  "Physiotherapy and rehabilitation",
+  "Nutrition and dietetics",
+  "Occupational therapy",
+  "Medical engineering",
+  "Other healthcare programme"
+] as const;
 export type Programme=typeof programmes[number];
-export const courseProgrammes:Record<string,Programme[]>={
- "hand-hygiene":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "clinical-communication":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "patient-safety":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "vital-signs":["Clinical medicine and community health","Community health development","Public health"],
- "standard-precautions":["Medical laboratory","Public health","Clinical medicine and community health","Medical microbiology","Health records and information management","Community health development"],
- "patient-identification":["Clinical medicine and community health","Health records and information management","Public health","Community health development"]
-};
+export const disciplines=[
+  "All disciplines",
+  "Clinical communication",
+  "Clinical skills",
+  "Infection prevention",
+  "Patient safety"
+] as const;
+export type Discipline=typeof disciplines[number];
 
+/**
+ * Only the six programme tags already represented in the current preview are
+ * active. Additional programmes are listed for discovery but remain empty
+ * until content is mapped and reviewed with their educators.
+ */
+export const previewProgrammes: Programme[] = [
+  "Medical laboratory",
+  "Public health",
+  "Clinical medicine and community health",
+  "Medical microbiology",
+  "Health records and information management",
+  "Community health development"
+];
+export const courseProgrammes:Record<string,Programme[]>={
+ "hand-hygiene":previewProgrammes,
+ "clinical-communication":previewProgrammes,
+ "patient-safety":previewProgrammes,
+ "vital-signs":[
+   "Clinical medicine and community health",
+   "Community health development",
+   "Public health"
+ ],
+ "standard-precautions":previewProgrammes,
+ "patient-identification":[
+   "Clinical medicine and community health",
+   "Health records and information management",
+   "Public health",
+   "Community health development"
+ ]
+};
 
 const outcomeMap: Record<string, LearningOutcome[]> = {
   "hand-hygiene": [

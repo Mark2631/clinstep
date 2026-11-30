@@ -1,11 +1,11 @@
 # ClinStep — Product Specification
-Version 0.3 · Skill-centred MVP implementation · 30 November 2026
+Version 0.4 · Programme discovery and student notebook · 30 November 2026
 
 ## Product definition
 
-ClinStep is an open-access, mobile-first learning platform for healthcare students. Its primary learning unit is a **Skill**: the smallest ability or concept a learner is trying to understand and rehearse. A Skill brings together outcomes, lessons, procedure/preparation context, practice, assessment and source/governance information.
+ClinStep is an open-access, mobile-first preparation platform for students across medicine and allied health programmes. Its primary learning unit is a **Skill**: a concept or practical ability a learner needs to understand and rehearse. A Skill connects learning outcomes, lessons, preparation/procedure context, practice, assessment, sources and governance.
 
-ClinStep is not a medical reference substitute, clinical decision-support system, replacement for clinical placement or certification service.
+ClinStep is not a medical reference substitute, clinical decision-support system, replacement for placement or certification service.
 
 ## Product promise
 
@@ -15,61 +15,57 @@ Working line: **Learn the skill. Understand the why.**
 
 ## Information architecture
 
-- **Home** — resume learning and discover a small set of learning paths.
-- **Explore** — search and browse by programme and category.
-- **Skill room** — a single learning unit with four tabs:
-  1. **Learn** — lessons, rationale, relevant video and source links.
-  2. **Procedure** — equipment/preparation, safety context and a standalone sequence only when suitable reviewed content exists.
-  3. **Practice** — fictional scenario, branching decision, sequence reconstruction or spot-the-error activity.
-  4. **Assess** — outcome-mapped knowledge check with explanatory results.
-- **My Learning** — local progress, saved learning and Skill Passport.
-- **Profile** — local learner preferences.
-- **About** — scope, evidence and governance limitations.
+- **Home** — one clear entry to continue a Skill or begin a foundation; four-stage learning loop.
+- **Explore Skills** — discover by Programme → Discipline → Skill; search lesson content and filter by level.
+- **Skill room** — four distinct stages:
+  1. **Learn** — short explanations, lessons, video and cited references.
+  2. **Procedure** — preparation and safety context, with numbered instruction only when reviewed content exists.
+  3. **Practice** — fictional scenario, branching decision, sequence reconstruction or spot-the-error.
+  4. **Assess** — outcome-mapped knowledge check with immediate explanations and an honest result.
+- **My Learning** — continue, saved Skills, per-Skill Skill Passport and private study notebook.
+- **Profile** — local programme and year preferences.
+- **About** — purpose, current scope and governance boundaries.
+
+## Programme discovery
+
+A Programme is the learner's field of study. A Discipline is a subject domain such as infection prevention or patient safety. A Skill is the learning unit. These are separate concepts in discovery.
+
+The active preview tags only the six programme areas already represented in the prototype: Medical laboratory, Public health, Clinical medicine and community health, Medical microbiology, Health records and information management, and Community health development. Other healthcare fields are listed but labelled **coming soon** until relevant content is mapped and reviewed. A broad discovery tag is not proof of curriculum approval by an institution.
 
 ## Skill model
 
-Each Skill has stable identity, title, discipline/category, programme mapping, level, estimated time, summary, learning outcomes, governance metadata, equipment and safety fields, procedure steps, lessons, practice items, assessment items and references.
+Each Skill has stable identity, title, discipline, programme relevance tags, level, estimated time, summary, learning outcomes, governance metadata, equipment and safety fields, procedure steps, lessons, practice items, assessment items and references. Existing IDs remain stable to preserve prior browser-local progress.
 
-Current content keeps the original six learning-path IDs to preserve browser-local progress.
+## Learning and assessment
 
-## Practice and assessment
+Practice has three distinct activity types: scenario, sequence reconstruction and spot-the-error. The SBAR Skill is the initial proof of concept for all three.
 
-Practice supports three distinct activity types: scenario, sequence reconstruction and spot-the-error. Scenario choices can lead to a follow-up decision. The SBAR learning path is the first proof of concept for all three types.
+Every assessment item maps to a learning outcome. Critical-safety classification is never inferred; no current preview item is marked critical without a qualified assessment reviewer. Results separate general knowledge from explicitly designated safety-critical items. Scores do not create a pass/fail, certificate or claim of hands-on competence.
 
-Every assessment item maps to a learning outcome. Critical-safety classification is not inferred: the current preview has no items marked safety-critical. Results separate general knowledge and any explicitly reviewed critical items. Scores never create a pass/fail, certificate or claim of hands-on competence.
+## Student-owned study notebook
 
-## Governance states
+Students can create, read, update and delete private notes inside a Skill. Notes are stored only in the current browser, are not cloud-synced or educator-visible, and must never contain patient names, case identifiers, records or identifiable health information. Notes are a personal study aid, not a clinical record.
 
-A Skill stores author, reviewer, reviewer qualification, version, reviewed date, next review date and publication status. A reviewed badge is rendered only when named reviewer, qualification and date are present. Current preview skills remain not clinically reviewed.
+## Progress and mastery
 
-## Privacy and progress
+Lesson progress, assessment results, practice attempts, saved Skill IDs, profile preferences and personal notes remain browser-local. Four states are tracked: not started, studying, knowledge checked and educator observed. The static preview cannot award educator-observed status; that requires a future trusted educator workflow.
 
-Lesson progress, local profile preferences, assessment results, saved skill IDs and per-skill mastery state are stored in the learner's browser. The four states are:
-- Not started
-- Studying
-- Knowledge checked
-- Educator observed
+## Governance and reporting
 
-Educator-observed state requires a future controlled educator workflow and sign-off. Self-practice and a digital score must never promote a learner to educator-observed status. Browser-local data is device-specific and may be cleared.
+A Skill stores author, reviewer, reviewer qualification, version, review date, next review date and publication status. The reviewed badge appears only with a named reviewer, qualification and review date. All current Skills remain student preview / not clinically reviewed.
 
-No patient data is collected or accepted.
-
-## Clinical concern route
-
-Learners can prepare a concern with Skill ID/version, urgency, section and description. The static preview shares or copies the report using the device; it does not submit it to a backend or guarantee acknowledgement. Direct submission and triage remain future work.
+A learner can prepare a clinical concern with Skill/version, urgency, section and description. The current static product shares or copies this report; it does not submit it to ClinStep or guarantee acknowledgement. Server intake, triage, takedown and notifications remain future work.
 
 ## First-release scope
 
-Included: public access without login, responsive discovery, six concept-level learning paths, source-linked media, procedure/preparation surface, three practice formats (initially implemented as a fuller set on SBAR), outcome-mapped knowledge checks, local progress, Skill Passport, local profile, student pilot feedback share and clinical concern report preparation.
+Included: public access without login; programme/discipline/level discovery; six source-linked learning paths; four-stage Skill room; three practice formats in the SBAR proof of concept; outcome-mapped knowledge checks; local progress; Skill Passport; local profile; private note CRUD; saved Skills; pilot feedback share; clinical concern report preparation.
 
-Excluded: backend, accounts, cloud sync, AI, student uploads, payments, ads, video hosting, educator sign-off, institution dashboard and claims of clinical competence.
+Excluded: backend, authentication, cross-device sync, AI clinical content, student content publishing, open social/chat, payments, advertising, custom video hosting, educator sign-off and clinical competence claims.
 
 ## Success measures
 
-Pilot measures: ability to find a skill; ability to explain a learning outcome and safety boundary; successful Learn → Procedure → Practice → Assess completion on a real Android phone; clarity of feedback; whether students revisit missed outcomes; educator judgement of content alignment; error-report clarity.
-
-Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
+Pilot measures: programme discovery success, search usefulness, completion of Learn → Procedure → Practice → Assess on real Android devices, practice-to-assessment use, outcomes revisited, personal note usage, error reports and educator judgement of content alignment. Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
 
 ## Decisions to validate
 
-First institution/programme/year/unit; current approved curriculum and skills-lab guide; qualified reviewer; student device/connectivity profile; learning needs; report intake workflow; educator and institutional adoption requirements.
+First institution/programme/year/unit; current approved curriculum and skills-lab materials; qualified reviewer; learner device/connectivity profile; which Skill topics matter first; whether cloud sync is needed; direct report intake requirements; educator and institutional adoption.

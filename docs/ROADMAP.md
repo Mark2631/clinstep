@@ -1,74 +1,66 @@
 # ClinStep roadmap and acceptance criteria
 
-**Current stage:** Skill-centred student-preview MVP under implementation. Six seeded learning paths remain concept-level material, not a clinically approved curriculum collection.
+**Current stage:** Skill-centred, open-access student preview with six source-linked foundation Skills. It is not a clinically approved curriculum collection.
 
-## Phase 0 — Public learning prototype
+## Phase 0 — Student learning foundation
 
-- [x] Public access without account creation
-- [x] Responsive home feed, search and programme filters
-- [x] Six source-linked concept-level learning paths
-- [x] Browser-local lesson progress, saved paths and profile
-- [x] Clinical safety boundary and governance documentation
-- [x] Quality workflow for typecheck, lint, production build and Playwright
-- [x] Main build-blocking duplicate state declaration corrected on main
-- [x] Production deployment SHA verified against main
-- [x] Skill-centred content model extracted from the page component
-- [x] Governance metadata and honest preview status model added
-- [x] Four-state per-skill progress model added
-- [x] Procedure and preparation surface added without inventing unreviewed clinical steps
-- [x] Scenario / sequence / spot-the-error practice formats added for the SBAR proof of concept
-- [x] Assessment outcomes mapped; no safety-critical classification inferred
-- [x] Skill Passport added without credential or competence claims
-- [x] Dedicated clinical concern report preparation route added
-- [ ] Confirm CI passes for the feature branch
-- [ ] Real Android device and slow/interrupted connection testing
-- [ ] Keyboard, screen-reader and WCAG 2.2 AA manual audit
-- [ ] Confirm mobile image delivery and performance budget
+- [x] Public access without mandatory account creation
+- [x] Programme, Discipline and Skill model
+- [x] Six preview Skill records and source attribution
+- [x] Programme/discipline/level discovery and lesson-text search
+- [x] Forthcoming programmes labelled without implying content coverage
+- [x] Separate Learn, Procedure, Practice and Assess stages
+- [x] Scenario, sequence and spot-the-error practice proof of concept
+- [x] Outcome-mapped knowledge checks without pass/competence claims
+- [x] Per-Skill activity history and four-state Skill Passport
+- [x] Private per-Skill study notes with local create/read/update/delete
+- [x] Clinical concern report preparation without false server-submission claims
+- [x] Existing progress records remain readable
+- [ ] Confirm final feature-branch CI is green
+- [ ] Real Android and low/interrupted-network testing
+- [ ] Keyboard, screen-reader and WCAG 2.2 AA audit
+- [ ] Mobile performance/image budget verification
 
-**Acceptance:** Core learner route works on supported devices, no preview content appears clinically approved, no assessment implies hands-on competence, and quality checks pass.
+**Acceptance:** Typecheck, lint, build and Playwright pass; notebook CRUD survives reload; unsupported programmes remain clearly marked; no preview material appears clinically approved.
 
 ## Phase 1 — Validate one curriculum-aligned Skill
 
 1. Select one institution, programme, year and course unit.
-2. Obtain current curriculum outcomes, skills-lab checklist and institutional guidance with permission.
+2. Obtain the current curriculum outcomes, official skills-lab guide and relevant institutional guidance with permission.
 3. Recruit a qualified educator to author or review the Skill.
-4. Select a low-risk, well-scoped learning objective.
-5. Map every lesson, scenario, sequence and question to the approved learning outcomes.
-6. Record source edition, author, reviewer qualification, approval date, version and next review date.
-7. Test with 5–8 students on their own Android phones using `docs/STUDENT_PILOT_GUIDE.md`.
-8. Record usability, comprehension, mobile performance and content-fit findings.
-9. Correct the highest-impact problems and repeat the test.
-
-**Acceptance:** Educator approves the stated content scope; learners can complete the route without coaching; no patient data is collected; product makes no claim of competence or certification.
+4. Select one low-risk, well-scoped learning outcome.
+5. Map lessons, procedure steps, scenarios and questions to approved sources and outcomes.
+6. Record reviewer qualification, version, date, source edition and next-review date.
+7. Test with 5–8 students on their own Android devices.
+8. Observe completion, confusion, search success, practice use and whether the student understands the safety boundary.
+9. Correct high-impact problems and repeat the test.
 
 ## Phase 2 — Small approved collection
 
-Target 3–5 fully reviewed Skills, not dozens of shallow pages. Candidate topics must be selected with the educator and programme.
-
-**Acceptance:** Each Skill passes clinical and assessment review; sources/review dates are visible; unapproved material cannot be mistaken for approved instruction; search, progress and mobile controls work.
+Target 3–5 fully reviewed Skills, not hundreds of shallow pages. Select topics with the educator and programme. Content must have a reviewer, source register, assessment review and release history.
 
 ## Phase 3 — Low-connectivity and accessibility
 
-- Deliberate offline caching for approved text content.
-- Downloadable text Skills and video transcripts/captions where permitted.
-- Optimized image delivery and interrupted-session recovery.
+- Text-first offline packs for approved content.
+- Captions/transcripts where permitted.
+- Optimized image delivery and session recovery.
 - WCAG 2.2 AA audit.
-- Optional reminders only if students request them.
+- Real-device testing on 360px and 390px Android viewports and interrupted networks.
 
-Do not claim offline support until tested in airplane mode and with interrupted connections.
+Do not claim offline support until it is actually tested in airplane mode and with interrupted connections.
 
 ## Phase 4 — Educator workflow
 
-Only when the approved content collection justifies it: secure educator accounts, role-based author/reviewer/publisher permissions, draft/review/approve/publish workflow, version history, audit trail, review reminders and direct clinical report intake/takedown process. This phase requires backend, privacy and security review.
+Only when validated content requires it: secure educator accounts, role-based author/reviewer/publisher permissions, draft/review/approve/publish workflow, version history, audit trail, review reminders, direct clinical concern intake and takedown. Requires backend, privacy and security review.
 
 ## Phase 5 — Institutional pilot
 
-Pilot with one institution or cohort. Measure discovery-to-start, completion of the full learning loop, practice use, assessment completion, return usage, educator content alignment and content issue response. Validate student versus institution payer, procurement, budget and support expectations.
+Pilot with one institution/cohort. Measure discovery-to-start, full learning-loop completion, practice attempts, outcomes revisited, educator content alignment, content issue response, return usage and whether students/educators need cross-device sync. Validate payer, procurement, support and governance.
 
 ## Release gates
 
-Do not publish a procedure as approved teaching content if the source is missing or outdated, programme/level is unclear, qualified review is missing, assessment criteria are invented, copyright is unresolved or a safety concern is open. Digital completion must never imply psychomotor skill or clinical competence.
+Do not publish a procedure as approved teaching if programme/level is unclear, source is missing/outdated, qualified review is missing, assessment rules are invented, copyright is unresolved or a safety concern is open. Digital completion does not imply psychomotor skill or clinical competence.
 
 ## Technical quality gates
 
-Typecheck, lint, production build and browser tests pass. No blocking errors on core learner flows. Test 360px and 390px mobile layouts. Search empty state and clear work. Progress survives refresh and can be reset. Keyboard focus is visible. No secrets or patient-identifiable data. Verify the exact production deployment before sharing it as the current release.
+Typecheck, lint, production build and browser tests pass. Search and empty states work. Notes persist and support CRUD. Progress survives refresh and can be reset. Keyboard focus is visible. No patient data or secrets. Verify the exact production deployment SHA before sharing a release as live.

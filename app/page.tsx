@@ -108,6 +108,21 @@ function appendAssessmentAttempt(progress:Progress,skillId:string,attempt:Omit<A
 }
 function masteryFor(skill:Course,progress:Progress):MasteryState{const record=progress.skillProgress[skill.id];if(record?.masteryState==="educator_observed"&&record.educatorSignoff)return"educator_observed";if(record?.masteryState==="knowledge_checked"||progress.scores[skill.id]!==undefined)return"knowledge_checked";if(record?.masteryState==="studying"||progress.lastCourse===skill.id||progress.completed.some((item)=>item.startsWith(skill.id+":")))return"studying";return"not_started";}
 function masteryLabel(state:MasteryState){return state==="not_started"?"Not started":state==="studying"?"Studying":state==="knowledge_checked"?"Knowledge checked":"Educator observed";}
+function createStudyNote(progress:Progress,skillId:string,title:string,body:string):Progress{
+ const cleanTitle=title.trim().slice(0,80),cleanBody=body.trim().slice(0,4000);
+ if(!cleanTitle||!cleanBody)return progress;
+ const now=new Date().toISOString();
+ const note:StudyNote={id:"note-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8),skillId,title:cleanTitle,body:cleanBody,createdAt:now,updatedAt:now};
+ return{...progress,notes:[note,...progress.notes]};
+}
+function updateStudyNote(progress:Progress,noteId:string,title:string,body:string):Progress{
+ const cleanTitle=title.trim().slice(0,80),cleanBody=body.trim().slice(0,4000);
+ if(!cleanTitle||!cleanBody)return progress;
+ return{...progress,notes:progress.notes.map((note)=>note.id===noteId?{...note,title:cleanTitle,body:cleanBody,updatedAt:new Date().toISOString()}:note)};
+}
+function deleteStudyNote(progress:Progress,noteId:string):Progress{
+ return{...progress,notes:progress.notes.filter((note)=>note.id!==noteId)};
+}
 
 function Logo(){return <svg className="logo-mark" viewBox="0 0 48 48" role="img" aria-label="ClinStep stethoscope logo"><rect x="1" y="1" width="46" height="46" rx="13" fill="currentColor"/><path d="M13 10v8a8 8 0 0 0 16 0v-8M10 8v4m6-4v4m10-4v4M21 26v3a8 8 0 0 0 16 0v-2" fill="none" stroke="#fff" strokeWidth="2.7" strokeLinecap="round"/><circle cx="37" cy="24" r="3.5" fill="none" stroke="#fff" strokeWidth="2.7"/><circle cx="37" cy="24" r="1.2" fill="#d58b72"/></svg>}
 function SearchIcon(){return <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5" fill="none" stroke="currentColor" strokeWidth="1.5"/><path d="m13 13 4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>}
@@ -127,12 +142,12 @@ function Profile({name,setName,programme,setProgramme,year,setYear,saved,onSave,
 }
 
 export default function Home(){
- const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>(programmes[1]);
+ const [screen,setScreen]=useState<Screen>("home");const [category,setCategory]=useState<Programme>(programmes[0]);const [disciplineFilter,setDisciplineFilter]=useState<Discipline>(disciplines[0]);const [levelFilter,setLevelFilter]=useState("All levels");
  const profileRaw=useSyncExternalStore(subscribeProfile,readProfile,()=>"");const profile=useMemo(()=>parseProfile(profileRaw),[profileRaw]);
  const [profileName,setProfileName]=useState("");const [profileProgramme,setProfileProgramme]=useState<Programme>(programmes[1]);const [profileYear,setProfileYear]=useState("");
  const [query,setQuery]=useState("");const [courseId,setCourseId]=useState<string|null>(null);const [lesson,setLesson]=useState(0);const [tab,setTab]=useState<Tab>("learn");const [mobileNav,setMobileNav]=useState(false);
  const raw=useSyncExternalStore(subscribe,readProgress,()=>"");const progress=useMemo(()=>parseProgress(raw),[raw]);const active=courses.find(c=>c.id===courseId)||null;
- const filtered=courses.filter(c=>(category==="All courses"||(courseProgrammes[c.id]||[]).includes(category))&&(c.title+" "+c.category+" "+c.description+" "+(courseProgrammes[c.id]||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
+ const filtered=courses.filter(c=>(category==="All programmes"||(courseProgrammes[c.id]||[]).includes(category))&&(disciplineFilter==="All disciplines"||c.discipline===disciplineFilter)&&(levelFilter==="All levels"||c.level===levelFilter)&&(c.title+" "+c.category+" "+c.discipline+" "+c.description+" "+c.source+" "+c.lessons.map((lesson)=>lesson.title+" "+lesson.paragraphs.join(" ")).join(" ")+" "+(courseProgrammes[c.id]||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
  const lastCourse=courses.find(c=>c.id===progress.lastCourse);
  function openCourse(c:Course){const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab("learn");saveProgress(recordSkillProgress({...progress,lastCourse:c.id,lastLesson:start},c.id,"studying"));setMobileNav(false);}
  function startStage(stage:Tab){const c=lastCourse||courses[0];const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab(stage);saveProgress(recordSkillProgress({...progress,lastCourse:c.id,lastLesson:start},c.id,"studying"));setMobileNav(false);}
@@ -142,6 +157,9 @@ export default function Home(){
  function saveProfile(){const next={name:profileName.trim(),programme:profileProgramme,year:profileYear};localStorage.setItem(PROFILE_KEY,JSON.stringify(next));window.dispatchEvent(new Event("clinstep-profile-change"));setScreen("home");}
  function saveScore(score:number,correct:number,total:number){if(!active)return;saveProgress(appendAssessmentAttempt({...progress,scores:{...progress.scores,[active.id]:score},lastCourse:active.id,lastLesson:active.lessons.length-1},active.id,{score,correct,total}));}
  function savePracticeAttempt(attempt:Omit<PracticeAttempt,"attemptedAt">){if(!active)return;saveProgress(appendPracticeAttempt(progress,active.id,attempt));}
+ function addNote(skillId:string,title:string,body:string){saveProgress(createStudyNote(progress,skillId,title,body));}
+ function editNote(noteId:string,title:string,body:string){saveProgress(updateStudyNote(progress,noteId,title,body));}
+ function removeNote(noteId:string){saveProgress(deleteStudyNote(progress,noteId));}
  function toggleSaved(id:string){const saved=progress.savedCourses.includes(id)?progress.savedCourses.filter(x=>x!==id):[...progress.savedCourses,id];saveProgress({...progress,savedCourses:saved});}
  function resetProgress(){if(window.confirm("Clear all learning progress and saved courses on this device?")){saveProgress(EMPTY);setCourseId(null);setScreen("my-learning");}}
  return <div className="app-shell">
@@ -150,11 +168,11 @@ export default function Home(){
    <button className={screen==="home"&&!active?"selected":""} onClick={()=>go("home")}><Icon name="home"/>Home</button><button className={screen==="catalogue"&&!active?"selected":""} onClick={()=>go("catalogue")}><Icon name="book"/>Explore courses</button><button className={screen==="my-learning"&&!active?"selected":""} onClick={()=>go("my-learning")}><Icon name="clock"/>My learning</button><button className={screen==="profile"&&!active?"selected":""} onClick={()=>go("profile")}><Icon name="user"/>My profile</button><button className={screen==="about"&&!active?"selected":""} onClick={()=>go("about")}><Icon name="info"/>About ClinStep</button>
   </nav><div className="side-bottom"><div className="side-rule"/><p>Build understanding before supervised practice.</p></div></aside>
   <main className="main-area" id="main-content" tabIndex={-1}><header className="topbar"><button className="mobile-toggle" onClick={()=>setMobileNav(!mobileNav)} aria-label="Toggle navigation" aria-expanded={mobileNav} aria-controls="primary-navigation">☰</button><button className="mobile-brand" onClick={()=>go("home")} aria-label="ClinStep home"><Logo/><span>ClinStep</span></button><div className="top-search"><SearchIcon/><input value={query} onChange={e=>{setQuery(e.target.value);if(e.target.value)setScreen("catalogue")}} placeholder="Search courses, topics and skills" aria-label="Search courses"/></div><div className="top-actions"><button onClick={()=>go("my-learning")}>My learning</button><button className="profile-trigger" onClick={()=>go("profile")} aria-label="Open profile"><Icon name="user"/><span>{profile.name?profile.name.split(" ")[0]:"Profile"}</span></button><span className="open-pill">OPEN ACCESS</span></div></header>
-   <div className="page-wrap">{active?<CourseRoom key={active.id} course={active} lesson={lesson} tab={tab} setTab={setTab} completed={progress.completed} savedScore={progress.scores[active.id]} onSelectLesson={selectLesson} onComplete={completeLesson} onSaveScore={saveScore} onRecordPractice={savePracticeAttempt} onBack={()=>setCourseId(null)}/>:
+   <div className="page-wrap">{active?<CourseRoom key={active.id} course={active} lesson={lesson} tab={tab} setTab={setTab} completed={progress.completed} savedScore={progress.scores[active.id]} notes={progress.notes.filter((note)=>note.skillId===active.id)} onSelectLesson={selectLesson} onComplete={completeLesson} onSaveScore={saveScore} onRecordPractice={savePracticeAttempt} onAddNote={(title,body)=>addNote(active.id,title,body)} onEditNote={editNote} onDeleteNote={removeNote} onBack={()=>setCourseId(null)}/>:
    screen==="home"?<HomeFeed progress={progress} lastCourse={lastCourse} onToggleSave={toggleSaved} onOpen={openCourse} onBrowse={()=>go("catalogue")} onCategory={c=>{setCategory(c);go("catalogue")}} onStartStage={startStage}/>:
    screen==="catalogue"?<Catalogue courses={filtered} progress={progress} onToggleSave={toggleSaved} category={category} setCategory={setCategory} query={query} setQuery={setQuery} onOpen={openCourse}/>:
    screen==="profile"?<Profile name={profileName} setName={setProfileName} programme={profileProgramme} setProgramme={setProfileProgramme} year={profileYear} setYear={setProfileYear} saved={profile} onSave={saveProfile} onBack={()=>go("home")}/>:
-   screen==="my-learning"?<MyLearning progress={progress} lastCourse={lastCourse} onOpen={openCourse} onBrowse={()=>go("catalogue")} onToggleSave={toggleSaved} onReset={resetProgress}/>:
+   screen==="my-learning"?<MyLearning progress={progress} lastCourse={lastCourse} notes={progress.notes} onOpen={openCourse} onOpenNote={(skillId)=>{const skill=courses.find((item)=>item.id===skillId);if(skill)openCourse(skill);}} onBrowse={()=>go("catalogue")} onToggleSave={toggleSaved} onReset={resetProgress}/>:
    <About/>}</div>
    <nav className="mobile-bottom-nav" aria-label="Primary navigation"><button className={screen==="home"&&!active?"active":""} onClick={()=>go("home")}><Icon name="home"/>Home</button><button className={screen==="catalogue"&&!active?"active":""} onClick={()=>go("catalogue")}><Icon name="book"/>Explore</button><button className={screen==="my-learning"&&!active?"active":""} onClick={()=>go("my-learning")}><Icon name="clock"/>My learning</button><button className={screen==="profile"&&!active?"active":""} onClick={()=>go("profile")}><Icon name="user"/>Profile</button></nav><footer className="site-footer"><span className="footer-brand">ClinStep</span><span>Independent learning. Supervised practice. Better preparation.</span><a href="https://www.who.int/teams/integrated-health-services/infection-prevention-control/ipc-training-resources" target="_blank" rel="noreferrer">WHO learning resources ↗</a></footer>
   </main>

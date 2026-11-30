@@ -1,7 +1,17 @@
 export type MasteryState = "not_started" | "studying" | "knowledge_checked" | "educator_observed";
 export type StudyNote = { id: string; skillId: string; title: string; body: string; createdAt: string; updatedAt: string };
 export type PracticeAttempt = { activityId: string; type: "scenario" | "sequence" | "spotError"; attemptedAt: string; correct: boolean };
-export type AssessmentAttempt = { attemptedAt: string; score: number; correct: number; total: number };
+export type AssessmentAttempt = {
+  attemptedAt: string;
+  score: number;
+  correct: number;
+  total: number;
+  generalCorrect?: number;
+  generalTotal?: number;
+  safetyCriticalCorrect?: number;
+  safetyCriticalTotal?: number;
+  missedOutcomeIds?: string[];
+};
 export type SkillProgressRecord = {
   masteryState: MasteryState;
   updatedAt: string;
@@ -28,7 +38,7 @@ export type ProcedureStep = {
   rationale: string;
   isCriticalSafetyStep: boolean;
   commonErrors: string[];
-  media?: { timestamp: number; label: string };
+  media?: { videoId?: string; timestamp: number; label: string };
 };
 export type SkillProcedure = {
   equipment: string[];

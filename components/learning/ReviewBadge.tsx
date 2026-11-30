@@ -7,7 +7,7 @@ export function ReviewBadge({ skill, compact = false }: { skill: Skill; compact?
   const inReview = governance.status === "in_review";
   const label = reviewed
     ? compact ? "Reviewed" : `Reviewed · v${governance.version} · ${governance.reviewedDate}`
-    : inReview ? "Under review" : compact ? "Not reviewed" : "Student preview · not clinically reviewed";
+    : inReview ? "In review" : compact ? "Draft" : "Student preview · not clinically reviewed";
   const details = reviewed
     ? `Reviewed by ${governance.reviewer}, ${governance.reviewerQualification}`
     : "No qualified clinical reviewer or review date is recorded for this student-preview skill.";

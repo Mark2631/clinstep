@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   manifest: "/manifest.webmanifest",
   icons: { icon: "/icon.svg", apple: "/icon.svg" },
   openGraph: {
-    title: "ClinStep | Learn · Practice · Assess",
+    title: "ClinStep | Clinical reasoning practice",
     description: "Rehearse the reasoning before the practical.",
     type: "website",
     images: [{ url: "https://images.unsplash.com/photo-1783519890730-3436fd0bf965?auto=format&fit=crop&w=1200&q=85", width: 1200, height: 630, alt: "Nursing students practising in a clinical simulation lab" }]

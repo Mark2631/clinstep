@@ -1,5 +1,15 @@
 export type MasteryState = "not_started" | "studying" | "knowledge_checked" | "educator_observed";
-export type SkillProgressRecord = { masteryState: MasteryState; updatedAt: string; educatorSignoff?: { by: string; qualification: string; date: string; note?: string } };
+export type PracticeAttempt = { activityId: string; type: "scenario" | "sequence" | "spotError"; attemptedAt: string; correct: boolean };
+export type AssessmentAttempt = { attemptedAt: string; score: number; correct: number; total: number };
+export type SkillProgressRecord = {
+  masteryState: MasteryState;
+  updatedAt: string;
+  lessonsCompleted: string[];
+  practiceAttempts: PracticeAttempt[];
+  assessmentAttempts: AssessmentAttempt[];
+  selfRating?: 1 | 2 | 3 | 4 | 5;
+  educatorSignoff?: { by: string; qualification: string; date: string; note?: string };
+};
 export type GovernanceStatus = "not_reviewed" | "in_review" | "reviewed";
 export type LearningOutcome = { id: string; title: string };
 export type SkillGovernance = {
@@ -47,7 +57,7 @@ export type PracticeItem =
 export type Lesson = { title: string; minutes: number; paragraphs: string[]; bullets?: string[]; videoId?: string; videoTitle?: string; videoSource?: string; };
 export type Question = { prompt: string; options: string[]; answer: number; explanation: string; mapsToOutcome?: string; isCriticalSafetyItem?: boolean; };
 export type Skill = {
-  id: string; title: string; category: string; level: string; duration: string; description: string;
+  id: string; title: string; category: string; discipline: string; programmeMappings: Programme[]; level: string; duration: string; description: string;
   image: string; imageAlt: string; imageCredit?: string; imageSource?: string; source: string; sourceUrl: string; references?: {label:string;url:string}[]; lessons: Lesson[];
   practice: { title: string; context: string; prompt: string; options: ScenarioOption[] };
   assessment: Question[];
@@ -62,7 +72,7 @@ export const photoVitals = "https://images.unsplash.com/photo-1624727828489-a1e0
 export const photoSafety = "https://images.unsplash.com/photo-1666886573590-5815157da865?auto=format&fit=crop&w=1200&q=82";
 export const photoPrecautions = "https://images.unsplash.com/photo-1676313496812-f8fc7c4304cf?auto=format&fit=crop&w=1200&q=82";
 export const photoIdentification = "https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=1200&q=82";
-const courseContent: Omit<Skill, "learningOutcomes" | "governance" | "procedure" | "practiceItems">[] = [
+const courseContent: Omit<Skill, "learningOutcomes" | "governance" | "procedure" | "practiceItems" | "discipline" | "programmeMappings">[] = [
 {
  id:"hand-hygiene", title:"Hand hygiene in healthcare", category:"Infection prevention", level:"Foundations", duration:"25 min",
  description:"Understand the five moments for hand hygiene and compare handrub with handwashing using WHO learning resources.",
@@ -317,6 +327,8 @@ export const skills: Skill[] = courseContent.map((course) => {
 
   return {
     ...course,
+    discipline: course.category,
+    programmeMappings: courseProgrammes[course.id] ?? [],
     practice,
     learningOutcomes: outcomes,
     governance: {

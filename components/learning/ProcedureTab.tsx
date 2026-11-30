@@ -8,7 +8,6 @@ function DetailList({ items, empty }: { items: string[]; empty: string }) {
 
 export function ProcedureTab({ skill }: { skill: Skill }) {
   const procedure = skill.procedure;
-  const mediaLesson = skill.lessons.find((lesson) => lesson.videoId);
 
   return (
     <section className="procedure-tab" aria-labelledby="procedure-title">
@@ -75,7 +74,7 @@ export function ProcedureTab({ skill }: { skill: Skill }) {
                   </div>
                   <p>{step.rationale}</p>
                   {step.commonErrors.length > 0 && <div className="procedure-errors"><b>Common errors to notice</b><ul>{step.commonErrors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
-                  {step.media && mediaLesson?.videoId && <a className="procedure-step-media-link" href={`https://www.youtube.com/watch?v=${mediaLesson.videoId}&t=${Math.max(0, Math.floor(step.media.timestamp))}s`} target="_blank" rel="noreferrer">▶ {step.media.label}</a>}
+                  {step.media?.videoId && skill.lessons.some((lesson) => lesson.videoId === step.media?.videoId) && <a className="procedure-step-media-link" href={`https://www.youtube.com/watch?v=${step.media.videoId}&t=${Math.max(0, Math.floor(step.media.timestamp))}s`} target="_blank" rel="noreferrer">▶ {step.media.label}</a>}
                 </li>
               ))}
             </ol>

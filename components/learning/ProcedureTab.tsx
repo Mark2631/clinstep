@@ -8,6 +8,7 @@ function DetailList({ items, empty }: { items: string[]; empty: string }) {
 
 export function ProcedureTab({ skill }: { skill: Skill }) {
   const procedure = skill.procedure;
+  if (!procedure) return <div className="procedure-pending" role="status"><strong>No reviewed procedure is available for this skill.</strong><p>Use your programme’s current skills-lab guide and confirm the sequence with your educator.</p></div>;
 
   return (
     <section className="procedure-tab" aria-labelledby="procedure-title">

@@ -75,7 +75,7 @@ test("My Learning keeps per-skill lesson, practice and assessment history locall
   await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
 
   await expect(page.getByRole("heading", { name: "Skill Passport" })).toBeVisible();
-  await expect(page.locator(".skill-passport")).toContainText("Studying");
+  await expect(page.locator(".skill-passport")).toContainText("Knowledge checked");
   await expect(page.locator(".skill-passport")).toContainText("1 lesson");
   await expect(page.locator(".skill-passport")).toContainText("1 practice attempt");
   await expect(page.locator(".skill-passport")).toContainText("1 knowledge check");

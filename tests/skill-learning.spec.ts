@@ -87,3 +87,36 @@ test("My Learning keeps per-skill lesson, practice and assessment history locall
   await expect(page.locator(".skill-passport")).toContainText("1 practice attempt");
   await expect(page.locator(".skill-passport")).toContainText("1 knowledge check");
 });
+
+test("browser-local data cannot award educator-observed mastery", async ({ page }) => {
+  await page.addInitScript(() => {
+    window.localStorage.setItem("clinstep-mvp-v1", JSON.stringify({
+      completed: [],
+      lastCourse: null,
+      lastLesson: 0,
+      scores: {},
+      savedCourses: [],
+      skillProgress: {
+        "clinical-communication": {
+          masteryState: "educator_observed",
+          updatedAt: "2026-11-30T00:00:00.000Z",
+          lessonsCompleted: [],
+          practiceAttempts: [],
+          assessmentAttempts: [],
+          educatorSignoff: {
+            by: "Student entered name",
+            qualification: "Student entered qualification",
+            date: "2026-11-30"
+          }
+        }
+      }
+    }));
+  });
+  await page.goto("/");
+  await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
+
+  const row = page.locator(".skill-passport-row").filter({ hasText: "Clear communication in clinical teams" });
+  await expect(row).toContainText("Knowledge checked");
+  await expect(row).not.toContainText("Educator observed");
+  await expect(row).toContainText("No educator observation recorded");
+});

@@ -8,6 +8,7 @@ function DetailList({ items, empty }: { items: string[]; empty: string }) {
 
 export function ProcedureTab({ skill }: { skill: Skill }) {
   const procedure = skill.procedure;
+  const mediaLesson = skill.lessons.find((lesson) => lesson.videoId);
 
   return (
     <section className="procedure-tab" aria-labelledby="procedure-title">
@@ -70,10 +71,11 @@ export function ProcedureTab({ skill }: { skill: Skill }) {
                 <li key={step.order} className={step.isCriticalSafetyStep ? "procedure-step--critical" : ""}>
                   <div className="procedure-step-title">
                     <strong>{step.instruction}</strong>
-                    {step.isCriticalSafetyStep && <span className="critical-label">Safety-critical · reviewer designated</span>}
+                    {step.isCriticalSafetyStep && <span className="critical-label"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.6 14.2 13H1.8L8 1.6Z" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"/><path d="M8 5.2v3.6m0 2.1h.01" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round"/></svg>Safety-critical</span>}
                   </div>
                   <p>{step.rationale}</p>
                   {step.commonErrors.length > 0 && <div className="procedure-errors"><b>Common errors to notice</b><ul>{step.commonErrors.map((error) => <li key={error}>{error}</li>)}</ul></div>}
+                  {step.media && mediaLesson?.videoId && <a className="procedure-step-media-link" href={`https://www.youtube.com/watch?v=${mediaLesson.videoId}&t=${Math.max(0, Math.floor(step.media.timestamp))}s`} target="_blank" rel="noreferrer">▶ {step.media.label}</a>}
                 </li>
               ))}
             </ol>

@@ -180,39 +180,62 @@ export default function Home(){
  </div>
 }
 function HomeFeed({progress,lastCourse,onOpen,onBrowse,onCategory,onToggleSave,onStartStage}:{progress:Progress;lastCourse:Course|undefined;onOpen:(c:Course)=>void;onBrowse:()=>void;onCategory:(c:Programme)=>void;onToggleSave:(id:string)=>void;onStartStage:(tab:Tab)=>void}){
- const featured=lastCourse||courses[0];const completed=progress.completed.length;
+ const featured=lastCourse||courses[0];
+ const completed=progress.completed.length;
+ const foundationPrograms=programmes.slice(1,7);
  return <section className="home-feed">
   <div className="home-hero">
    <div className="home-hero-copy">
     <div className="eyebrow"><span className="eyebrow-dot"/> CLINICAL LEARNING, BUILT AROUND YOU</div>
-    <h1>Know more.<br/><em>Do better.</em></h1>
-    <p>Build clinical understanding, rehearse decisions and prepare for the skills lab — one clear step at a time.</p>
-    <div className="home-hero-actions"><button className="primary-button" onClick={()=>onOpen(featured)}>{lastCourse?"Continue learning":"Start learning"} <Arrow/></button><button className="secondary-button" onClick={onBrowse}>Explore modules</button></div>
-    <div className="home-trust-line"><span>6 learning paths</span><i/> <span>Expert-linked resources</span><i/> <span>Free student access</span></div>
+    <h1>Prepare with purpose.<br/><em>Learn with confidence.</em></h1>
+    <p>Find the concept, understand the reason behind it, rehearse a decision and identify what to revisit before supervised practical learning.</p>
+    <div className="home-hero-actions">
+      <button className="primary-button" onClick={()=>onOpen(featured)}>{lastCourse?"Continue learning":"Explore a starter skill"} <Arrow/></button>
+      <button className="secondary-button" onClick={onBrowse}>Explore all skills</button>
+    </div>
+    <div className="home-trust-line"><span>{skills.length} starter skills</span><i/><span>Source-linked resources</span><i/><span>No account required</span></div>
    </div>
-   <div className="home-hero-visual"><Image className="cover-photo" src={photoTeam} alt="Healthcare students taking part in a clinical simulation exercise" fill priority sizes="(max-width: 760px) 100vw, 52vw"/><a className="photo-credit" href="https://unsplash.com/photos/medical-students-practice-on-a-dummy-in-a-hospital-bed-tz6R39IjUQE" target="_blank" rel="noreferrer">NAVY MEDICINE · UNSPLASH ↗</a><div className="hero-visual-label"><span>THE CLINSTEP METHOD</span><b>Learn with purpose.<br/>Practice with guidance.</b></div></div>
+   <div className="home-hero-visual">
+    <Image className="cover-photo" src={photoTeam} alt="Healthcare students taking part in a clinical simulation exercise" fill priority sizes="(max-width: 760px) 100vw, 52vw"/>
+    <a className="photo-credit" href="https://unsplash.com/photos/medical-students-practice-on-a-dummy-in-a-hospital-bed-tz6R39IjUQE" target="_blank" rel="noreferrer">NAVY MEDICINE · UNSPLASH ↗</a>
+    <div className="hero-visual-label"><span>THE CLINSTEP METHOD</span><b>Understand the why.<br/>Prepare for the how.</b></div>
+   </div>
   </div>
-  <div className="pilot-notice" role="note"><b>STUDENT PREVIEW</b><span>Source-linked learning for study and discussion. Always follow your programme’s current guidance and supervised practice.</span></div>
+
+  <div className="pilot-notice" role="note"><b>STUDENT PREVIEW</b><span>Current skills are source-linked study routes, not institution-approved procedures. Always follow your programme’s current guidance and supervised practice.</span></div>
+
+  {lastCourse && (
+   <section className="home-continue">
+    <div className="section-heading"><div><div className="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>Continue your learning</h2></div></div>
+    <div className="featured-course-row">
+     <div className="featured-course-image"><Image className="cover-photo" src={featured.image} alt={featured.imageAlt} fill sizes="(max-width: 760px) 100vw, 34vw"/><a href={featured.imageSource} target="_blank" rel="noreferrer" className="photo-credit">PHOTO · {featured.imageCredit?.toUpperCase()} ↗</a></div>
+     <div className="featured-course-copy"><span className="eyebrow">{featured.discipline} · {featured.level}</span><h3>{featured.title}</h3><p>{featured.description}</p><div className="hero-meta"><span>{featured.duration}</span><span>{featured.lessons.length} lessons</span><span>{completed} lessons completed across your library</span></div><button className="primary-button" onClick={()=>onOpen(featured)}>Continue skill <Arrow/></button></div>
+    </div>
+   </section>
+  )}
+
   <div className="stage-section">
-   <div className="section-heading"><div><div className="eyebrow">YOUR LEARNING JOURNEY</div><h2>Three steps. One stronger foundation.</h2></div></div>
-   <div className="stage-grid">
-    <button className="stage-card stage-learn" onClick={()=>onStartStage("learn")}><span className="stage-number">01</span><span className="stage-icon">▤</span><b>Learn</b><p>Understand the concepts with short lessons, clear notes and trusted demonstrations.</p><span className="stage-link">Explore the lesson <Arrow/></span></button>
-    <button className="stage-card stage-practice" onClick={()=>onStartStage("practice")}><span className="stage-number">02</span><span className="stage-icon">◎</span><b>Practice</b><p>Work through realistic learning scenarios and see why each decision matters.</p><span className="stage-link">Try a scenario <Arrow/></span></button>
-    <button className="stage-card stage-assess" onClick={()=>onStartStage("assess")}><span className="stage-number">03</span><span className="stage-icon">✓</span><b>Assess</b><p>Check your understanding, review explanations and identify what to revisit.</p><span className="stage-link">Check your knowledge <Arrow/></span></button>
+   <div className="section-heading"><div><div className="eyebrow">ONE CONNECTED LEARNING LOOP</div><h2>Four ways to prepare.</h2></div></div>
+   <div className="stage-grid stage-grid--four">
+    <button className="stage-card stage-learn" onClick={()=>onStartStage("learn")}><span className="stage-number">01</span><span className="stage-icon">▤</span><b>Learn</b><p>Understand the concept through short lessons, clear explanations and trusted sources.</p><span className="stage-link">Study the topic <Arrow/></span></button>
+    <button className="stage-card stage-procedure" onClick={()=>onStartStage("procedure")}><span className="stage-number">02</span><span className="stage-icon">☷</span><b>Prepare</b><p>Find preparation, equipment and safety context. Approved sequences appear only after review.</p><span className="stage-link">Review preparation <Arrow/></span></button>
+    <button className="stage-card stage-practice" onClick={()=>onStartStage("practice")}><span className="stage-number">03</span><span className="stage-icon">◎</span><b>Practice</b><p>Rehearse fictional decisions, sequence order and error recognition with feedback.</p><span className="stage-link">Rehearse a decision <Arrow/></span></button>
+    <button className="stage-card stage-assess" onClick={()=>onStartStage("assess")}><span className="stage-number">04</span><span className="stage-icon">✓</span><b>Assess</b><p>Check knowledge, review explanations and see which learning outcomes to revisit.</p><span className="stage-link">Check understanding <Arrow/></span></button>
    </div>
   </div>
-  <div className="section-heading course-heading"><div><div className="eyebrow">PICK UP WHERE YOU LEFT OFF</div><h2>{lastCourse?"Continue your learning":"Start with the essentials"}</h2></div><button className="text-link" onClick={onBrowse}>View all modules <Arrow/></button></div>
-  <div className="featured-course-row"><div className="featured-course-image"><Image className="cover-photo" src={featured.image} alt={featured.imageAlt} fill sizes="(max-width: 760px) 100vw, 34vw"/><a href={featured.imageSource} target="_blank" rel="noreferrer" className="photo-credit">PHOTO · {featured.imageCredit?.toUpperCase()} ↗</a></div><div className="featured-course-copy"><span className="eyebrow">{featured.category} · {featured.level}</span><h3>{featured.title}</h3><p>{featured.description}</p><div className="hero-meta"><span>{featured.duration}</span><span>{featured.lessons.length} lessons</span><span>{completed} completed</span></div><button className="primary-button" onClick={()=>onOpen(featured)}>{lastCourse?"Continue course":"Open learning path"} <Arrow/></button></div></div>
-  <div className="section-heading"><div><div className="eyebrow">FIND YOUR SUBJECT</div><h2>Choose your course</h2></div><button className="text-link" onClick={onBrowse}>Browse library <Arrow/></button></div>
-  <div className="subject-strip">{programmes.slice(1).map((c,i)=><button key={c} onClick={()=>onCategory(c)}><span>0{i+1}</span><b>{c}</b><i>↗</i></button>)}</div>
-  <div className="section-heading course-heading"><div><div className="eyebrow">CURATED LEARNING PATHS</div><h2>Explore all modules</h2></div></div>
-  <div className="course-grid">{courses.map(c=><CourseCard key={c.id} course={c} progress={progress} onOpen={onOpen} onToggleSave={onToggleSave}/>)}</div>
-  <div className="editorial-note"><span>“</span><div><b>Digital preparation is one part of clinical education.</b><p>Use these resources to build knowledge and rehearse decisions. Develop hands-on ability with educators, skills-lab teams and clinical supervisors.</p></div></div>
+
+  <div className="section-heading"><div><div className="eyebrow">FIND YOUR STUDY AREA</div><h2>Browse by programme.</h2></div><button className="text-link" onClick={onBrowse}>All programmes <Arrow/></button></div>
+  <div className="subject-strip">{foundationPrograms.map((programme,index)=><button key={programme} onClick={()=>onCategory(programme)}><span>{String(index+1).padStart(2,"0")}</span><b>{programme}</b><i>↗</i></button>)}</div>
+
+  <div className="section-heading course-heading"><div><div className="eyebrow">START WITH THE FOUNDATIONS</div><h2>Explore starter skills.</h2><p>More programme-specific learning will be added after curriculum mapping and educator review.</p></div><button className="text-link" onClick={onBrowse}>Browse skill library <Arrow/></button></div>
+  <div className="course-grid">{courses.slice(0,3).map(c=><CourseCard key={c.id} course={c} progress={progress} onOpen={onOpen} onToggleSave={onToggleSave}/>)}</div>
+  <div className="editorial-note"><span>“</span><div><b>Digital preparation is one part of healthcare education.</b><p>Use ClinStep to build understanding and rehearse decisions. Develop hands-on ability with educators, skills-lab teams and clinical supervisors.</p></div></div>
  </section>
 }
 function CourseCard({course,progress,onOpen,onToggleSave}:{course:Course;progress:Progress;onOpen:(c:Course)=>void;onToggleSave:(id:string)=>void}){
- const done=course.lessons.filter((_,i)=>progress.completed.includes(course.id+":"+i)).length;const pct=Math.round(done/course.lessons.length*100);
- return <article className="course-card"><button className="course-image" onClick={()=>onOpen(course)} aria-label={"Open "+course.title+". "+course.imageAlt}><Image className="cover-photo" src={course.image} alt="" fill sizes="(max-width: 760px) 100vw, 40vw"/><span>{course.category}</span><i>↗</i><small className="course-photo-credit">{course.imageCredit||"Unsplash contributor"}</small></button><div className="course-card-body"><div className="card-topline"><span>{course.level} · {course.duration}</span><ReviewBadge skill={course} compact/><button className="save-course" onClick={()=>onToggleSave(course.id)} aria-label={progress.savedCourses.includes(course.id)?"Remove saved course":"Save course"}>{progress.savedCourses.includes(course.id)?"♥ Saved":"♡ Save"}</button></div><h3>{course.title}</h3><p>{course.description}</p><div className="course-card-progress"><span>{done===course.lessons.length?"Course completed":done+" of "+course.lessons.length+" lessons"}</span><b>{pct}%</b><i><em style={{width:pct+"%"}}/></i></div><button className="card-open" onClick={()=>onOpen(course)}>{done===course.lessons.length?"Review course":done?"Continue course":"View course"} <Arrow/></button></div></article>
+ const done=course.lessons.filter((_,i)=>progress.completed.includes(course.id+":"+i)).length;
+ const mastery=masteryFor(course,progress);
+ return <article className="course-card"><button className="course-image" onClick={()=>onOpen(course)} aria-label={"Open "+course.title+". "+course.imageAlt}><Image className="cover-photo" src={course.image} alt="" fill sizes="(max-width: 760px) 100vw, 40vw"/><span>{course.discipline}</span><i>↗</i><small className="course-photo-credit">{course.imageCredit||"Unsplash contributor"}</small></button><div className="course-card-body"><div className="card-topline"><span>{course.level} · {course.duration}</span><ReviewBadge skill={course} compact/><button className="save-course" onClick={()=>onToggleSave(course.id)} aria-label={progress.savedCourses.includes(course.id)?"Remove saved skill":"Save skill"}>{progress.savedCourses.includes(course.id)?"♥ Saved":"♡ Save"}</button></div><h3>{course.title}</h3><p>{course.description}</p><div className="skill-card-progress"><span>{done} of {course.lessons.length} lessons completed</span><b className={"mastery-state mastery-state--"+mastery}>{masteryLabel(mastery)}</b></div><button className="card-open" onClick={()=>onOpen(course)}>{done?"Continue skill":"Open skill"} <Arrow/></button></div></article>
 }
 function Catalogue({courses:items,progress,category,setCategory,disciplineFilter,setDisciplineFilter,levelFilter,setLevelFilter,query,setQuery,onOpen,onToggleSave}:{courses:Course[];progress:Progress;category:Programme;setCategory:(v:Programme)=>void;disciplineFilter:Discipline;setDisciplineFilter:(v:Discipline)=>void;levelFilter:string;setLevelFilter:(v:string)=>void;query:string;setQuery:(v:string)=>void;onOpen:(c:Course)=>void;onToggleSave:(id:string)=>void}){
  return <section className="catalogue-page"><div className="page-intro"><div className="eyebrow">THE CLINSTEP LIBRARY</div><h1>Explore healthcare skills.</h1><p>Find source-linked study routes, practical preparation and knowledge checks across healthcare disciplines.</p></div><div className="catalogue-tools"><div className="catalogue-search"><SearchIcon/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder="Search skills, topics and learning resources" aria-label="Search skills, topics and learning resources"/></div><div className="catalogue-filters"><label>Programme or field<select value={category} onChange={e=>setCategory(e.target.value as Programme)}>{programmes.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>Discipline<select value={disciplineFilter} onChange={e=>setDisciplineFilter(e.target.value as Discipline)}>{disciplines.map(value=><option key={value} value={value}>{value}</option>)}</select></label><label>Level<select value={levelFilter} onChange={e=>setLevelFilter(e.target.value)}>{["All levels",...Array.from(new Set(courses.map(course=>course.level)))].map(value=><option key={value} value={value}>{value}</option>)}</select></label></div><p className="catalogue-governance-note">Programme tags show broad subject relevance. They are not a claim of approval or formal mapping to your institution's curriculum.</p></div><div className="catalogue-count"><b>{items.length} {items.length===1?"skill":"skills"}</b><span>{category==="All programmes"?"Across healthcare study areas":category} · {disciplineFilter==="All disciplines"?"All disciplines":disciplineFilter}</span></div>{items.length?<div className="course-grid">{items.map(c=><CourseCard key={c.id} course={c} progress={progress} onOpen={onOpen} onToggleSave={onToggleSave}/>)}</div>:<div className="empty-learning"><h3>No skills match these filters.</h3><p>Try a broader search or reset one of the filters. New programme areas will appear as reviewed learning content is added.</p><button className="text-link" onClick={()=>{setQuery("");setCategory("All programmes");setDisciplineFilter("All disciplines");setLevelFilter("All levels")}}>Clear search and filters <Arrow/></button></div>}</section>

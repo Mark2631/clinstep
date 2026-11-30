@@ -1,9 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
+import { useMemo, useState, useSyncExternalStore, type ReactNode } from "react";
 
-import { courses, skills, programmes, courseProgrammes, photoTeam, photoSkills, photoVitals, photoSafety, photoPrecautions, photoIdentification, type Course, type Programme, type MasteryState, type SkillProgressRecord } from "../lib/skills";
+import { courses, skills, programmes, courseProgrammes, photoTeam, photoIdentification, type Course, type Programme, type MasteryState, type SkillProgressRecord } from "../lib/skills";
 import { ReviewBadge } from "../components/learning/ReviewBadge";
 import { ProcedureTab } from "../components/learning/ProcedureTab";
 import { PracticeLab } from "../components/learning/PracticeLab";
@@ -49,7 +49,7 @@ export default function Home(){
  const filtered=courses.filter(c=>(category==="All courses"||(courseProgrammes[c.id]||[]).includes(category))&&(c.title+" "+c.category+" "+c.description+" "+(courseProgrammes[c.id]||[]).join(" ")).toLowerCase().includes(query.toLowerCase()));
  const lastCourse=courses.find(c=>c.id===progress.lastCourse);
  function openCourse(c:Course){const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab("learn");saveProgress(recordSkillProgress({...progress,lastCourse:c.id,lastLesson:start},c.id,"studying"));setMobileNav(false);}
- function startStage(stage:Tab){const c=lastCourse||courses[0];const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab(stage);saveProgress({...progress,lastCourse:c.id,lastLesson:start});setMobileNav(false);}
+ function startStage(stage:Tab){const c=lastCourse||courses[0];const start=progress.lastCourse===c.id?Math.min(progress.lastLesson,c.lessons.length-1):0;setCourseId(c.id);setLesson(start);setTab(stage);saveProgress(recordSkillProgress({...progress,lastCourse:c.id,lastLesson:start},c.id,"studying"));setMobileNav(false);}
  function selectLesson(n:number){if(!active)return;setLesson(n);saveProgress(recordSkillProgress({...progress,lastCourse:active.id,lastLesson:n},active.id,"studying"));}
  function completeLesson(){if(!active)return;const completed=[...new Set([...progress.completed,active.id+":"+lesson])];const next=Math.min(lesson+1,active.lessons.length-1);saveProgress(recordSkillProgress({...progress,completed,lastCourse:active.id,lastLesson:next},active.id,"studying"));if(lesson<active.lessons.length-1)setLesson(next);}
  function go(next:Screen){setScreen(next);setCourseId(null);setMobileNav(false);if(next==="profile"){setProfileName(profile.name);setProfileProgramme(profile.programme||programmes[1]);setProfileYear(profile.year);}}

@@ -16,7 +16,7 @@ A **Programme** is a learner's field of study. A **Discipline** is the subject a
 
 Programme tags in the public preview describe broad subject relevance. Only the six currently represented programme areas are active tags; other fields are explicitly marked coming soon. These tags are not evidence of institution-approved curriculum mapping.
 
-A Skill contains learning outcomes, governance, equipment/safety context, procedure information, lessons, practice, assessment and source references.
+A Skill contains learning outcomes, governance, lessons, practice, assessment and source references. Reviewed procedure information is optional and is only exposed when the content has passed review.
 
 Practice is a tagged union:
 - `scenario`: fictional decision context, options, feedback and optional follow-up branch.

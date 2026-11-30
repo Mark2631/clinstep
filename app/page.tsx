@@ -25,8 +25,10 @@ function parseProgress(raw:string):Progress{
   for(const [id,value] of Object.entries(rawSkillProgress)){
    if(!value||typeof value!=="object")continue;
    const record=value as Record<string,unknown>;
-   const state=record.masteryState;
-   if(state!=="not_started"&&state!=="studying"&&state!=="knowledge_checked"&&state!=="educator_observed")continue;
+   const storedState=record.masteryState;
+   if(storedState!=="not_started"&&storedState!=="studying"&&storedState!=="knowledge_checked"&&storedState!=="educator_observed")continue;
+   // Browser-local storage is editable by the learner; it cannot establish educator observation.
+   const state:MasteryState=storedState==="educator_observed"?"knowledge_checked":storedState;
    const lessonsCompleted=Array.isArray(record.lessonsCompleted)?record.lessonsCompleted.filter((item):item is string=>typeof item==="string"):[];
    const practiceAttempts:PracticeAttempt[]=[];
    if(Array.isArray(record.practiceAttempts)){

@@ -213,6 +213,48 @@ export const courseProgrammes:Record<string,Programme[]>={
 };
 
 
+const outcomeMap: Record<string, LearningOutcome[]> = {
+  "hand-hygiene": [
+    { id: "method-choice", title: "Distinguish when handrub and handwashing are appropriate." },
+    { id: "five-moments", title: "Identify the five moments for hand hygiene." },
+    { id: "method-duration", title: "Recall the durations stated in the linked WHO learning route." }
+  ],
+  "clinical-communication": [
+    { id: "sbar-components", title: "Identify the four parts of the SBAR communication framework." },
+    { id: "closed-loop", title: "Explain how a check-back confirms shared understanding." },
+    { id: "clear-handover", title: "Choose clear, specific and non-judgemental wording in a fictional handover." }
+  ],
+  "patient-safety": [
+    { id: "systems-approach", title: "Describe how people, processes and the care environment interact in patient safety." },
+    { id: "escalation", title: "Identify an appropriate local route for raising a safety concern." },
+    { id: "learning-from-incidents", title: "Explain how review of incidents and near misses can support improvement." }
+  ],
+  "vital-signs": [
+    { id: "observation-context", title: "Explain why observations must be interpreted in context." },
+    { id: "supervision", title: "Recognise when a learner should seek supervision." },
+    { id: "measurement-limits", title: "Describe the limits of a digital knowledge check for hands-on measurement." }
+  ],
+  "standard-precautions": [
+    { id: "precautions-purpose", title: "Explain the purpose of standard precautions." },
+    { id: "local-policy", title: "Recognise the role of current institutional infection-prevention policy." },
+    { id: "supervised-practice", title: "Identify the limits of concept-level learning for practical technique." }
+  ],
+  "patient-identification": [
+    { id: "identifier-policy", title: "Explain why approved patient-identification processes matter." },
+    { id: "discrepancy-response", title: "Choose a safe response to conflicting identification information." },
+    { id: "handover-communication", title: "Explain how clear communication supports safe handover." }
+  ]
+};
+
+const questionOutcomeMap: Record<string, string[]> = {
+  "hand-hygiene": ["method-choice", "five-moments", "method-duration"],
+  "clinical-communication": ["sbar-components", "closed-loop", "clear-handover"],
+  "patient-safety": ["systems-approach", "escalation", "learning-from-incidents"],
+  "vital-signs": ["observation-context", "supervision", "measurement-limits"],
+  "standard-precautions": ["precautions-purpose", "local-policy", "supervised-practice"],
+  "patient-identification": ["identifier-policy", "discrepancy-response", "handover-communication"]
+};
+
 const sbarSteps: ProcedureStep[] = [
   { order: 1, instruction: "Situation — state what is happening now.", rationale: "A concise opening gives the receiver an immediate frame for the message.", isCriticalSafetyStep: false, commonErrors: ["Opening with a vague request before explaining the current issue."] },
   { order: 2, instruction: "Background — provide the relevant context.", rationale: "Relevant background helps the receiver understand why the situation matters.", isCriticalSafetyStep: false, commonErrors: ["Including unrelated history or omitting context needed to understand the issue."] },

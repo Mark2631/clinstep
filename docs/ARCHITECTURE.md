@@ -2,73 +2,81 @@
 
 ## Current architecture
 
-Static-first Next.js App Router, React and TypeScript. The public learning catalogue is exported as typed Skill data from `lib/skills.ts`; the user experience is rendered by modular learning components under `components/learning/`. Interaction runs client-side. Learning progress and profile preferences remain browser-local.
+Static-first Next.js App Router, React and TypeScript. Typed Skill content lives in `lib/skills.ts`; reusable learning components live under `components/learning/`; remaining navigation and screens are composed in `app/page.tsx`. Interaction is client-side. Student-owned data remains browser-local.
 
-This deliberately keeps the pilot open without accounts or a database. The core learning loop can be validated before backend complexity is introduced.
+This keeps the student preview open without accounts or database operations. A backend is not necessary to validate discovery, lessons, practice, assessment and local note-taking.
 
 ## Learning data model
 
-The learning unit is a **Skill**, not a course or a lesson.
+The discovery hierarchy is:
 
 `Programme → Discipline → Skill`
 
-A Skill contains its title and metadata, learning outcomes, governance record, equipment and safety fields, procedure information, lessons, practice activities, assessment items and source references.
+A **Programme** is a learner's field of study. A **Discipline** is the subject area. A **Skill** is the atomic learning unit. The six current Skills preserve their original IDs to avoid breaking older local progress records. `Course` remains a compatibility alias while UI code is migrated to Skill terminology.
 
-The current six public-preview records retain their original course IDs and display copy to avoid breaking saved progress. Each Skill exposes a discipline and programme mapping. `Course` remains a compatibility alias for the Skill type while screens are migrated. New code should use Skill terminology.
+Programme tags in the public preview describe broad subject relevance. Only the six currently represented programme areas are active tags; other fields are explicitly marked coming soon. These tags are not evidence of institution-approved curriculum mapping.
+
+A Skill contains learning outcomes, governance, equipment/safety context, procedure information, lessons, practice, assessment and source references.
 
 Practice is a tagged union:
 - `scenario`: fictional decision context, options, feedback and optional follow-up branch.
-- `sequence`: shuffled items, expected order and explanation.
-- `spotError`: deliberately flawed walkthrough and error identification.
+- `sequence`: ordered steps and expected sequence.
+- `spotError`: deliberately flawed walkthrough and error recognition.
 
-Assessment questions map to a learning outcome. The `isCriticalSafetyItem` flag is data-driven and must only be set after qualified assessment review. No current preview item is designated safety-critical.
+Assessment items map to a learning outcome. Critical-safety classification is data-driven and must only be set after qualified assessment review. No preview item is designated safety-critical.
 
-## Governance and safety states
+## Governance and safety
 
-Every Skill carries a governance record: author, reviewer, reviewer qualification, version, review date, next review date and status. Missing review information is represented as missing, not inferred.
+A Skill governance record stores author, reviewer, qualification, version, review date, next review date and status. Missing reviewer data remains missing. A reviewed badge is displayed only when a qualified reviewer and review date are present.
 
-The ReviewBadge displays the reviewed state only when a reviewer, qualification and review date are all present. All current content remains labelled as student preview / not clinically reviewed.
+Unreviewed procedure content is not inferred from lesson prose. The Procedure view explains when reviewed steps are absent. SBAR is a communication framework, not a clinical procedure.
 
-Procedure content is not inferred from concept lessons. The Procedure tab explains when a reviewed sequence is unavailable and directs learners to their current programme and skills-lab guide. The SBAR example is a communication framework, not a clinical procedure.
+## Student data model
 
-## Current data flow
+The existing localStorage key `clinstep-mvp-v1` retains legacy aggregate fields and adds:
+- `skillProgress`: per-Skill lesson IDs, practice attempts, assessment attempts and mastery state.
+- `notes`: student-authored `StudyNote` records keyed to a Skill, with creation/update timestamps.
+- Saved Skill IDs and local profile preferences remain as before.
 
-- Catalogue and sample learning content: `lib/skills.ts`.
-- Presentation and practice: `components/learning/` and `app/page.tsx`.
-- Progress: existing localStorage key `clinstep-mvp-v1`, extended with a `skillProgress` map.
-- Each per-Skill record tracks completed lesson IDs, practice attempts, assessment attempts, optional learner self-rating and the current mastery state.
-- Mastery states: `not_started`, `studying`, `knowledge_checked`, `educator_observed`.
-- Legacy aggregate lesson-completion and score fields remain in place for compatibility with existing browser records.
-- Educator sign-off is not read from editable localStorage. The public preview cannot create or verify an educator-observed state; that requires a future trusted educator workflow.
-- Assessment results remain knowledge checks and are never labelled as a pass, credential or hands-on competency.
-- Educator observation is not user-editable in the public preview; it requires a future authenticated educator workflow.
+Personal notes are browser-local private study notes, not secure clinical notebooks. The interface warns against patient names, case identifiers and health records. There is no cloud sync, account recovery or educator visibility.
 
-The progress parser preserves older local records that contain only lesson completion, scores and saved courses. LocalStorage is device/browser-specific, may be cleared and is unsuitable for sensitive information. Never store patient data or clinical records.
+The progress parser discards local claims of educator sign-off. Browser storage is editable by the learner and cannot establish educator observation. A future educator workflow must authenticate the educator and preserve an audit trail.
+
+## Current CRUD boundaries
+
+- Skills, programme tags, lessons, procedure steps, references, practice and assessment are static, public read-only content for students.
+- Students create/read/update/delete only their own personal study notes.
+- Students can save/unsave Skills, append learning attempts and reset their local learning record.
+- Clinical concern reports are prepared for share/copy only; the app has no server-side receipt or triage.
+- Published clinical content must be versioned and archived/withdrawn rather than silently hard-deleted.
+
+See `docs/PRODUCT_AUDIT_AND_CRUD.md` for the full ownership/CRUD matrix.
 
 ## Clinical concern reporting
 
-The course-level concern form captures skill ID/version, urgency, section and a description without asking for patient-identifiable information. In this static preview it prepares a report through the device share sheet or clipboard; it does not submit to a server. A real intake, acknowledgement, triage and takedown workflow is required before the app claims to receive reports directly.
+The report component captures Skill ID/version, urgency, section and description without requesting patient data. The static preview uses the device share sheet or clipboard. A direct submission, acknowledgement, triage, takedown and notification workflow is required before ClinStep claims to receive reports.
 
-## Future modular boundaries
+## Module boundaries
 
-Keep a modular monolith. The current first split is:
-- `lib/skills.ts`: typed learning content and model.
-- `components/learning/ReviewBadge.tsx`: reusable governance status.
-- `components/learning/ProcedureTab.tsx`: procedure/preparation surface.
+Keep a modular monolith. Current modules:
+- `lib/skills.ts`: typed learning data, taxonomy and progress/note types.
+- `components/learning/ReviewBadge.tsx`: governance status.
+- `components/learning/ProcedureTab.tsx`: preparation and safety surface.
 - `components/learning/PracticeLab.tsx`: scenario, sequence and error-spotting runner.
-- `components/learning/ClinicalIssueReport.tsx`: separate clinical concern route.
-- `app/page.tsx`: app shell, routing and remaining home/catalogue/profile screens.
+- `components/learning/StudyNotes.tsx`: per-Skill personal note CRUD.
+- `components/learning/ClinicalIssueReport.tsx`: clinical concern report preparation.
+- `app/page.tsx`: app shell, routing and remaining home/catalogue/skill/profile views.
 
-Next extraction candidates are the course room, catalogue/home feed, profile/progress store and assessment runner.
+Next extraction candidates are the app shell, discovery screens, course-room controller, assessment runner and local data store.
 
 ## Backend decision gate
 
-Add a backend only when validated needs exist for cross-device sync, report intake, educator review/sign-off, institution cohorts or protected content authoring. Evaluate free-tier limits, data ownership, backups, access control, privacy, retention and incident response first. Supabase may be evaluated later; it is not required for this release.
+Add a backend only when validated needs exist for secure cross-device sync, student account recovery, educator review/sign-off, institution cohorts/course-unit mapping or direct report intake. Before choosing one, specify role-based authorization, data ownership/export, deletion, retention, backups, privacy, audit history, incident response and cost limits.
 
 ## Security and privacy
 
-No secrets in browser code. No patient-identifiable data. Minimize student data. Validate future user content. Enforce authorization at the data layer. Separate author, clinical reviewer and publisher roles. Preserve audit history. No third-party trackers by default.
+No secrets in browser code. No patient-identifiable data. Minimize student data. Validate user-entered notes and future submissions. Enforce authorization at the data layer. Separate author, clinical reviewer and publisher roles. Preserve version history. No third-party trackers by default.
 
 ## Deployment
 
-Vercel is the initial host. GitHub `main` is the production source of truth. Use feature branches and CI before merge. Verify the exact production deployment commit before describing a release as live. Feature-branch changes are not production until merged and deployed.
+GitHub `main` is the source of truth. Use feature branches and CI before merge. Verify the exact Vercel production deployment SHA after merge; a merged GitHub commit is not proof of a live production release.

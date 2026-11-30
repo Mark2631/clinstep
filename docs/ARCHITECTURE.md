@@ -14,7 +14,7 @@ The learning unit is a **Skill**, not a course or a lesson.
 
 A Skill contains its title and metadata, learning outcomes, governance record, equipment and safety fields, procedure information, lessons, practice activities, assessment items and source references.
 
-The current six public-preview records retain their original course IDs and display copy to avoid breaking saved progress. `Course` remains a compatibility alias for the Skill type while screens are migrated. New code should use Skill terminology.
+The current six public-preview records retain their original course IDs and display copy to avoid breaking saved progress. Each Skill exposes a discipline and programme mapping. `Course` remains a compatibility alias for the Skill type while screens are migrated. New code should use Skill terminology.
 
 Practice is a tagged union:
 - `scenario`: fictional decision context, options, feedback and optional follow-up branch.
@@ -36,7 +36,10 @@ Procedure content is not inferred from concept lessons. The Procedure tab explai
 - Catalogue and sample learning content: `lib/skills.ts`.
 - Presentation and practice: `components/learning/` and `app/page.tsx`.
 - Progress: existing localStorage key `clinstep-mvp-v1`, extended with a `skillProgress` map.
+- Each per-Skill record tracks completed lesson IDs, practice attempts, assessment attempts, optional learner self-rating and the current mastery state.
 - Mastery states: `not_started`, `studying`, `knowledge_checked`, `educator_observed`.
+- Legacy aggregate lesson-completion and score fields remain in place for compatibility with existing browser records.
+- Educator sign-off is not read from editable localStorage. The public preview cannot create or verify an educator-observed state; that requires a future trusted educator workflow.
 - Assessment results remain knowledge checks and are never labelled as a pass, credential or hands-on competency.
 - Educator observation is not user-editable in the public preview; it requires a future authenticated educator workflow.
 

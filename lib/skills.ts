@@ -74,7 +74,7 @@ export type Skill = {
   assessment: Question[];
   learningOutcomes: LearningOutcome[];
   governance: SkillGovernance;
-  procedure: SkillProcedure;
+  procedure?: SkillProcedure;
   practiceItems: PracticeItem[];
 };
 export const photoTeam = "https://images.unsplash.com/photo-1783519890730-3436fd0bf965?auto=format&fit=crop&w=1600&q=85";

@@ -38,7 +38,7 @@ export type ProcedureStep = {
   rationale: string;
   isCriticalSafetyStep: boolean;
   commonErrors: string[];
-  media?: { timestamp: number; label: string };
+  media?: { videoId?: string; timestamp: number; label: string };
 };
 export type SkillProcedure = {
   equipment: string[];

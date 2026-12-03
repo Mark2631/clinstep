@@ -60,6 +60,7 @@ test("assessment results map missed questions to outcomes without a pass label",
   await expect(page.getByText("Your confidence reflection is saved on this device.")).toBeVisible();
   await page.getByRole("button", { name: "My learning" }).first().click();
   await page.reload();
+  await page.getByRole("button", { name: "My learning" }).first().click();
   await expect(page.getByText("Self-rated confidence: 4/5 · Reflection only")).toBeVisible();
 });
 

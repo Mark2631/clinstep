@@ -83,6 +83,7 @@ Typecheck, lint, production build and browser tests pass. Search and empty state
 
 - [x] Guided one-question-at-a-time knowledge check with explicit answer checking.
 - [x] Add learner confidence reflection after a knowledge check and retain it as a clearly labelled self-rating in the local Learning record.
+- [x] Add a suggested spaced-review queue using latest knowledge-check score and optional self-rated confidence; label it as a study aid, not a competence judgement.
 - [x] Explicit check action before scenario and spot-the-error attempts are recorded.
 - [x] Add mobile assessment navigation and progress context.
 - [x] Document current INACSL simulation standards, WHO simulation guidance and NBME item-writing principles.

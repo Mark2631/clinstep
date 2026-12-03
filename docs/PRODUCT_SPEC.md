@@ -22,7 +22,7 @@ Working line: **Learn the skill. Understand the why.**
   2. **Prepare** — reviewed equipment, safety and procedure context. Shown only when reviewed procedure content exists.
   3. **Rehearse** — fictional scenario, branching decision, sequence reconstruction or spot-the-error.
   4. **Check** — outcome-mapped knowledge check with explanatory feedback and an honest result.
-- **Review** — a follow-through after Check: item-by-item rationales, missed outcomes and a learner self-rating of confidence saved in the local learning record. Confidence is explicitly self-reported and is not clinical competence. A scheduled spaced-review queue and revisit reminders remain planned, not implemented.
+- **Review** — a follow-through after Check: item-by-item rationales, missed outcomes and a learner self-rating of confidence saved in the local learning record. A suggested revisit queue uses the latest score and optional confidence rating to recommend 1-, 3- or 7-day intervals. It is a study aid, not a competence judgement or clinical risk score. Push reminders and cross-device scheduling remain unimplemented.
 - **My Learning** — continue, saved Skills, Learning record and private study notebook.
 - **Profile** — local programme and year preferences.
 - **About** — purpose, current scope and governance boundaries.

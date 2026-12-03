@@ -118,6 +118,27 @@ Product implications:
 4. Validate learning gains with pre/post measures and delayed retention checks; do not claim improved clinical performance or patient outcomes without appropriate studies.
 5. Use educator-reviewed scenarios and rubrics for any higher-stakes assessment; automated scoring must not silently become a credential.
 
+## Assessment validity and simulation quality
+
+A platform that records performance evidence must be more rigorous than a platform that displays quiz scores. Assessment must begin with a defined intended interpretation and use, not with a scoring widget.
+
+The evidence base gives several warnings:
+- A systematic review of technology-enhanced simulation assessment found that validity evidence was sparse and concentrated in particular specialties and assessment types; many studies had important methodological and reporting limitations. https://pubmed.ncbi.nlm.nih.gov/23619073/
+- The NCBI Bookshelf review on validating simulation assessment tools distinguishes knowledge/application measures from observed performance methods such as OSCE, Mini-CEX and DOPS. It emphasises alignment with learning objectives, reliable scoring and multiple methods for complex competence. https://www.ncbi.nlm.nih.gov/sites/books/NBK560531/
+- A 2025 scoping review of communication-skills assessment found varied validity evidence across OSCE and other simulated performance assessments, with inter-rater reliability and internal structure commonly reported but not interchangeable with complete validity arguments. https://bmjopen.bmj.com/content/15/9/e096799
+
+Product requirements:
+1. Every assessment has a declared purpose: formative practice, progress feedback, selection, credentialing or another explicit use. Do not reuse a formative tool for high-stakes decisions without new validation.
+2. Map tasks and items to the intended construct and curriculum outcomes. Record blueprint coverage and identify under-represented outcomes.
+3. For simulated performance, retain scenario version, learner instructions, environment, rubric version, assessor identity/role, timestamps, accommodations and any technical interruption.
+4. Rubrics must define observable behaviours and rating anchors. Train assessors, pilot the rubric, examine inter-rater agreement and document disagreements.
+5. Use multiple observations, tasks and contexts before drawing conclusions about broad clinical capability. A single scenario, a single checklist or a digital score cannot establish general competence.
+6. Keep formative feedback separate from summative decisions. Provide a transparent correction, appeal and reassessment path for consequential outcomes.
+7. Evaluate fairness across cadre, language, disability, device quality and access to prior learning resources. Monitor differential performance before using results for progression decisions.
+8. Report evidence limitations alongside any aggregate score. Do not market reliability statistics as proof of validity or patient benefit.
+
+ClinStep's first simulation experiences should remain low-stakes formative learning. High-stakes assessment, OSCE administration, educator sign-off and credentialing require a validated assessment programme, qualified assessors, governance and institutional authority.
+
 ## The shared capability record
 
 The core data model should distinguish these concepts rather than collapse them into a single progress percentage:

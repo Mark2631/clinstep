@@ -62,6 +62,10 @@ test("assessment results map missed questions to outcomes without a pass label",
   await page.reload();
   await page.getByRole("button", { name: "My learning" }).first().click();
   await expect(page.getByText("Self-rated confidence: 4/5 · Reflection only")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Review queue" })).toBeVisible();
+  await expect(page.getByText(/Last check:/)).toBeVisible();
+  await page.getByRole("button", { name: /Review skill/ }).click();
+  await expect(page.getByRole("button", { name: /Check/ })).toBeVisible();
 });
 
 test("student can prepare a separate clinical content concern report", async ({ page }) => {

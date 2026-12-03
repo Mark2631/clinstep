@@ -57,6 +57,19 @@ Only when validated content requires it: secure educator accounts, role-based au
 
 Pilot with one institution/cohort. Measure discovery-to-start, full learning-loop completion, practice attempts, outcomes revisited, educator content alignment, content issue response, return usage and whether students/educators need cross-device sync. Validate payer, procurement, support and governance.
 
+## Long-term platform direction (discovery, not committed scope)
+
+ClinStep's strategic opportunity is a clinical capability platform connecting education to supervised practice and workforce development. Proposed future domains: Learn, Simulate, Portfolio, Assess, Practice (placements/supervision), Workforce and Evidence (content/framework governance). The current student preview must not imply that these institutional functions already exist.
+
+- [ ] Interview students, educators, placement coordinators, preceptors, institutional leaders and workforce managers to identify the highest-cost workflow.
+- [ ] Validate one institutional pilot partner and one narrow workflow before selecting a backend or building portals.
+- [ ] Define a provenance-first evidence model that separates learning, knowledge checks, simulation, observed performance and external credentials.
+- [ ] Complete privacy, security, data protection and Kenya Digital Health regulatory classification before processing health data or connecting to care systems.
+- [ ] Prototype one institution workflow and measure educator time, evidence completeness, assessor agreement, task completion and willingness to pay.
+- [ ] Expand into placement and workforce operations only after the pilot demonstrates value and governance readiness.
+
+See `docs/PLATFORM_VISION.md` for the product strategy, architecture domains, research evidence, market hypotheses and validation plan.
+
 ## Release gates
 
 Do not publish a procedure as approved teaching if programme/level is unclear, source is missing/outdated, qualified review is missing, assessment rules are invented, copyright is unresolved or a safety concern is open. Digital completion does not imply psychomotor skill or clinical competence.

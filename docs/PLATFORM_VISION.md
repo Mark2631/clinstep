@@ -102,6 +102,22 @@ Audience: content authors, clinical reviewers, professional bodies and instituti
 
 This is the trust layer that makes the rest of the platform credible.
 
+## Learning science and assessment evidence
+
+The learning engine should use evidence-informed educational methods, while being precise about what each method can demonstrate:
+
+- Retrieval practice: prompt learners to recall concepts before showing explanations. A 2025 state-of-the-art review in health professions education describes retrieval practice as a robust learning strategy for memory and comprehension. https://pubmed.ncbi.nlm.nih.gov/40723757/
+- Distributed practice: revisit material across time rather than relying on one concentrated session. A 2026 systematic review and meta-analysis covering 21,415 learners reported improved objective test performance with spaced repetition compared with standard study approaches. The authors also call for more work on long-term outcomes and optimal delivery. https://pubmed.ncbi.nlm.nih.gov/41601436/
+- Simulation spacing: do not assume that better recall or repeated simulation automatically improves patient outcomes. A 2025 systematic review found possible retention advantages for some spaced simulation outcomes, but no included studies demonstrated improvements in patient care practices or patient outcomes. https://pubmed.ncbi.nlm.nih.gov/41347740/
+- Competency alignment: map learning outcomes and assessments to a locally approved programme framework. WHO's Global Competency and Outcomes Framework for UHC identifies people-centredness, decision-making, communication, collaboration, evidence-informed practice and personal conduct as broad domains for competency-based health-worker education. https://www.who.int/publications/i/item/9789240034662
+
+Product implications:
+1. Use retrieval practice, outcome-mapped feedback and suggested spaced revisit schedules in the student learning loop.
+2. Treat interval selection as a transparent study recommendation, not a validated prediction of forgetting, clinical risk or competence.
+3. Keep knowledge checks, simulation performance and educator-observed practice as separate evidence types.
+4. Validate learning gains with pre/post measures and delayed retention checks; do not claim improved clinical performance or patient outcomes without appropriate studies.
+5. Use educator-reviewed scenarios and rubrics for any higher-stakes assessment; automated scoring must not silently become a credential.
+
 ## The shared capability record
 
 The core data model should distinguish these concepts rather than collapse them into a single progress percentage:
@@ -149,10 +165,12 @@ The first institutional discovery market should be Kenya, while keeping the prod
 
 Relevant primary sources to review with qualified counsel and institutional partners:
 - Kenya Digital Health Act No. 15 of 2023 and the Digital Health Agency's current certification framework and standards: https://www.dha.go.ke/publications
+- The Digital Health (Data Exchange Component) Regulations, Legal Notice 77 of 2025. Regulation 2 defines a digital health solution to include provision of education and training support for e-Health initiatives: https://new.kenyalaw.org/akn/ke/act/ln/2025/77/eng@2025-04-11/source
+- The Digital Health (Health Information Management Procedures) Regulations, Legal Notice 76 of 2025, including provisions on certification of digital health solutions: https://www.dha.go.ke/uploads/The_Digital_Health_Health_Information_Management_Procedures_Regulations_2025_d3437d6834.pdf
 - Kenya Data Protection Act 2019, including data-protection-by-design and rules for processing health data: https://kenyalaw.org/akn/ke/act/2019/24/eng%402022-12-31
-- Kenya's current health-sector legislation and regulations, including the Health Act and applicable professional regulator requirements.
+- Kenya's current health-sector legislation and applicable professional regulator requirements.
 
-Do not assume that an education/portfolio product is automatically a regulated health-information system, nor assume it is exempt. Classification depends on actual functionality, data processed, intended purpose and integrations. Before processing patient data, connecting to care systems or making clinical recommendations, obtain a documented regulatory assessment and determine applicable Digital Health Agency certification, data-controller/processor registration, impact assessment, security and interoperability requirements.
+Important classification caution: Legal Notice 77 of 2025 expressly includes education and training support for e-Health initiatives within its definition of a digital health solution. This does not, by itself, settle whether every general health-professions learning platform falls within the applicable certification and data-exchange obligations; the statutory wording, intended purpose, users, functionality, data processed and integrations must be assessed together. Do not assume ClinStep is exempt because it is educational, and do not assume every student learning feature automatically triggers the same requirements as a clinical service-delivery system. Obtain a written Kenya-specific regulatory opinion before institutional deployment, processing health data, connecting to health systems or expanding into e-health workforce operations. Determine applicable Digital Health Agency certification, data-controller/processor registration, impact assessment, security and interoperability requirements.
 
 Initial product rule: use fictional or properly de-identified learning cases only. Do not collect patient-identifiable data, patient records, treatment decisions or clinical workflow data in the student preview.
 

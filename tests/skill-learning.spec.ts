@@ -181,9 +181,9 @@ test("search includes lesson content rather than titles alone", async ({ page })
   await expect(page.locator(".course-card")).toHaveCount(1);
 });
 
-test("Procedure is reachable as a separate stage from the home learning loop", async ({ page }) => {
+test("Prepare is not advertised before any procedure content has passed review", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Prepare/ }).click();
-  await expect(page.getByRole("heading", { name: "Hand hygiene in healthcare" })).toBeVisible();
-  await expect(page.getByRole("button", { name: /Procedure/ })).toHaveClass(/active/);
+  await expect(page.getByRole("button", { name: /Prepare/ })).toHaveCount(0);
+  await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
+  await expect(page.getByRole("button", { name: /Prepare/ })).toHaveCount(0);
 });

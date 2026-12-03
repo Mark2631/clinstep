@@ -652,3 +652,15 @@ a { text-underline-offset: .18em; }
   .sidebar:not(.sidebar-open) { visibility: hidden; }
   .sidebar.sidebar-open { visibility: visible; }
 }
+
+
+/* Guided assessment: one focused question at a time. */
+.assessment-stepper{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.assessment-stepper>span{font-size:13px;font-weight:650;color:var(--muted);text-align:center}
+.assessment-check-answer{margin-top:16px}
+.assessment-stepper button{min-height:44px}
+@media(max-width:520px){
+ .assessment-stepper{display:grid;grid-template-columns:1fr 1fr}
+ .assessment-stepper>span{grid-column:1/-1;grid-row:1}
+ .assessment-stepper button{width:100%;justify-content:center}
+}

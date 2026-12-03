@@ -57,6 +57,7 @@ ClinStep is being developed towards a clinical capability platform connecting le
 - `docs/ARCHITECTURE.md`
 - `docs/ROADMAP.md`
 - `docs/CLINICAL_CONTENT_GOVERNANCE.md`
+- `docs/CONTENT_REVIEW_REGISTER.md`
 - `docs/MODULE_AUTHORING_TEMPLATE.md`
 - `docs/STUDENT_PILOT_GUIDE.md`
 - `docs/BRAND_AND_MEDIA_GUIDE.md`

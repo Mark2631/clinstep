@@ -56,6 +56,14 @@ See `docs/PRODUCT_AUDIT_AND_CRUD.md` for the full ownership/CRUD matrix.
 
 The report component captures Skill ID/version, urgency, section and description without requesting patient data. The static preview uses the device share sheet or clipboard. A direct submission, acknowledgement, triage, takedown and notification workflow is required before ClinStep claims to receive reports.
 
+## Long-term platform domains
+
+The long-term direction is a clinical capability platform, not a single learning application. Keep the current static-first student preview separate from future authenticated institutional workflows. Proposed bounded domains are identity/organisation/access; curriculum and competency frameworks; learning; simulation; assessment and moderation; portfolio/evidence provenance; placement/supervision; workforce development; content governance/audit; and integrations/notifications.
+
+The shared evidence model must distinguish learning activity, knowledge evidence, simulation evidence, authenticated observed performance and external credentials. Each evidence record needs provenance, context, framework/rubric version, timestamps, status and correction history. No learner-entered or browser-local record can establish educator observation. Add backend identity, multi-tenancy, audit events and role-scoped permissions only when a validated multi-user workflow requires them. Do not use localStorage as the foundation for institutional sign-off.
+
+Do not introduce patient records, clinical decision support or care-delivery workflows as an incidental expansion of the education product. Any such scope requires a separate intended-purpose, privacy, security and regulatory assessment before implementation. See `docs/PLATFORM_VISION.md`.
+
 ## Module boundaries
 
 Keep a modular monolith. Current modules:

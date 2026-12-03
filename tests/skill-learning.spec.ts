@@ -53,6 +53,7 @@ test("assessment results map missed questions to outcomes without a pass label",
   await completeKnowledgeCheck(page);
 
   await expect(page.getByText("Revisit these outcomes:")).toBeVisible();
+  await expect(page.getByText("Best answer:", { exact: false }).first()).toBeVisible();
   await expect(page.getByText(/This is a knowledge check only. It is not a pass/)).toBeVisible();
   await expect(page.getByText("Not classified")).toBeVisible();
 });

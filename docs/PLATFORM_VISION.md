@@ -1,0 +1,236 @@
+# ClinStep — Platform Vision & Product Strategy
+Version 1.0 · 3 December 2026
+
+## Executive direction
+
+ClinStep's long-term opportunity is larger than a student learning application. The proposed destination is a **clinical capability infrastructure platform**: a trusted system that helps healthcare education providers and health-service organisations develop, observe, document and improve workforce capability over time.
+
+The product should connect the journey from education to supervised practice, verified workplace capability, continuing development and organisational workforce insight. It should not become an electronic health record, autonomous clinical decision-support tool or substitute for professional regulation.
+
+**North-star outcome:** make it easier for health systems to know what people have been prepared to do, what they have actually demonstrated under appropriate supervision, where capability gaps exist, and what development should happen next.
+
+This is a strategic direction, not a claim that ClinStep currently provides institutional competency verification.
+
+## Why this problem matters
+
+- WHO's *State of the Health Workforce in Africa 2026* projects a needs-based shortage of 5.85 million health workers in the African Region by 2030, with a potential shortage of 6.28 million by 2035 under the report's baseline projections. The report also describes a nursing personnel deficit that widens through 2035. Workforce planning, graduate absorption, training capacity and retention are linked problems, not isolated education issues. Source: https://www.afro.who.int/sites/default/files/2026-05/State%20of%20the%20Health%20Workforce%20in%20Africa%202026.pdf
+- WHO's 2026 landscape analysis of digital-health competency frameworks identifies a need to define and apply digital-health competencies across professional, educational and organisational contexts. Source: https://www.who.int/publications/i/item/9789240119765
+- A 2026 scoping review of AI-enabled clinical competency assessment found a growing but immature evidence base: 21 studies and 20 systems, mostly pilots or feasibility work, concentrated in high-income academic settings and commonly used for formative practice rather than formal assessment. This is a reason to build measurable validation into the product, not to market AI scoring as established competency verification. Source: https://mededu.jmir.org/2026/1/e92826
+- WHO's Digital Health Strategy 2020–2027 explicitly frames digital health as requiring aligned financial, organisational, human and technological resources. Source: https://www.who.int/publications/i/item/9789240116870
+
+## The product system
+
+### 1. ClinStep Learn — knowledge and deliberate practice
+Audience: students, interns and practicing professionals.
+
+- Programme- and role-aligned learning pathways.
+- Source-linked concepts, lessons, demonstrations and formative checks.
+- Branching fictional cases, communication simulations, sequence practice and error recognition.
+- Adaptive revision based on observed learning gaps, with transparent explanations.
+- Low-bandwidth and offline-first access to approved learning materials.
+
+This is the current product foundation. Keep it useful without mandatory accounts.
+
+### 2. ClinStep Simulate — realistic, governed practice
+Audience: learners, educators and training centres.
+
+- Structured simulated-patient encounters with explicit learning objectives, role/context, information boundaries, decision points, feedback and reflection.
+- Multi-turn scenarios where learner actions change what happens next, within reviewed scenario boundaries.
+- Team-based scenarios for handover, escalation, teamwork and communication.
+- Skills-lab preparation, station practice and OSCE rehearsal.
+- Facilitator controls, scenario reset, debrief guides and cohort sessions.
+
+Simulation must be clearly distinguished from patient care. AI may support role-play and feedback only within a fixed, reviewed scenario specification. It must not invent a diagnosis, prescribe treatment or silently change the clinical facts. Every AI-generated evaluation should be explainable, reviewable and labelled formative unless a qualified institution has validated a specific assessment use.
+
+### 3. ClinStep Portfolio — evidence of development
+Audience: students, graduates and professionals.
+
+- A longitudinal learning and development portfolio.
+- Evidence records for learning, simulation, reflection, courses and supervised observations.
+- Clear evidence provenance: who recorded it, what was observed, where, when, against which rubric and which rubric version.
+- Learner-controlled sharing and correction requests.
+- Exportable portfolio for placement, progression or employment applications.
+
+A portfolio is not a licence, registration, qualification or proof of independent clinical competence. A self-reported activity must never be presented as an educator-verified observation.
+
+### 4. ClinStep Assess — structured competency assessment
+Audience: educators, assessors and institutions.
+
+- Configurable outcome blueprints and assessment plans.
+- OSCE/station authoring, structured rubrics and assessor guidance.
+- Direct observation workflows with authenticated assessors and auditable sign-off.
+- Multiple observations across settings and time; remediation and reassessment.
+- Reliability checks, assessor calibration and moderation records.
+- Separate reporting for knowledge, simulation performance, observed practical performance and professional behaviours.
+
+High-stakes use requires institution-approved standards, trained assessors, standardized conditions, validated rubrics and due process. Never use a single AI score or a single multiple-choice score to certify clinical competence.
+
+### 5. ClinStep Practice — placement and supervision operations
+Audience: universities, colleges, hospitals and placement sites.
+
+- Placement planning, rotation schedules and capacity visibility.
+- Student/preceptor/site matching and role-based access.
+- Learning objectives and expected experiences for each placement.
+- Supervision records, feedback, attendance and escalation of placement concerns.
+- Preceptor workload and sign-off queues.
+- Institution-approved forms and placement completion reports.
+
+This module could address a major operational gap between classroom education and clinical placements. It should be researched with schools and facilities before implementation; workflows differ by cadre, institution and county.
+
+### 6. ClinStep Workforce — organisational capability intelligence
+Audience: hospitals, health networks, NGOs, county health departments and workforce planners.
+
+- Role- and unit-based competency frameworks.
+- Onboarding, preceptorship, return-to-practice and continuing professional development programmes.
+- Credential, training and competency renewal reminders.
+- Aggregated skills-gap views by cadre, unit, location and time.
+- Training demand, supervisor capacity and development-programme reporting.
+- Workforce development planning that separates completed training from demonstrated capability.
+
+Do not create simplistic employee rankings or use unvalidated scores for hiring, discipline, deployment or promotion. Workforce analytics should support development and safe staffing decisions, with human governance and context.
+
+### 7. ClinStep Evidence — clinical education content and standards operations
+Audience: content authors, clinical reviewers, professional bodies and institutions.
+
+- Versioned content registry with source, licence, author, reviewer, qualification and review date.
+- Curriculum and competency framework mapping.
+- Review queues, change logs, expiry reminders, safety reports and withdrawal workflows.
+- Structured item banks and assessment blueprints.
+- Content-quality and evidence-gap dashboards.
+- Institutional variants without silently overwriting the global source record.
+
+This is the trust layer that makes the rest of the platform credible.
+
+## The shared capability record
+
+The core data model should distinguish these concepts rather than collapse them into a single progress percentage:
+
+1. **Learning activity:** what someone studied or completed.
+2. **Knowledge evidence:** responses to a defined knowledge assessment.
+3. **Simulation evidence:** actions and decisions inside a specified simulation.
+4. **Observed performance:** an authenticated assessor's observation against a defined rubric.
+5. **Credential:** an external qualification or registration verified against an authoritative issuer where legally and technically possible.
+
+Each record must carry identity, role, context, timestamp, source, framework/rubric version, assessor provenance where relevant, status, expiry/review rules and correction history. Evidence can be incomplete, disputed, expired or superseded. Do not silently convert one evidence type into another.
+
+## Architecture direction
+
+Build a modular monolith first, with explicit domain boundaries and stable contracts. Do not split into microservices before independent scaling, ownership or regulatory boundaries justify it.
+
+Proposed domains:
+- Identity, organisation and access control.
+- Programme, curriculum and competency frameworks.
+- Learning content and delivery.
+- Simulation runtime and scenario definitions.
+- Assessment plans, attempts, rubrics and moderation.
+- Portfolio and evidence provenance.
+- Placement and supervision.
+- Workforce programmes and analytics.
+- Content governance, audit and safety reporting.
+- Notifications, exports and integrations.
+
+Cross-cutting requirements:
+- Role- and organisation-scoped authorization; least privilege by default.
+- Immutable audit events for publication, approval, assessment sign-off and evidence changes.
+- Versioned competency frameworks, content, rubrics and scenarios.
+- Tenant isolation and institution-controlled retention.
+- Data minimisation, encryption, secure backups and incident response.
+- Accessible mobile UX and low-connectivity operation.
+- Interoperability through documented APIs and standard data formats; evaluate FHIR only where actual health-information exchange is needed.
+- Export, portability and deletion workflows appropriate to the record type.
+- Observability and operational recovery.
+
+The existing static-first student preview remains a separate low-friction entry point. Add accounts and backend services only when a real multi-user workflow requires them. The localStorage record is not a suitable foundation for educator sign-off, identity, shared portfolios or institutional reporting.
+
+## Kenya-first trust and regulatory posture
+
+The first institutional discovery market should be Kenya, while keeping the product model adaptable to other jurisdictions.
+
+Relevant primary sources to review with qualified counsel and institutional partners:
+- Kenya Digital Health Act No. 15 of 2023 and the Digital Health Agency's current certification framework and standards: https://www.dha.go.ke/publications
+- Kenya Data Protection Act 2019, including data-protection-by-design and rules for processing health data: https://kenyalaw.org/akn/ke/act/2019/24/eng%402022-12-31
+- Kenya's current health-sector legislation and regulations, including the Health Act and applicable professional regulator requirements.
+
+Do not assume that an education/portfolio product is automatically a regulated health-information system, nor assume it is exempt. Classification depends on actual functionality, data processed, intended purpose and integrations. Before processing patient data, connecting to care systems or making clinical recommendations, obtain a documented regulatory assessment and determine applicable Digital Health Agency certification, data-controller/processor registration, impact assessment, security and interoperability requirements.
+
+Initial product rule: use fictional or properly de-identified learning cases only. Do not collect patient-identifiable data, patient records, treatment decisions or clinical workflow data in the student preview.
+
+## Market landscape and differentiation
+
+The market is not empty. Existing categories include:
+- Clinical competency and lifelong-learning passports, e.g. Compassly.
+- Clinical placement and experiential education management, e.g. Exxat, Trajecsys, Typhon, eMedley and CORE.
+- Workforce learning, credentialing and competency systems, e.g. HealthStream and Relias.
+- Simulation and virtual-patient platforms.
+- General medical education libraries and exam-preparation platforms.
+
+ClinStep should not try to win by copying every feature. Its potential differentiation is an integrated, evidence-governed path from foundational learning to simulation, verified observations, placement evidence and workforce development, designed for African training and service-delivery realities: diverse cadres, uneven connectivity, constrained simulation resources, local curricula and cross-institution portability.
+
+This differentiation is a hypothesis. It must be validated through interviews and pilots, not assumed from competitor websites.
+
+## Business model hypotheses
+
+Validate willingness to pay separately by buyer:
+- Free learner access for foundational learning and selected simulations.
+- Institutional subscription for content governance, cohorts, educator tools, assessment and placement operations.
+- Facility subscription for onboarding, preceptorship, competency renewal and workforce dashboards.
+- Paid content development and implementation services only where institutions request them and authorship/licensing is clear.
+- Grants or partnerships for validated open educational resources and low-resource training pilots.
+
+Do not monetize learner data, sell individual competency scores, or make access to essential safety information depend on payment.
+
+## Validation strategy and success measures
+
+Start with one programme, one institution and one tightly scoped learning/assessment workflow.
+
+Research before building:
+1. Interview students, lecturers, clinical instructors, placement coordinators, preceptors, department heads, HR/workforce leads and regulators.
+2. Map the actual workflow, current forms, delays, duplicate data entry, approval steps and existing software.
+3. Identify who experiences the problem, who owns the budget, who approves procurement and who bears implementation/support costs.
+4. Obtain permission to use curricula, assessment rubrics and any institutional content.
+5. Co-design a prototype with users and test on real low-end Android devices and unreliable networks.
+
+Measure:
+- Time to prepare and run an assessment or placement workflow.
+- Completion and abandonment by task.
+- Educator time spent on administration.
+- Agreement between trained assessors using the same rubric.
+- Quality and completeness of evidence records.
+- Learner improvement on defined outcomes, with appropriate study design.
+- Retention of learning and transfer to supervised practice where ethically and methodologically measurable.
+- Accessibility, offline reliability and support burden.
+- Institution renewal and willingness to pay.
+
+Do not claim reduced patient harm, improved clinical outcomes or workforce productivity without suitable evaluation and evidence.
+
+## Strategic sequence
+
+### Stage A — Make the current student product dependable
+- Finish the existing product-system rebuild.
+- Validate the learning loop with one qualified educator and a small student cohort.
+- Complete mobile, accessibility, low-connectivity and content-quality testing.
+- Maintain transparent governance and formative assessment boundaries.
+
+### Stage B — Prove one institutional workflow
+Choose one: educator-reviewed content publishing, structured assessment, or supervised placement evidence. Select based on interviews and a willing pilot partner. Do not build all three simultaneously.
+
+### Stage C — Build the trusted evidence layer
+Introduce secure identity, roles, organization tenancy, audit trail, versioned frameworks, consent/sharing controls and verified assessor provenance. Complete threat modelling and privacy impact work before launch.
+
+### Stage D — Expand across the workforce lifecycle
+Connect student portfolio, graduate transition, facility onboarding, preceptorship and continuing development. Add workforce analytics only after evidence quality and governance are established.
+
+### Stage E — Interoperate and scale
+Build institution and regulator integrations only with documented requirements, agreements, security review and appropriate standards. Expand country-by-country with local framework mapping and regulatory assessment.
+
+## Non-negotiable product principles
+
+- Safety before feature breadth.
+- Human accountability for clinical approval and high-stakes decisions.
+- Evidence provenance over gamified scores.
+- Separate learning, simulation, observed performance and credentials.
+- No fabricated clinical sources, reviewer identities or institutional endorsements.
+- Privacy by design; no patient data in learning products by default.
+- Open access to core learning where feasible.
+- Accessible, low-bandwidth, mobile-first delivery.
+- No claims of accreditation, certification, competence or clinical impact without the relevant authority and evidence.

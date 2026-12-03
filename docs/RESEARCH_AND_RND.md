@@ -162,7 +162,7 @@ These findings inform product priorities; they do not establish that ClinStep it
 - [ ] Add item-level metadata validation and a content authoring schema.
 - [ ] Add a reusable scenario briefing, decision, feedback and reflection model.
 - [ ] Add an assessment blueprint and reviewer checklist to the authoring template.
-- [ ] Add browser tests for the complete assessment and rehearsal loops to CI.
+- [x] Add browser tests for the complete assessment and rehearsal loops to CI (17/17 passed on 3 December 2026).
 - [ ] Pilot one curriculum-mapped Skill with a qualified educator and 5–8 students before adding more clinical content.
 
 These standards guide ClinStep's design; ClinStep is not endorsed by INACSL, WHO or NBME. Their published standards and guides may be copyrighted. The product should record references and permissions, not reproduce proprietary checklists or paid guide content.

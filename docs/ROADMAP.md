@@ -64,3 +64,18 @@ Do not publish a procedure as approved teaching if programme/level is unclear, s
 ## Technical quality gates
 
 Typecheck, lint, production build and browser tests pass. Search and empty states work. Notes persist and support CRUD. Progress survives refresh and can be reset. Keyboard focus is visible. No patient data or secrets. Verify the exact production deployment SHA before sharing a release as live.
+
+
+## 3 December 2026 — assessment and simulation quality
+
+- [x] Guided one-question-at-a-time knowledge check with explicit answer checking.
+- [x] Explicit check action before scenario and spot-the-error attempts are recorded.
+- [x] Add mobile assessment navigation and progress context.
+- [x] Document current INACSL simulation standards, WHO simulation guidance and NBME item-writing principles.
+- [x] Update browser tests for the guided learning flow.
+- [ ] Confirm CI is green, including browser tests.
+- [ ] Validate assessment items with a qualified reviewer and intended-level learners.
+- [ ] Add item metadata, blueprint validation and outcome coverage reporting.
+- [ ] Add a reusable scenario briefing, decision, feedback and reflection model.
+
+**Release rule:** no arbitrary pass thresholds, invented critical-fail rules or clinical competence claims. Knowledge checks and digital rehearsal remain formative unless a programme has explicitly approved a defined assessment use.

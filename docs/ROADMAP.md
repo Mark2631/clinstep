@@ -82,6 +82,7 @@ Typecheck, lint, production build and browser tests pass. Search and empty state
 ## 3 December 2026 — assessment and simulation quality
 
 - [x] Guided one-question-at-a-time knowledge check with explicit answer checking.
+- [x] Add learner confidence reflection after a knowledge check and retain it as a clearly labelled self-rating in the local Learning record.
 - [x] Explicit check action before scenario and spot-the-error attempts are recorded.
 - [x] Add mobile assessment navigation and progress context.
 - [x] Document current INACSL simulation standards, WHO simulation guidance and NBME item-writing principles.

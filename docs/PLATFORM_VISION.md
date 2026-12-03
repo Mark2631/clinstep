@@ -157,16 +157,25 @@ Initial product rule: use fictional or properly de-identified learning cases onl
 
 ## Market landscape and differentiation
 
-The market is not empty. Existing categories include:
-- Clinical competency and lifelong-learning passports, e.g. Compassly.
-- Clinical placement and experiential education management, e.g. Exxat, Trajecsys, Typhon, eMedley and CORE.
-- Workforce learning, credentialing and competency systems, e.g. HealthStream and Relias.
-- Simulation and virtual-patient platforms.
-- General medical education libraries and exam-preparation platforms.
+The market is not empty, and several products already span multiple parts of this problem:
 
-ClinStep should not try to win by copying every feature. Its potential differentiation is an integrated, evidence-governed path from foundational learning to simulation, verified observations, placement evidence and workforce development, designed for African training and service-delivery realities: diverse cadres, uneven connectivity, constrained simulation resources, local curricula and cross-institution portability.
+| Category / example | Publicly described capabilities | Strategic implication |
+|---|---|---|
+| Compassly | Competency libraries, role-assigned requirements, supervised assessment/sign-off, preceptorship programmes, lifelong learning passport, certificates, expiry/renewal and organisation-level reporting. Its public pages describe 20,000+ clinical staff users. Sources: https://www.compassly.com/ and https://www.compassly.com/competencies | Do not position competency passports, sign-off or renewal as novel features. Study its evidence provenance, permissions, portability and mobile workflows. |
+| Exxat Prism | Clinical placement/student management, student learning activities and competency management mapping didactic and experiential assessments to frameworks. Sources: https://help.exxatprism.com/hc/en-us/articles/32019646426257-Competency-Framework-Configuration-and-Management and https://help.exxatprism.com/hc/en-us/articles/15910072618513-Overview-of-Student-Page | Placement operations and curriculum competency mapping are established categories. Understand their institutional integration depth and target-market fit. |
+| HealthStream | Workforce education, competency management and clinical judgment assessment; its November 2026 product update describes a planned competency passport and configurable frameworks for early 2027. Source: https://community.healthstream.com/viewdocument/clinical-development-notification-2026-11-november | Expect established enterprise vendors to keep expanding into longitudinal capability records. |
+| Other clinical education management vendors | Exxat, Trajecsys, Typhon, eMedley and CORE are identified in the clinical/experiential education management category, including placement coordination, student competency tracking, fieldwork assessment and compliance documentation. Source: https://www.cbinsights.com/esp/healthcare-%26-life-sciences/health-data-%26-analytics/clinical-%26-experiential-education-management-software | Build a feature-by-feature and procurement comparison only after interviewing target institutions; public marketing pages do not establish implementation quality or local adoption. |
 
-This differentiation is a hypothesis. It must be validated through interviews and pilots, not assumed from competitor websites.
+ClinStep should not claim an uncontested market or a unique end-to-end concept. Its potential wedge is an affordable, mobile-first, low-connectivity capability system adapted to African training institutions and health-service organisations, spanning diverse cadres and local competency frameworks. A particularly important research question is whether smaller and mid-sized training providers and facilities are underserved by current enterprise tools, and whether they would pay for a narrower, easier-to-implement workflow.
+
+Potential differentiation hypotheses to test:
+- One coherent data model across student learning, simulation, clinical placement and employed-workforce development.
+- Support for multiple cadres and locally governed competency frameworks rather than a medical-student-only experience.
+- Low-bandwidth and intermittent-connectivity workflows designed for lower-cost Android devices and shared devices.
+- Portability of learner-owned evidence without weakening the institution's authority over its own sign-offs.
+- Transparent provenance, reviewer governance and auditability without enterprise-scale implementation burden.
+
+These are hypotheses, not proven advantages. Validate them through competitor demos, user interviews, procurement research and paid pilots.
 
 ## Business model hypotheses
 

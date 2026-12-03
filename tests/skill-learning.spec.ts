@@ -32,6 +32,7 @@ test("SBAR practice supports branching, sequence reconstruction and spot-the-err
 
   await page.getByRole("button", { name: "Scenario" }).click();
   await page.getByRole("button", { name: /I need help with something when you have time/ }).click();
+  await page.getByRole("button", { name: "Check answer" }).click();
   await expect(page.getByText("What should follow a clear Situation statement in SBAR?")).toBeVisible();
 
   await page.getByRole("button", { name: "Sequence" }).click();

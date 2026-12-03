@@ -6,21 +6,29 @@ async function openCommunicationSkill(page: import("@playwright/test").Page) {
   await expect(page.getByRole("heading", { name: "Clear communication in clinical teams" })).toBeVisible();
 }
 
-test("communication skill shows honest governance and a separate preparation tab", async ({ page }) => {
+async function completeKnowledgeCheck(page: import("@playwright/test").Page) {
+  for (let index = 0; index < 3; index += 1) {
+    await page.locator(".assessment-question label").first().click();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    if (index < 2) {
+      await page.getByRole("button", { name: /Next question/ }).click();
+    } else {
+      await page.getByRole("button", { name: /Finish assessment/ }).click();
+    }
+  }
+}
+
+test("communication skill keeps unreviewed procedure preparation unavailable", async ({ page }) => {
   await openCommunicationSkill(page);
 
   await expect(page.getByText("Student preview · not clinically reviewed")).toBeVisible();
-  await page.getByRole("button", { name: /Procedure/ }).click();
-
-  await expect(page.getByRole("heading", { name: "Procedure and preparation" })).toBeVisible();
-  await expect(page.getByText(/not an institution-approved checklist/)).toBeVisible();
-  await expect(page.getByText("Situation — state what is happening now.")).toBeVisible();
-  await expect(page.getByText(/SBAR is a communication framework/)).toBeVisible();
+  await expect(page.getByRole("button", { name: /Prepare/ })).toHaveCount(0);
+  await expect(page.getByText(/not clinically reviewed/)).toBeVisible();
 });
 
 test("SBAR practice supports branching, sequence reconstruction and spot-the-error", async ({ page }) => {
   await openCommunicationSkill(page);
-  await page.getByRole("button", { name: /Practice/ }).click();
+  await page.getByRole("button", { name: /Rehearse/ }).click();
 
   await page.getByRole("button", { name: "Scenario" }).click();
   await page.getByRole("button", { name: /I need help with something when you have time/ }).click();
@@ -32,17 +40,16 @@ test("SBAR practice supports branching, sequence reconstruction and spot-the-err
 
   await page.getByRole("button", { name: "Spot the error" }).click();
   await page.getByRole("button", { name: /Opening/ }).click();
+  await page.getByRole("button", { name: "Check selection" }).click();
   await expect(page.getByText("You found the error")).toBeVisible();
 });
 
 test("assessment results map missed questions to outcomes without a pass label", async ({ page }) => {
   await openCommunicationSkill(page);
-  await page.getByRole("button", { name: /Assess/ }).click();
+  await page.getByRole("button", { name: /Check/ }).click();
 
-  await page.locator(".assessment-question").nth(0).locator("label").nth(0).click();
-  await page.locator(".assessment-question").nth(1).locator("label").nth(0).click();
-  await page.locator(".assessment-question").nth(2).locator("label").nth(0).click();
-  await page.getByRole("button", { name: /Submit assessment/ }).click();
+  await expect(page.locator(".assessment-question")).toHaveCount(1);
+  await completeKnowledgeCheck(page);
 
   await expect(page.getByText("Revisit these outcomes:")).toBeVisible();
   await expect(page.getByText(/This is a knowledge check only. It is not a pass/)).toBeVisible();
@@ -74,7 +81,7 @@ test("My Learning keeps per-skill lesson, practice and assessment history locall
   await page.getByRole("button", { name: /Submit assessment/ }).click();
   await page.locator("#primary-navigation").getByRole("button", { name: "My learning" }).click();
 
-  await expect(page.getByRole("heading", { name: "Skill Passport" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Learning record" })).toBeVisible();
   await expect(page.locator(".skill-passport")).toContainText("Knowledge checked");
   await expect(page.locator(".skill-passport")).toContainText("1 lesson");
   await expect(page.locator(".skill-passport")).toContainText("1 practice attempt");

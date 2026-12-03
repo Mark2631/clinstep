@@ -76,3 +76,28 @@ For each source record title, organization, edition/version/date, page/section, 
 | Version | Date | Change | Author | Reviewer |
 |---|---|---|---|---|
 | 0.1 | | Initial draft | | |
+
+
+## Assessment quality review (required when assessment items are included)
+
+For every item, record:
+- Stable item ID and item type.
+- Exact learning outcome being assessed.
+- Intended learner programme, level and context.
+- Cognitive demand (for example: recall, interpretation, application or prioritisation).
+- Correct/best answer and rationale.
+- Why each distractor is plausible but incorrect.
+- Source and exact version/section supporting the key and rationale.
+- Author and independent assessment reviewer, including qualifications and review date.
+- Whether the item is formative practice or part of a formally approved assessment.
+
+Reviewer checks:
+- The stem asks one clear question and contains only information needed to answer it.
+- There is one defensible best answer for the stated context.
+- Options are parallel, mutually exclusive where appropriate and free from unintended clues.
+- The item does not depend on an unstated institution-specific protocol.
+- Feedback explains the reasoning and directs learners to relevant outcomes or sources.
+- Any safety-critical designation has explicit approval and documented rationale; do not invent one.
+- The item is tested with representative learners and revised if wording or distractors are ambiguous.
+
+A digital item score is not a practical competency result. Any OSCE station, procedural rubric, critical-fail rule or observed-performance assessment requires local programme approval, trained assessors and standardized scoring guidance.

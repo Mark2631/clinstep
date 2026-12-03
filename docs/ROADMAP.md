@@ -73,7 +73,7 @@ Typecheck, lint, production build and browser tests pass. Search and empty state
 - [x] Add mobile assessment navigation and progress context.
 - [x] Document current INACSL simulation standards, WHO simulation guidance and NBME item-writing principles.
 - [x] Update browser tests for the guided learning flow.
-- [ ] Confirm CI is green, including browser tests.
+- [x] Confirm CI is green, including browser tests (17/17 Playwright tests passed on 3 December 2026).
 - [ ] Validate assessment items with a qualified reviewer and intended-level learners.
 - [ ] Add item metadata, blueprint validation and outcome coverage reporting.
 - [ ] Add a reusable scenario briefing, decision, feedback and reflection model.

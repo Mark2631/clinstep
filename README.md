@@ -46,6 +46,10 @@ Clinical concern reporting currently prepares a share/copy report; it does not s
 
 Student-owned data stays in the browser: profile, progress, saved Skills and private study notes. Notes must not include patient names, case identifiers, clinical records or identifiable health information. Browser-local data is device-specific and may be lost when storage is cleared. Content authoring, clinical review, educator sign-off, server-side report triage and cloud sync are not part of this static-first release. See `docs/PRODUCT_AUDIT_AND_CRUD.md`.
 
+## Long-term direction
+
+ClinStep is being developed towards a clinical capability platform connecting learning, simulation, evidence portfolios, structured assessment, supervised placements and workforce development. The current release remains a student learning preview; it does not provide verified competency sign-off, placement management, institutional analytics or clinical decision support. See `docs/PLATFORM_VISION.md` for the strategic direction and phased validation plan.
+
 ## Documentation
 
 - `docs/PRODUCT_SPEC.md`

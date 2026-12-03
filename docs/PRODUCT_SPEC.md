@@ -67,6 +67,10 @@ Excluded: backend, authentication, cross-device sync, AI clinical content, stude
 
 Pilot measures: programme discovery success, search usefulness, completion of Learn → Rehearse → Check, with Prepare shown only for reviewed procedures and Review follow-through on real Android devices, practice-to-assessment use, outcomes revisited, personal note usage, error reports and educator judgement of content alignment. Downloads, time-on-screen and quiz scores alone are not evidence of clinical competence.
 
+## Long-term platform ambition (not current release scope)
+
+The strategic destination is a clinical capability platform that can connect student learning with governed simulation, longitudinal development portfolios, structured competency assessment, supervised placement workflows and workforce development. It must distinguish self-reported learning from simulation evidence, authenticated observed performance and externally issued credentials. The current student preview remains a low-friction learning entry point and must not be described as providing these institutional functions. See `docs/PLATFORM_VISION.md` for the product strategy, research evidence, market landscape, regulatory posture and staged validation plan.
+
 ## Decisions to validate
 
 First institution/programme/year/unit; current approved curriculum and skills-lab materials; qualified reviewer; learner device/connectivity profile; which Skill topics matter first; whether cloud sync is needed; direct report intake requirements; educator and institutional adoption.

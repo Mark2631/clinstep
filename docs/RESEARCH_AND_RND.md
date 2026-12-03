@@ -134,3 +134,35 @@ The current product adds local saved courses, course progress, assessment result
 6. Do not expand into high-risk procedural instruction until each module has a mapped curriculum outcome, authoritative references, qualified educator review, version date and local-protocol boundary.
 
 These findings inform product priorities; they do not establish that ClinStep itself improves learning outcomes. Student and educator testing is still required.
+
+
+## 3 December 2026 — Simulation and assessment quality update
+
+### Evidence reviewed
+
+- INACSL's fourth edition of the Healthcare Simulation Standards of Best Practice was introduced in 2025. Its current standards emphasize measurable outcomes and objectives, deliberate simulation design, learner-appropriate prebriefing, facilitation, professional integrity, evaluation and a planned debriefing process. INACSL states that simulation-based educational experiences should include planned feedback, debriefing and/or guided reflection. Source: https://www.inacsl.org/healthcare-simulation-standards-of-best-practice
+- INACSL's simulation-design summary recommends needs assessment, consultation with content experts and simulationists, measurable objectives, choosing a modality that fits those objectives, scenario design, prebriefing, feedback/debriefing, evaluation and pilot testing. Source: https://inacsl.memberclicks.net/assets/Simfographics/25simfographics/INACSL_1604150-25_SimfographicFull-Update.pdf
+- The World Health Organization's guide to simulation training in nursing and midwifery education describes planning, implementation and evaluation as essential. Scenario scripts should specify objectives, context, roles, learner-facing cues, clinical parameters, exception planning and debriefing points. Source: https://www.who.int/publications/i/item/simulation-training-in-nursing-and-midwifery-education
+- NBME's sixth-edition Item-Writing Guide covers item and vignette writing, psychometrics and measurement, foundational and clinical-science multiple-choice items, patient characteristics and alternate item types. It is a faculty resource; the public landing page does not expose the full guide. Source: https://www.nbme.org/institutions/nbme-item-writing-guide
+
+### Product and engineering implications
+
+1. **Design backward from outcomes.** Every scenario, lesson and assessment item must map to a specific measurable learning outcome. The chosen interaction must be capable of observing the intended construct.
+2. **Make the simulation loop explicit.** A scenario needs a learner-level-appropriate briefing, clear role/context, observable decision points, feedback and a reflection prompt. A self-guided digital exercise can support rehearsal; it must not be described as an educator-led debrief.
+3. **Keep assessment constructs separate.** Knowledge checks measure selected knowledge and reasoning. A digital sequence or branching exercise measures the learner's response to that exercise. Neither establishes psychomotor competence, safe real-world performance or professional readiness.
+4. **Improve item quality before item quantity.** Each item should have one clear task, a defensible best answer, plausible distractors, a concise rationale, an outcome tag, a source and an independent assessment review. Avoid trick wording and unsupported critical-fail classifications.
+5. **Use a transparent assessment blueprint.** For every assessment, record outcomes sampled, item count, cognitive demand, item type, source version, reviewer and intended formative/summative use. Do not infer a pass mark from an arbitrary percentage.
+6. **Pilot before scale.** Have subject educators review clinical accuracy and assessment alignment; then test usability with learners at the intended level. Review ambiguous items, distractor performance, completion friction and whether feedback actually helps learners identify what to revisit.
+7. **Keep high-stakes performance assessment human-governed.** OSCE-style stations, procedural checklists, critical-step rules and observed-performance ratings require local programme approval, trained assessors, standardized conditions and documented scoring guidance. They should not be simulated as certified assessment in this static student preview.
+
+### Immediate implementation sequence
+
+- [x] Replace the all-questions-at-once knowledge check with a guided one-question-at-a-time flow and explicit answer checking.
+- [x] Require explicit checking before scenario and spot-the-error attempts are recorded.
+- [ ] Add item-level metadata validation and a content authoring schema.
+- [ ] Add a reusable scenario briefing, decision, feedback and reflection model.
+- [ ] Add an assessment blueprint and reviewer checklist to the authoring template.
+- [ ] Add browser tests for the complete assessment and rehearsal loops to CI.
+- [ ] Pilot one curriculum-mapped Skill with a qualified educator and 5–8 students before adding more clinical content.
+
+These standards guide ClinStep's design; ClinStep is not endorsed by INACSL, WHO or NBME. Their published standards and guides may be copyrighted. The product should record references and permissions, not reproduce proprietary checklists or paid guide content.

@@ -1,22 +1,25 @@
 import { expect, test } from "@playwright/test";
 
-test("a learner can open a course, practise a scenario and submit an assessment", async ({ page }) => {
+test("a learner can open a skill, rehearse a scenario and complete a knowledge check", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
 
   await expect(page.getByRole("heading", { name: "Hand hygiene in healthcare" })).toBeVisible();
-  await page.getByRole("button", { name: /Practice/ }).click();
+  await page.getByRole("button", { name: /Rehearse/ }).click();
   await expect(page.locator(".practice-question")).toBeVisible();
   await page.locator(".practice-option").nth(1).click();
-  await expect(page.locator(".practice-feedback")).toBeVisible();
-  await page.getByRole("button", { name: /Continue to assessment/ }).click();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.locator(".practice-lab-feedback")).toBeVisible();
+  await page.getByRole("button", { name: /Continue to knowledge check/ }).click();
 
   const answers = page.locator('.assessment-question input[type="radio"]');
-  await expect(answers).toHaveCount(9);
+  await expect(answers).toHaveCount(3);
   for (let i = 0; i < 3; i += 1) {
-    await answers.nth(i * 3).check();
+    await answers.first().check();
+    await page.getByRole("button", { name: "Check answer" }).click();
+    if (i < 2) await page.getByRole("button", { name: /Next question/ }).click();
+    else await page.getByRole("button", { name: /Finish assessment/ }).click();
   }
-  await page.getByRole("button", { name: /Submit assessment/ }).click();
   await expect(page.locator(".assessment-result")).toContainText("KNOWLEDGE CHECK RESULT");
 });
 
@@ -50,14 +53,15 @@ test("skill search returns results and gives a useful empty state", async ({ pag
 test("course practice state does not leak into another course", async ({ page }) => {
   await page.goto("/");
   await page.getByRole("button", { name: /Open Hand hygiene in healthcare/ }).first().click();
-  await page.getByRole("button", { name: /Practice/ }).click();
+  await page.getByRole("button", { name: /Rehearse/ }).click();
   await page.locator(".practice-option").first().click();
-  await expect(page.locator(".practice-feedback")).toBeVisible();
+  await page.getByRole("button", { name: "Check answer" }).click();
+  await expect(page.locator(".practice-lab-feedback")).toBeVisible();
 
   await page.getByRole("button", { name: /Back to skill library/ }).click();
   await page.getByRole("button", { name: /Open Clear communication in clinical teams/ }).first().click();
-  await page.getByRole("button", { name: /Practice/ }).click();
-  await expect(page.locator(".practice-feedback")).toHaveCount(0);
+  await page.getByRole("button", { name: /Rehearse/ }).click();
+  await expect(page.locator(".practice-lab-feedback")).toHaveCount(0);
 });
 
 test("keyboard users can skip to main content", async ({ page }) => {

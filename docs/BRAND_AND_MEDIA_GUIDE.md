@@ -10,26 +10,26 @@ Version 1.0 · 29 November 2026
 
 ClinStep is a step-by-step preparation space for healthcare students. The name combines clinical learning with steady progress: one concept, one decision and one learning step at a time.
 
-The brand should feel credible, clear, calm and useful. It is an education product, not a hospital, medical provider or clinical decision-support service. Never use copy that implies a learner is clinically competent or certified because they completed an online course.
+The brand should feel calm, precise, human and honest. Its idea is “make the path visible”: cues → hypothesis → decision. It is an education product, not a hospital, medical provider or clinical decision-support service. Never use copy that implies a learner is clinically competent or certified because they completed an online course.
 
 ## Identity
 
-- Primary navy: `#174D70`
-- Coral accent: `#C96B4D`
-- Ink: `#1E2933`
-- Warm paper: `#F7F7F4`
-- White: `#FFFFFF`
-- Logo: a simple stepped path with a single coral point. Do not replace it with a generic medical cross or caduceus.
-- Typography: editorial serif for major learning headlines; clean sans-serif for navigation, lesson text and controls.
+- Background: `#F6F4EF`; surface: `#FFFFFF`; ink: `#17232D`; muted: `#55636D`; line: `#DDE2DF`.
+- Primary: `#123B5D`; hover: `#0C2D49`; accessible accent: `#B95538`; focus: `#0B5FFF`.
+- Logo: a continuous stepped reasoning path that branches once and ends in a coral decision node. Never use a stethoscope, caduceus or medical cross as the brand mark.
+- Typography: Source Sans 3 for interface and body copy; Source Serif 4 for learning headlines. Fonts are self-hosted at build time through `next/font`.
+- Body text is at least 16 px; interface labels are at least 14 px; metadata may be 12 px. Interactive targets are at least 44 × 44 px.
 - Use the name **ClinStep** consistently, including app metadata, mobile header, browser title, app icon and documentation.
 
 ## Learning experience
 
-Every course should use the same three-part learning structure:
+Every Skill follows the same learning model, with modes shown only when content exists:
 
-1. **Learn** — concepts, learning objectives, short readings, demonstrations and references.
-2. **Practice** — fictional or simulated decisions with explanations and reflection.
-3. **Assess** — knowledge checks that explain answers and identify topics to revisit.
+1. **Learn** — concepts, clinical context, retrieval prompts and source links. Always available.
+2. **Prepare** — equipment, safety and checklist content. Available only when a qualified reviewer has approved the procedure content.
+3. **Rehearse** — fictional scenarios, sequence reconstruction and spot-the-error activities.
+4. **Check** — outcome-mapped knowledge checks with explanatory feedback.
+5. **Review** — missed outcomes, confidence, notes and a suggested revisit date.
 
 A knowledge check is not a practical skills assessment. Hands-on procedures require current local protocols, qualified educator review and supervised skills-lab assessment.
 

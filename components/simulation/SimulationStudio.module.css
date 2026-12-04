@@ -361,3 +361,63 @@
 @media (prefers-reduced-motion: reduce) {
   .primaryButton,.secondaryButton,.textButton,.progressBar span { transition: none; }
 }
+
+
+.historySummary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(230px, .7fr);
+  align-items: center;
+  gap: 22px;
+  margin: 24px 0;
+  padding: 21px 22px;
+  border: 1px solid var(--line);
+  border-left: 3px solid #5f8596;
+  border-radius: 13px;
+  background: #fff;
+}
+.historySummaryCopy h2 {
+  margin: 6px 0;
+  color: var(--ink);
+  font: 500 24px/1.2 var(--font-display), Georgia, serif;
+}
+.historySummaryCopy p {
+  max-width: 620px;
+  margin: 0;
+  color: #6f7d84;
+  font-size: 12px;
+  line-height: 1.6;
+}
+.historySummaryCopy small {
+  display: block;
+  margin-top: 10px;
+  color: #78868b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.historySummaryStats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px;
+  align-items: stretch;
+}
+.historySummaryStats > div {
+  display: grid;
+  gap: 5px;
+  padding: 12px;
+  border-radius: 9px;
+  background: #f4f6f3;
+}
+.historySummaryStats strong {
+  color: #173f5d;
+  font: 500 25px/1 var(--font-display), Georgia, serif;
+}
+.historySummaryStats span {
+  color: #77858b;
+  font-size: 10px;
+  line-height: 1.35;
+}
+.historySummaryStats button { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+  .historySummary { grid-template-columns: 1fr; padding: 17px 15px; gap: 15px; }
+  .historySummaryCopy h2 { font-size: 22px; }
+}

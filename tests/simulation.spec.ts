@@ -31,6 +31,9 @@ test("simulation studio supports prebrief, guided decisions and formative debrie
   await page.getByRole("button", { name: "Back to simulation library" }).click();
   await expect(page.getByText("Completed runs")).toBeVisible();
   await expect(page.getByText("The incomplete handover")).toBeVisible();
+  await page.getByRole("button", { name: "My learning" }).first().click();
+  await expect(page.getByRole("heading", { name: "Simulation practice" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Open Simulation Studio" })).toBeVisible();
 });
 
 test("faculty preview makes clinical review and publication gates explicit", async ({ page }) => {

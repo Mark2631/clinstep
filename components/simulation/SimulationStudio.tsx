@@ -161,6 +161,28 @@ function EducatorPreview({ onReturn }: { onReturn: () => void }) {
   );
 }
 
+export function SimulationHistorySummary({ onOpen }: { onOpen: () => void }) {
+  const raw = useSyncExternalStore(subscribeHistory, readHistorySnapshot, () => "[]");
+  const history = useMemo(() => parseHistory(raw), [raw]);
+  const latest = history[0];
+
+  return (
+    <section className={styles.historySummary} aria-labelledby="simulation-practice-heading">
+      <div className={styles.historySummaryCopy}>
+        <div className={styles.eyebrow}>PRACTICE BEYOND THE LESSON</div>
+        <h2 id="simulation-practice-heading">Simulation practice</h2>
+        <p>Rehearsals are part of your learning record. They remain on this device and are not a credential or an assessment of workplace competence.</p>
+        {latest && <small>Last rehearsal: {new Date(latest.completedAt).toLocaleDateString()} · {latest.alignedCount} of {handoverScenario.decisions.length} responses aligned with the exercise objectives.</small>}
+      </div>
+      <div className={styles.historySummaryStats}>
+        <div><strong>{history.length}</strong><span>Completed runs</span></div>
+        <div><strong>{history.length ? Math.round(history.reduce((sum, run) => sum + run.alignedCount, 0) / history.length) + " / " + handoverScenario.decisions.length : "—"}</strong><span>Average aligned responses</span></div>
+        <button className={styles.primaryButton} type="button" onClick={onOpen}>Open Simulation Studio <ArrowIcon /></button>
+      </div>
+    </section>
+  );
+}
+
 export function SimulationStudio({ onExploreSkills }: { onExploreSkills: () => void }) {
   const historyRaw = useSyncExternalStore(subscribeHistory, readHistorySnapshot, () => "[]");
   const history = useMemo(() => parseHistory(historyRaw), [historyRaw]);

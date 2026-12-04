@@ -699,3 +699,30 @@ a { text-underline-offset: .18em; }
 .review-queue-item small{font-weight:700;color:var(--brand)}
 .review-queue-item button{flex-shrink:0}
 @media(max-width:560px){.review-queue{padding:16px 12px}.review-queue-item{align-items:flex-start;flex-direction:column}.review-queue-item button{align-self:flex-start}}
+
+
+/* Simulation Studio: dedicated learner entry point. */
+.mobile-bottom-nav { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.home-simulation-callout {
+  display: flex; justify-content: space-between; align-items: center; gap: 22px;
+  margin: 23px 0 28px; padding: 21px 24px;
+  border: 1px solid #dce3e0; border-left: 3px solid #b96d51;
+  border-radius: 12px; background: #fff;
+}
+.home-simulation-callout h2 {
+  margin: 5px 0 6px; color: var(--ink);
+  font: 500 24px/1.2 var(--font-display), Georgia, serif;
+}
+.home-simulation-callout p {
+  margin: 0; max-width: 640px; color: var(--muted);
+  font-size: 12px; line-height: 1.6;
+}
+.home-simulation-callout .eyebrow { color: #9a6b55; }
+.home-simulation-callout .primary-button { flex-shrink: 0; }
+@media (max-width: 760px) {
+  .home-simulation-callout { align-items: flex-start; flex-direction: column; padding: 17px; gap: 14px; }
+  .home-simulation-callout h2 { font-size: 22px; }
+  .home-simulation-callout .primary-button { width: 100%; }
+  .mobile-bottom-nav button { min-width: 0; padding-left: 2px; padding-right: 2px; font-size: 9px; }
+  .mobile-bottom-nav button .ui-icon { width: 17px; height: 17px; }
+}

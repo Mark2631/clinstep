@@ -7,6 +7,9 @@
 ## Current student experience
 
 - Browse the current six student-preview learning paths by programme, discipline and level.
+- Open the Simulation Studio to rehearse a fictional, structured communication scenario with a prebrief, three decision points, formative feedback and a planned debrief.
+- Review simulation history stored on this device. It is formative practice, not a credential or a measure of clinical competence.
+- Explore the read-only Faculty Studio concept preview to see the proposed content review and publication gates.
 - Search skill names, topics, sources and lesson text.
 - Open a Skill with Learn, Rehearse and Check; Prepare appears only when reviewed procedure content exists.
 - Rehearse fictional decisions, sequence reconstruction and spot-the-error exercises.
@@ -53,6 +56,8 @@ ClinStep is being developed towards a clinical capability platform connecting le
 ## Documentation
 
 - `docs/PRODUCT_SPEC.md`
+- `docs/CLINSTEP_PRODUCT_BLUEPRINT.md`
+- `docs/AI_SIMULATION_SAFETY_ARCHITECTURE.md`
 - `docs/PRODUCT_AUDIT_AND_CRUD.md`
 - `docs/ARCHITECTURE.md`
 - `docs/ROADMAP.md`

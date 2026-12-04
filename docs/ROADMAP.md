@@ -95,3 +95,18 @@ Typecheck, lint, production build and browser tests pass. Search and empty state
 - [ ] Add a reusable scenario briefing, decision, feedback and reflection model.
 
 **Release rule:** no arbitrary pass thresholds, invented critical-fail rules or clinical competence claims. Knowledge checks and digital rehearsal remain formative unless a programme has explicitly approved a defined assessment use.
+
+
+## Phase 0.5 — Simulation Studio foundation
+
+- [x] Add a dedicated Simulation Studio entry in desktop and mobile navigation.
+- [x] Build one deterministic, fictional communication scenario with a prebrief, three decision points, objective-linked feedback and a planned debrief.
+- [x] Keep simulation history in browser-local storage and label it as formative practice, not a credential.
+- [x] Add a read-only Faculty Studio concept preview showing scenario metadata and review gates.
+- [x] Document the proposed LLM interaction boundary and future model safety architecture.
+- [ ] Have a qualified educator review the scenario, objectives, branches and feedback before describing it as approved teaching.
+- [ ] Test the simulation with intended learners on Android devices and constrained connections.
+- [ ] Validate clarity, debrief usefulness and learning transfer before expanding the scenario library.
+- [ ] Add voice or live LLM dialogue only after deterministic scenario behaviour and safety tests are established.
+
+**Release rule:** the current scenario is a product and interaction prototype. It is not clinically reviewed, does not guide patient care, and does not assess competence.

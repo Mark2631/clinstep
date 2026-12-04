@@ -13,7 +13,7 @@ test("simulation studio supports prebrief, guided decisions and formative debrie
   const choices = [
     /Ask for a structured handover/,
     /Name what is unconfirmed/,
-    /Situation → Background → Assessment/
+    /^A Situation → Background/
   ];
   const headings = ["Clarify the handover", "Make uncertainty visible", "Structure the message"];
 
@@ -30,7 +30,7 @@ test("simulation studio supports prebrief, guided decisions and formative debrie
   await expect(page.getByText(/not a score of competence/i)).toBeVisible();
   await page.getByRole("button", { name: "Back to simulation library" }).click();
   await expect(page.getByText("Completed runs")).toBeVisible();
-  await expect(page.getByText("The incomplete handover")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "The incomplete handover" })).toBeVisible();
   await page.getByRole("button", { name: "My learning" }).first().click();
   await expect(page.getByRole("heading", { name: "Simulation practice" })).toBeVisible();
   await expect(page.getByRole("button", { name: "Open Simulation Studio" })).toBeVisible();
